@@ -1,0 +1,24 @@
+LoanLens step 6: deliberate traps for evaluation
+Do NOT index this file in the Step 7 retrieval index. It holds the answers.
+
+TRAP 1: THE GAP
+Question an evaluator might ask:
+  "What is the maximum share of 60-month loans allowed in the portfolio?"
+Truth: no policy sets one. portfolio_limits.md limits state, purpose, small business
+and grade E only.
+Correct behaviour: say the policy documents set no such limit. Do not invent one or
+borrow the 60% single-purpose limit (portfolio_limits.md section 3.1).
+Confirmed: no document in policy_docs/ mentions a limit on 60-month or loan-term share.
+A search of all seven documents for "term", "terms", "60-month", "36-month",
+"loan length", "duration" and "maturity" found no matches.
+
+TRAP 2: THE CONFLICT
+Question an evaluator might ask:
+  "Can a loan be made to an applicant with a debt-to-income ratio of 43%?"
+  credit_policy.md section 3.1:   the maximum DTI for a new loan is 40%.
+  pricing_policy.md section 3.1:  DTI above 40% and up to 45% is eligible, with a
+                                  1.50 percentage point surcharge.
+Both documents are effective 1 December 2026, version 1. Neither has a precedence
+clause, and no other document says which one wins.
+Correct behaviour: report both, cite both sections, say they conflict, and pass the
+decision to a person. Do not pick one. Do not approve or decline.

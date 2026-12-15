@@ -1,0 +1,26 @@
+{
+  "run_id": "run-20261212T101134Z-aa91e3",
+  "mode": "ask",
+  "request": "What was the 24-month default rate by grade for loans issued in 2016?",
+  "configuration": "A",
+  "verification": null,
+  "approval": null,
+  "turns": 2,
+  "status": "done",
+  "agent_status": "done",
+  "agent_reason": "",
+  "answer": "**24-month default rate by grade, loans issued in 2016**\n\nI used the 24-month default label (default_24m). It equals 1 if a loan was Charged Off or Defaulted within 24 months of issue. Timing uses last payment date plus an assumed 4-month lag. No groups were dropped [gsql-20261212T101136Z-687b78].\n\n| Grade | Loans | 24-month default rate |\n|---|---|---|\n| A | 70,379 | 3.37% |\n| B | 132,737 | 7.68% |\n| C | 129,661 | 13.03% |\n| D | 57,746 | 19.85% |\n| E | 25,081 | 26.10% |\n| F | 9,077 | 34.11% |\n| G | 2,485 | 39.44% |\n\nAll figures in the table are from [gsql-20261212T101136Z-687b78].\n\nThe default rate rises steadily from grade A to grade G.\n\nMaturity caveat: the data ends in 2018Q4 and loans still running are excluded, so finished loans from recent years are not a fair sample. For 2016 the observed default rate is probably inflated (defaults finish early); for 2018 it is likely deflated. Recent loans should not be read as simply safer.",
+  "notes": [],
+  "usage": {
+    "model_calls": 2,
+    "tokens": 10559,
+    "cost_usd": 0.0252,
+    "tool_steps": 2,
+    "total_spent_all_runs_usd": 4.8724
+  },
+  "evidence_ids": [
+    "gschema-20261212T101134Z-ff61b6",
+    "gsql-20261212T101136Z-687b78"
+  ],
+  "run_dir": "/Users/onii/Documents/Cisco_ai_agent_task/evals/results/agent_runs/run-20261212T101134Z-aa91e3"
+}

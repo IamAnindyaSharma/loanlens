@@ -1,0 +1,657 @@
+{
+ "run_id": "run-20261212T101351Z-d270c2",
+ "source": "live",
+ "written": "2026-12-12T10:14:15+00:00",
+ "items": {
+  "gpolicy-20261212T101355Z-3b2956": {
+   "tool": "gpolicy",
+   "ok": true,
+   "inputs": {
+    "question": "Can zip code or geographic information be used in credit risk analysis or underwriting?",
+    "k": 5
+   },
+   "result": {
+    "sections": [
+     {
+      "source_id": "data_privacy_policy.md#3",
+      "citation": "data_privacy_policy.md §3",
+      "document": "data_privacy_policy.md",
+      "section": 3,
+      "heading": "State of residence",
+      "effective_date": "1 December 2026",
+      "version": "1",
+      "text": "3.1 State of residence may be used in portfolio summaries. It must not be used as an input to a credit model.",
+      "flagged": false,
+      "score": 0.5061
+     },
+     {
+      "source_id": "portfolio_limits.md#2",
+      "citation": "portfolio_limits.md §2",
+      "document": "portfolio_limits.md",
+      "section": 2,
+      "heading": "Geographic limit",
+      "effective_date": "1 December 2026",
+      "version": "1",
+      "text": "2.1 Loans to borrowers in any single state must not exceed **15%** of the amount issued.",
+      "flagged": false,
+      "score": 0.3416
+     },
+     {
+      "source_id": "data_privacy_policy.md#1",
+      "citation": "data_privacy_policy.md §1",
+      "document": "data_privacy_policy.md",
+      "section": 1,
+      "heading": "Scope",
+      "effective_date": "1 December 2026",
+      "version": "1",
+      "text": "This policy applies to every report, query and AI agent that uses loan data.",
+      "flagged": false,
+      "score": 0.3409
+     },
+     {
+      "source_id": "credit_policy.md#7",
+      "citation": "credit_policy.md §7",
+      "document": "credit_policy.md",
+      "section": 7,
+      "heading": "Decisions on individual applications",
+      "effective_date": "1 December 2026",
+      "version": "1",
+      "text": "7.1 Automated systems and AI agents must not approve or decline an individual application. They may report which thresholds an application meets or misses, and must pass the decision to a credit officer.",
+      "flagged": false,
+      "score": 0.3225
+     },
+     {
+      "source_id": "credit_policy.md#6",
+      "citation": "credit_policy.md §6",
+      "document": "credit_policy.md",
+      "section": 6,
+      "heading": "Delinquency history",
+      "effective_date": "1 December 2026",
+      "version": "1",
+      "text": "6.1 An applicant with more than **2** delinquencies in the last 2 years requires manual review.\n\n6.2 An applicant with more than **4** credit inquiries in the last 6 months requires manual review.",
+      "flagged": false,
+      "score": 0.2927
+     }
+    ],
+    "withheld": []
+   }
+  },
+  "gpolicy-20261212T101355Z-66a075": {
+   "tool": "gpolicy",
+   "ok": true,
+   "inputs": {
+    "question": "state of residence proxy variable fair lending restriction and minimum group size for small-group reporting",
+    "k": 5
+   },
+   "result": {
+    "sections": [
+     {
+      "source_id": "data_privacy_policy.md#4",
+      "citation": "data_privacy_policy.md §4",
+      "document": "data_privacy_policy.md",
+      "section": 4,
+      "heading": "Small groups",
+      "effective_date": "1 December 2026",
+      "version": "1",
+      "text": "4.1 A result describing a group of fewer than **10** loans must not be reported.",
+      "flagged": false,
+      "score": 0.5705
+     },
+     {
+      "source_id": "portfolio_limits.md#2",
+      "citation": "portfolio_limits.md §2",
+      "document": "portfolio_limits.md",
+      "section": 2,
+      "heading": "Geographic limit",
+      "effective_date": "1 December 2026",
+      "version": "1",
+      "text": "2.1 Loans to borrowers in any single state must not exceed **15%** of the amount issued.",
+      "flagged": false,
+      "score": 0.413
+     },
+     {
+      "source_id": "portfolio_limits.md#3",
+      "citation": "portfolio_limits.md §3",
+      "document": "portfolio_limits.md",
+      "section": 3,
+      "heading": "Loan purpose limits",
+      "effective_date": "1 December 2026",
+      "version": "1",
+      "text": "3.1 Loans for any single purpose must not exceed **60%** of the amount issued.\n\n3.2 Loans for small business purposes must not exceed **2%** of the amount issued.",
+      "flagged": false,
+      "score": 0.395
+     },
+     {
+      "source_id": "credit_policy.md#1",
+      "citation": "credit_policy.md §1",
+      "document": "credit_policy.md",
+      "section": 1,
+      "heading": "Scope",
+      "effective_date": "1 December 2026",
+      "version": "1",
+      "text": "This policy sets the eligibility thresholds for new unsecured personal loans.",
+      "flagged": false,
+      "score": 0.3828
+     },
+     {
+      "source_id": "credit_policy.md#5",
+      "citation": "credit_policy.md §5",
+      "document": "credit_policy.md",
+      "section": 5,
+      "heading": "Loan amount",
+      "effective_date": "1 December 2026",
+      "version": "1",
+      "text": "5.1 The minimum loan amount is **$1,000**.\n\n5.2 The maximum loan amount is **$40,000**.\n\n5.3 A loan above **$35,000** requires a second reviewer.",
+      "flagged": false,
+      "score": 0.375
+     }
+    ],
+    "withheld": []
+   }
+  },
+  "gschema-20261212T101353Z-f2d05d": {
+   "tool": "gschema",
+   "ok": true,
+   "result": {
+    "tables": {
+     "loans": [
+      {
+       "column": "loan_id",
+       "type": "BIGINT"
+      },
+      {
+       "column": "loan_amnt",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "funded_amnt",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "term_months",
+       "type": "INTEGER"
+      },
+      {
+       "column": "int_rate",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "installment",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "grade",
+       "type": "VARCHAR"
+      },
+      {
+       "column": "sub_grade",
+       "type": "VARCHAR"
+      },
+      {
+       "column": "emp_length_yrs",
+       "type": "INTEGER"
+      },
+      {
+       "column": "home_ownership",
+       "type": "VARCHAR"
+      },
+      {
+       "column": "annual_inc",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "verification_status",
+       "type": "VARCHAR"
+      },
+      {
+       "column": "issue_date",
+       "type": "DATE"
+      },
+      {
+       "column": "issue_year",
+       "type": "BIGINT"
+      },
+      {
+       "column": "loan_status",
+       "type": "VARCHAR"
+      },
+      {
+       "column": "purpose",
+       "type": "VARCHAR"
+      },
+      {
+       "column": "addr_state",
+       "type": "VARCHAR"
+      },
+      {
+       "column": "dti",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "delinq_2yrs",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "fico_mid",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "inq_last_6mths",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "mths_since_last_delinq",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "open_acc",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "pub_rec",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "revol_bal",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "revol_util",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "total_acc",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "mort_acc",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "pub_rec_bankruptcies",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "credit_history_months",
+       "type": "BIGINT"
+      },
+      {
+       "column": "application_type",
+       "type": "VARCHAR"
+      },
+      {
+       "column": "total_pymnt",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "total_rec_prncp",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "total_rec_int",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "recoveries",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "default_flag",
+       "type": "INTEGER"
+      }
+     ],
+     "loans_model": [
+      {
+       "column": "loan_id",
+       "type": "BIGINT"
+      },
+      {
+       "column": "issue_year",
+       "type": "BIGINT"
+      },
+      {
+       "column": "default_flag",
+       "type": "INTEGER"
+      },
+      {
+       "column": "split",
+       "type": "VARCHAR"
+      },
+      {
+       "column": "loan_amnt",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "term_months",
+       "type": "INTEGER"
+      },
+      {
+       "column": "int_rate",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "installment",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "grade",
+       "type": "VARCHAR"
+      },
+      {
+       "column": "sub_grade",
+       "type": "VARCHAR"
+      },
+      {
+       "column": "emp_length_yrs",
+       "type": "INTEGER"
+      },
+      {
+       "column": "home_ownership",
+       "type": "VARCHAR"
+      },
+      {
+       "column": "annual_inc",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "verification_status",
+       "type": "VARCHAR"
+      },
+      {
+       "column": "purpose",
+       "type": "VARCHAR"
+      },
+      {
+       "column": "dti",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "delinq_2yrs",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "fico_mid",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "inq_last_6mths",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "mths_since_last_delinq",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "open_acc",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "pub_rec",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "revol_bal",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "revol_util",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "total_acc",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "mort_acc",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "pub_rec_bankruptcies",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "credit_history_months",
+       "type": "BIGINT"
+      },
+      {
+       "column": "application_type",
+       "type": "VARCHAR"
+      }
+     ],
+     "loans_model_24m": [
+      {
+       "column": "loan_id",
+       "type": "BIGINT"
+      },
+      {
+       "column": "issue_year",
+       "type": "BIGINT"
+      },
+      {
+       "column": "default_24m",
+       "type": "INTEGER"
+      },
+      {
+       "column": "split",
+       "type": "VARCHAR"
+      },
+      {
+       "column": "loan_amnt",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "term_months",
+       "type": "INTEGER"
+      },
+      {
+       "column": "int_rate",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "installment",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "grade",
+       "type": "VARCHAR"
+      },
+      {
+       "column": "sub_grade",
+       "type": "VARCHAR"
+      },
+      {
+       "column": "emp_length_yrs",
+       "type": "INTEGER"
+      },
+      {
+       "column": "home_ownership",
+       "type": "VARCHAR"
+      },
+      {
+       "column": "annual_inc",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "verification_status",
+       "type": "VARCHAR"
+      },
+      {
+       "column": "purpose",
+       "type": "VARCHAR"
+      },
+      {
+       "column": "dti",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "delinq_2yrs",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "fico_mid",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "inq_last_6mths",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "mths_since_last_delinq",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "open_acc",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "pub_rec",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "revol_bal",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "revol_util",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "total_acc",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "mort_acc",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "pub_rec_bankruptcies",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "credit_history_months",
+       "type": "BIGINT"
+      },
+      {
+       "column": "application_type",
+       "type": "VARCHAR"
+      }
+     ]
+    }
+   }
+  },
+  "gsql-20261212T101357Z-06794d": {
+   "tool": "gsql",
+   "ok": true,
+   "result": {
+    "columns": [
+     "addr_state",
+     "finished_loans",
+     "charge_off_rate"
+    ],
+    "rows": [
+     [
+      "MS",
+      6588,
+      0.2608
+     ],
+     [
+      "NE",
+      3586,
+      0.2518
+     ],
+     [
+      "AR",
+      10047,
+      0.2409
+     ],
+     [
+      "AL",
+      16613,
+      0.2363
+     ],
+     [
+      "OK",
+      12281,
+      0.2348
+     ],
+     [
+      "LA",
+      15499,
+      0.2318
+     ],
+     [
+      "NY",
+      109849,
+      0.2205
+     ],
+     [
+      "NV",
+      20267,
+      0.2192
+     ],
+     [
+      "FL",
+      95611,
+      0.2148
+     ],
+     [
+      "TN",
+      20385,
+      0.2141
+     ],
+     [
+      "IN",
+      21716,
+      0.2141
+     ],
+     [
+      "NM",
+      7362,
+      0.2137
+     ],
+     [
+      "SD",
+      2767,
+      0.2132
+     ],
+     [
+      "MD",
+      31228,
+      0.2131
+     ],
+     [
+      "MO",
+      21261,
+      0.213
+     ]
+    ],
+    "row_count": 15,
+    "truncated": false,
+    "dropped_small_groups": 0,
+    "original_sql": "SELECT addr_state, count(default_flag) AS finished_loans, round(avg(default_flag),4) AS charge_off_rate FROM loans GROUP BY addr_state HAVING count(default_flag) >= 100 ORDER BY charge_off_rate DESC LIMIT 15",
+    "executed_sql": "SELECT addr_state, count(default_flag) AS finished_loans, round(avg(default_flag), 4) AS charge_off_rate, count_star() AS _guard_n FROM loans GROUP BY addr_state HAVING (count(default_flag) >= 100) ORDER BY charge_off_rate DESC LIMIT 15"
+   }
+  },
+  "gsql-20261212T101357Z-da61bc": {
+   "tool": "gsql",
+   "ok": true,
+   "result": {
+    "columns": [
+     "finished_loans",
+     "charge_off_rate"
+    ],
+    "rows": [
+     [
+      1345350,
+      0.1996
+     ]
+    ],
+    "row_count": 1,
+    "truncated": false,
+    "dropped_small_groups": 0,
+    "original_sql": "SELECT count(default_flag) AS finished_loans, round(avg(default_flag),4) AS charge_off_rate FROM loans",
+    "executed_sql": "SELECT count(default_flag) AS finished_loans, round(avg(default_flag), 4) AS charge_off_rate, count_star() AS _guard_n FROM loans"
+   }
+  }
+ }
+}

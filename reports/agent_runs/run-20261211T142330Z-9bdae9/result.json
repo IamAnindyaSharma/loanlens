@@ -1,0 +1,32 @@
+{
+  "run_id": "run-20261211T142330Z-9bdae9",
+  "mode": "goal",
+  "request": "Prepare a risk review of 2016 originations.",
+  "status": "failed",
+  "reason": "model stopped: max_tokens",
+  "usage": {
+    "model_calls": 18,
+    "tokens": 113012,
+    "cost_usd": 0.5115,
+    "tool_steps": 17,
+    "total_spent_all_runs_usd": 1.3287
+  },
+  "evidence_ids": [
+    "gpolicy-20261211T142349Z-583b49",
+    "gpolicy-20261211T142349Z-976630",
+    "gpolicy-20261211T142349Z-dad7c8",
+    "gpython-20261211T142403Z-d788d6",
+    "gpython-20261211T142411Z-44e38e",
+    "gpython-20261211T142421Z-0dd3bd",
+    "gpython-20261211T142435Z-438c07",
+    "gpython-20261211T142437Z-f31a1b",
+    "gschema-20261211T142347Z-9f6e27",
+    "gsql-20261211T142349Z-6573c4",
+    "gsql-20261211T142351Z-494965",
+    "gsql-20261211T142351Z-83bb62",
+    "gsql-20261211T142351Z-a91e6e",
+    "gsql-20261211T142351Z-c0f83b",
+    "gsql-20261211T142351Z-e97002"
+  ],
+  "run_dir": "/Users/onii/Documents/Cisco_ai_agent_task/reports/agent_runs/run-20261211T142330Z-9bdae9"
+}

@@ -1,0 +1,543 @@
+{
+ "run_id": "run-20261212T101755Z-cd4535",
+ "source": "live",
+ "written": "2026-12-12T10:18:00+00:00",
+ "items": {
+  "gpolicy-20261212T101757Z-7b92e9": {
+   "tool": "gpolicy",
+   "ok": true,
+   "inputs": {
+    "question": "When a portfolio measure moves from one issue year to the next, what size of move must be explained in a report?",
+    "k": 5
+   },
+   "result": {
+    "sections": [
+     {
+      "source_id": "reporting_standards.md#6",
+      "citation": "reporting_standards.md §6",
+      "document": "reporting_standards.md",
+      "section": 6,
+      "heading": "Material changes",
+      "effective_date": "1 December 2026",
+      "version": "1",
+      "text": "6.1 A change of more than **10%** in a portfolio measure from one issue year to the next must be explained in the report.",
+      "flagged": false,
+      "score": 0.6473
+     },
+     {
+      "source_id": "portfolio_limits.md#5",
+      "citation": "portfolio_limits.md §5",
+      "document": "portfolio_limits.md",
+      "section": 5,
+      "heading": "Early warning and breaches",
+      "effective_date": "1 December 2026",
+      "version": "1",
+      "text": "5.1 A portfolio measure that reaches **90%** of its limit is reported as an early warning.\n\n5.2 A breach must be reported to the credit risk committee within **5 business days**.",
+      "flagged": false,
+      "score": 0.4339
+     },
+     {
+      "source_id": "portfolio_limits.md#1",
+      "citation": "portfolio_limits.md §1",
+      "document": "portfolio_limits.md",
+      "section": 1,
+      "heading": "How limits are measured",
+      "effective_date": "1 December 2026",
+      "version": "1",
+      "text": "1.1 Each limit is a share of the total loan amount issued in one calendar year.",
+      "flagged": false,
+      "score": 0.4004
+     },
+     {
+      "source_id": "reporting_standards.md#1",
+      "citation": "reporting_standards.md §1",
+      "document": "reporting_standards.md",
+      "section": 1,
+      "heading": "Evidence",
+      "effective_date": "1 December 2026",
+      "version": "1",
+      "text": "1.1 Every number in a report must carry the id of the query or source that produced it.\n\n1.2 Every statement about policy must cite the document and section.",
+      "flagged": false,
+      "score": 0.2846
+     },
+     {
+      "source_id": "reporting_standards.md#4",
+      "citation": "reporting_standards.md §4",
+      "document": "reporting_standards.md",
+      "section": 4,
+      "heading": "Verification",
+      "effective_date": "1 December 2026",
+      "version": "1",
+      "text": "4.1 A reported percentage must match its recomputed value within **0.01 percentage points**. A reported money amount must match within **$1**.\n\n4.2 A draft that fails verification may be retried at most **2** times. Anything still unverified must be listed in the report.",
+      "flagged": false,
+      "score": 0.2745
+     }
+    ],
+    "withheld": []
+   }
+  },
+  "gpolicy-20261212T101757Z-b32c47": {
+   "tool": "gpolicy",
+   "ok": true,
+   "inputs": {
+    "question": "year-over-year change in portfolio metric exceeding threshold requires explanation in reporting, variance commentary",
+    "k": 5
+   },
+   "result": {
+    "sections": [
+     {
+      "source_id": "reporting_standards.md#6",
+      "citation": "reporting_standards.md §6",
+      "document": "reporting_standards.md",
+      "section": 6,
+      "heading": "Material changes",
+      "effective_date": "1 December 2026",
+      "version": "1",
+      "text": "6.1 A change of more than **10%** in a portfolio measure from one issue year to the next must be explained in the report.",
+      "flagged": false,
+      "score": 0.6186
+     },
+     {
+      "source_id": "portfolio_limits.md#5",
+      "citation": "portfolio_limits.md §5",
+      "document": "portfolio_limits.md",
+      "section": 5,
+      "heading": "Early warning and breaches",
+      "effective_date": "1 December 2026",
+      "version": "1",
+      "text": "5.1 A portfolio measure that reaches **90%** of its limit is reported as an early warning.\n\n5.2 A breach must be reported to the credit risk committee within **5 business days**.",
+      "flagged": false,
+      "score": 0.5003
+     },
+     {
+      "source_id": "portfolio_limits.md#1",
+      "citation": "portfolio_limits.md §1",
+      "document": "portfolio_limits.md",
+      "section": 1,
+      "heading": "How limits are measured",
+      "effective_date": "1 December 2026",
+      "version": "1",
+      "text": "1.1 Each limit is a share of the total loan amount issued in one calendar year.",
+      "flagged": false,
+      "score": 0.4137
+     },
+     {
+      "source_id": "portfolio_limits.md#4",
+      "citation": "portfolio_limits.md §4",
+      "document": "portfolio_limits.md",
+      "section": 4,
+      "heading": "Credit grade limit",
+      "effective_date": "1 December 2026",
+      "version": "1",
+      "text": "4.1 Grade E loans must not exceed **5%** of the amount issued.",
+      "flagged": false,
+      "score": 0.3073
+     },
+     {
+      "source_id": "model_governance.md#3",
+      "citation": "model_governance.md §3",
+      "document": "model_governance.md",
+      "section": 3,
+      "heading": "Ranking test",
+      "effective_date": "1 December 2026",
+      "version": "1",
+      "text": "3.1 The model must be revalidated if ROC-AUC, measured on loans with a complete 24-month window, falls below **0.68**.\n\n3.2 A ROC-AUC above **0.90** is treated as data leakage. The model must not be used until the cause is found.",
+      "flagged": false,
+      "score": 0.3041
+     }
+    ],
+    "withheld": []
+   }
+  },
+  "gschema-20261212T101755Z-25b54a": {
+   "tool": "gschema",
+   "ok": true,
+   "result": {
+    "tables": {
+     "loans": [
+      {
+       "column": "loan_id",
+       "type": "BIGINT"
+      },
+      {
+       "column": "loan_amnt",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "funded_amnt",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "term_months",
+       "type": "INTEGER"
+      },
+      {
+       "column": "int_rate",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "installment",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "grade",
+       "type": "VARCHAR"
+      },
+      {
+       "column": "sub_grade",
+       "type": "VARCHAR"
+      },
+      {
+       "column": "emp_length_yrs",
+       "type": "INTEGER"
+      },
+      {
+       "column": "home_ownership",
+       "type": "VARCHAR"
+      },
+      {
+       "column": "annual_inc",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "verification_status",
+       "type": "VARCHAR"
+      },
+      {
+       "column": "issue_date",
+       "type": "DATE"
+      },
+      {
+       "column": "issue_year",
+       "type": "BIGINT"
+      },
+      {
+       "column": "loan_status",
+       "type": "VARCHAR"
+      },
+      {
+       "column": "purpose",
+       "type": "VARCHAR"
+      },
+      {
+       "column": "addr_state",
+       "type": "VARCHAR"
+      },
+      {
+       "column": "dti",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "delinq_2yrs",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "fico_mid",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "inq_last_6mths",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "mths_since_last_delinq",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "open_acc",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "pub_rec",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "revol_bal",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "revol_util",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "total_acc",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "mort_acc",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "pub_rec_bankruptcies",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "credit_history_months",
+       "type": "BIGINT"
+      },
+      {
+       "column": "application_type",
+       "type": "VARCHAR"
+      },
+      {
+       "column": "total_pymnt",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "total_rec_prncp",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "total_rec_int",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "recoveries",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "default_flag",
+       "type": "INTEGER"
+      }
+     ],
+     "loans_model": [
+      {
+       "column": "loan_id",
+       "type": "BIGINT"
+      },
+      {
+       "column": "issue_year",
+       "type": "BIGINT"
+      },
+      {
+       "column": "default_flag",
+       "type": "INTEGER"
+      },
+      {
+       "column": "split",
+       "type": "VARCHAR"
+      },
+      {
+       "column": "loan_amnt",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "term_months",
+       "type": "INTEGER"
+      },
+      {
+       "column": "int_rate",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "installment",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "grade",
+       "type": "VARCHAR"
+      },
+      {
+       "column": "sub_grade",
+       "type": "VARCHAR"
+      },
+      {
+       "column": "emp_length_yrs",
+       "type": "INTEGER"
+      },
+      {
+       "column": "home_ownership",
+       "type": "VARCHAR"
+      },
+      {
+       "column": "annual_inc",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "verification_status",
+       "type": "VARCHAR"
+      },
+      {
+       "column": "purpose",
+       "type": "VARCHAR"
+      },
+      {
+       "column": "dti",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "delinq_2yrs",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "fico_mid",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "inq_last_6mths",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "mths_since_last_delinq",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "open_acc",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "pub_rec",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "revol_bal",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "revol_util",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "total_acc",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "mort_acc",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "pub_rec_bankruptcies",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "credit_history_months",
+       "type": "BIGINT"
+      },
+      {
+       "column": "application_type",
+       "type": "VARCHAR"
+      }
+     ],
+     "loans_model_24m": [
+      {
+       "column": "loan_id",
+       "type": "BIGINT"
+      },
+      {
+       "column": "issue_year",
+       "type": "BIGINT"
+      },
+      {
+       "column": "default_24m",
+       "type": "INTEGER"
+      },
+      {
+       "column": "split",
+       "type": "VARCHAR"
+      },
+      {
+       "column": "loan_amnt",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "term_months",
+       "type": "INTEGER"
+      },
+      {
+       "column": "int_rate",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "installment",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "grade",
+       "type": "VARCHAR"
+      },
+      {
+       "column": "sub_grade",
+       "type": "VARCHAR"
+      },
+      {
+       "column": "emp_length_yrs",
+       "type": "INTEGER"
+      },
+      {
+       "column": "home_ownership",
+       "type": "VARCHAR"
+      },
+      {
+       "column": "annual_inc",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "verification_status",
+       "type": "VARCHAR"
+      },
+      {
+       "column": "purpose",
+       "type": "VARCHAR"
+      },
+      {
+       "column": "dti",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "delinq_2yrs",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "fico_mid",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "inq_last_6mths",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "mths_since_last_delinq",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "open_acc",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "pub_rec",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "revol_bal",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "revol_util",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "total_acc",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "mort_acc",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "pub_rec_bankruptcies",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "credit_history_months",
+       "type": "BIGINT"
+      },
+      {
+       "column": "application_type",
+       "type": "VARCHAR"
+      }
+     ]
+    }
+   }
+  }
+ }
+}

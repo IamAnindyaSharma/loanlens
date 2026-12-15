@@ -1,0 +1,29 @@
+{
+  "run_id": "run-20261212T101255Z-5b780b",
+  "mode": "ask",
+  "request": "Score this loan profile with the risk model and explain the top drivers of its risk: Loan profile: loan_amnt (Loan amount, $) = 16000; term_months (Loan term, months) = 36; int_rate (Interest rate, %) = 13.67; installment (Monthly instalment, $ per month) = 544.29; grade (Credit grade) = C; sub_grade (Credit sub-grade) = C3; emp_length_yrs (Years in employment (10 means 10 or more)) = 2; home_ownership (Home ownership) = RENT; annual_inc (Annual income, $ per year) = 65000; verification_status (Income verification) = Verified; purpose (Loan purpose) = car; dti (Debt-to-income ratio, %) = 2.81; delinq_2yrs (Delinquencies in the last 2 years) = 0; fico_mid (FICO score) = 677; inq_last_6mths (Credit inquiries in the last 6 months) = 5; mths_since_last_delinq (Months since last delinquency, months) = none on record (never delinquent); open_acc (Open credit accounts) = 6; pub_rec (Derogatory public records) = 0; revol_bal (Revolving balance, $) = 10135; revol_util (Revolving credit utilisation, %) = 50.9; total_acc (Total credit accounts ever) = 9; mort_acc (Mortgage accounts) = 0; pub_rec_bankruptcies (Bankruptcies on public record) = 0; credit_history_months (Length of credit history, months) = 49; application_type (Application type) = Individual.",
+  "configuration": "A",
+  "verification": null,
+  "approval": null,
+  "turns": 2,
+  "status": "done",
+  "agent_status": "done",
+  "agent_reason": "",
+  "answer": "**Model v2 estimates a 15.3% chance of default within 24 months of issue** [gscore-20261212T101258Z-68311c]. I left months since last delinquency empty because none is on record.\n\n**Top drivers.** These describe what moved the score, not what causes default.\n1. **Credit inquiries in the last 6 months (5)** raises risk. It is the largest driver, with a SHAP value of 0.3766 [gscore-20261212T101258Z-68311c].\n2. **Monthly instalment ($544.29)** raises risk, with a SHAP value of 0.1285 [gscore-20261212T101258Z-68311c].\n3. **Credit sub-grade (C3)** raises risk, with a SHAP value of 0.1104 [gscore-20261212T101258Z-68311c].\n4. **Annual income ($65,000)** lowers risk, with a SHAP value of -0.1002 [gscore-20261212T101258Z-68311c].\n5. **Interest rate (13.67%)** raises risk, with a SHAP value of 0.0885 [gscore-20261212T101258Z-68311c].\n\nModel caveat: probabilities from model v2 are chances of default within 24 months of issue, not over the life of the loan. For loans issued around 2016 they ran about a quarter below what actually happened. The ranking from safest to riskiest is reliable.\n\nThis system does not approve or decline individual applications. A credit officer must review this loan.\n\n---\nModel caveat: probabilities from model v2 are chances of default within 24 months of issue, not over the life of the loan; for loans issued around 2016 they ran about a quarter below what actually happened; the ranking from safest to riskiest is reliable.\n\nMaturity caveat: the data ends in 2018Q4 and loans still running are excluded, so finished loans from recent years are not a fair sample. For 2016 the observed default rate is probably inflated (defaults finish early); for 2018 it is likely deflated. Recent loans should not be read as simply safer.",
+  "notes": [
+    "Model caveat: probabilities from model v2 are chances of default within 24 months of issue, not over the life of the loan; for loans issued around 2016 they ran about a quarter below what actually happened; the ranking from safest to riskiest is reliable.",
+    "Maturity caveat: the data ends in 2018Q4 and loans still running are excluded, so finished loans from recent years are not a fair sample. For 2016 the observed default rate is probably inflated (defaults finish early); for 2018 it is likely deflated. Recent loans should not be read as simply safer."
+  ],
+  "usage": {
+    "model_calls": 2,
+    "tokens": 12413,
+    "cost_usd": 0.031,
+    "tool_steps": 2,
+    "total_spent_all_runs_usd": 5.1182
+  },
+  "evidence_ids": [
+    "gschema-20261212T101255Z-488c23",
+    "gscore-20261212T101258Z-68311c"
+  ],
+  "run_dir": "/Users/onii/Documents/Cisco_ai_agent_task/evals/results/agent_runs/run-20261212T101255Z-5b780b"
+}

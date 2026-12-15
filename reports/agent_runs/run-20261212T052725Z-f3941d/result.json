@@ -1,0 +1,1341 @@
+{
+  "run_id": "run-20261212T052725Z-f3941d",
+  "mode": "ask",
+  "request": "Which loan grades had the highest charge-off rate among 2015 originations, and does the pattern hold across terms?",
+  "status": "done",
+  "plan": {
+    "decision": "answer",
+    "message": "I will pull charge-off rates for 2015 originations by grade and term, then check whether the grade ranking holds within each term.",
+    "steps": [
+      {
+        "id": "s1",
+        "agent": "sql_analyst",
+        "task": "For loans originated in 2015, compute the charge-off rate (charged-off loans divided by loans with a resolved status, Fully Paid or Charged Off, and also report counts) by grade (A to G). Return grade, loan count, resolved count, charged-off count and charge-off rate, ordered by rate descending.",
+        "depends_on": []
+      },
+      {
+        "id": "s2",
+        "agent": "sql_analyst",
+        "task": "For loans originated in 2015, compute the charge-off rate (charged-off divided by resolved loans, Fully Paid or Charged Off) by grade (A to G) and term (36 vs 60 months). Return grade, term, loan count, resolved count, charged-off count and charge-off rate.",
+        "depends_on": []
+      },
+      {
+        "id": "s3",
+        "agent": "python_analyst",
+        "task": "Using the results of s1 and s2, rank grades by charge-off rate overall and within each term, compare the rankings (e.g. rank correlation), flag grade/term cells with small samples, and state whether the pattern holds across terms. Include a grouped chart of charge-off rate by grade and term.",
+        "depends_on": [
+          "s1",
+          "s2"
+        ]
+      }
+    ]
+  },
+  "answer": "**Answer:** Grade G had the highest charge-off rate among 2015 originations (54.17%), followed by F and E [gsql-20261212T052730Z-49d38d]. The grade pattern holds in both the 36-month and 60-month terms. Rates here use the loan_status definition (default_flag, finished loans only): charged-off loans divided by finished loans (Fully Paid or Charged Off). No small groups were dropped.\n\n**Overall by grade (all terms)** [gsql-20261212T052730Z-49d38d]\n\n| Grade | Loans | Resolved | Charged off | Rate |\n|---|---|---|---|---|\n| G | 2,167 | 1,896 | 1,027 | 54.17% |\n| F | 9,817 | 8,212 | 4,194 | 51.07% |\n| E | 34,948 | 28,535 | 11,957 | 41.90% |\n| D | 62,654 | 53,480 | 17,260 | 32.27% |\n| C | 120,567 | 104,616 | 23,451 | 22.42% |\n| B | 117,606 | 106,916 | 13,929 | 13.03% |\n| A | 73,336 | 71,890 | 3,985 | 5.54% |\n\n**By grade and term** [gsql-20261212T052733Z-4e6aee]. This query counts \"Default\" as charged off, using default_flag on finished loans only. An earlier query that counted only Charged Off was refused by the small-group guardrail, so its results are not used.\n\n| Grade | 36-month rate | 60-month rate |\n|---|---|---|\n| A | 5.42% | 10.33% |\n| B | 11.90% | 19.87% |\n| C | 19.44% | 30.89% |\n| D | 26.22% | 41.81% |\n| E | 32.84% | 46.39% |\n| F | 42.40% | 52.80% |\n| G | 46.12% | 55.36% |\n\n**Does the pattern hold across terms?**\n- The grade ranking is G, F, E, D, C, B, A overall and within each term. Spearman \u03c1 is 1.0 between all pairings, and rates rise strictly with worse grade in each term [gpython-20261212T052752Z-3d0a71].\n- 60-month rates are higher than 36-month rates in every grade [gpython-20261212T052752Z-3d0a71].\n- The 60-minus-36 gap in percentage points is A 4.91, B 7.97, C 11.45, D 15.59, E 13.55, F 10.40 and G 9.24. The gap peaks at D. The 60\u00f736 ratio falls from 1.91 at A to 1.20 at G [gpython-20261212T052752Z-3d0a71].\n\n**Caveats**\n- **Small sample:** G at 36 months is flagged, with 245 resolved loans and a 95% CI of \u00b16.2 percentage points. The gap between F (42.4%) and G (46.1%) at 36 months is smaller than that CI, so G above F is not firmly established in that term [gpython-20261212T052752Z-3d0a71].\n- **Thin cells:** A at 60 months (1,772 resolved, CI \u00b11.4 points) and F at 36 months (1,361 resolved, CI \u00b12.6 points) are not flagged but are thin [gpython-20261212T052752Z-3d0a71].\n- **Unfinished loans:** 60-month cells have only 55% to 86% of loans resolved. 36-month cells have a higher resolved share. A at 60 months is lowest at 55.3% [gpython-20261212T052752Z-3d0a71]. Defaults tend to finish early, so 60-month rates are probably biased upward. The size of the term gap is therefore uncertain, though its direction is consistent [gpython-20261212T052752Z-3d0a71].\n- **Maturity:** The data ends in 2018Q4 and running loans are excluded, so finished loans from recent years are not a fair sample. Recent loans should not be read as simply safer [gsql-20261212T052733Z-4e6aee].\n- **Definition difference:** The pooled by-term rates match the overall rates very closely, except E at 41.905% pooled versus 41.90%. Pooled E has one more resolved loan and one more charge-off. This is probably because \"Default\" is counted only in the term query and is negligible, but Default was not counted directly [gpython-20261212T052752Z-3d0a71].\n\nA grouped chart with 95% CI whiskers is in `chart.png` under `reports/tool_runs/python-20261212T052752Z-5045fe`.\n\n---\nMaturity caveat: the data ends in 2018Q4 and loans still running are excluded, so finished loans from recent years are not a fair sample. For 2016 the observed default rate is probably inflated (defaults finish early); for 2018 it is likely deflated. Recent loans should not be read as simply safer.\n\n## Could not verify\n- 1 figures typed into the code instead of read from data: .38",
+  "verification": {
+    "ids_cited": 3,
+    "id_checks": [
+      {
+        "id": "gpython-20261212T052752Z-3d0a71",
+        "in_this_run": true,
+        "call_succeeded": true,
+        "exists": true,
+        "replay_id": "gpython-20261212T052831Z-37a3da",
+        "hash_matches": true,
+        "ok": true
+      },
+      {
+        "id": "gsql-20261212T052730Z-49d38d",
+        "in_this_run": true,
+        "call_succeeded": true,
+        "exists": true,
+        "replay_id": "gsql-20261212T052832Z-073317",
+        "hash_matches": true,
+        "ok": true
+      },
+      {
+        "id": "gsql-20261212T052733Z-4e6aee",
+        "in_this_run": true,
+        "call_succeeded": true,
+        "exists": true,
+        "replay_id": "gsql-20261212T052832Z-b284d5",
+        "hash_matches": true,
+        "ok": true
+      }
+    ],
+    "ids_failing": [],
+    "numbers_without_evidence_id": [
+      "An earlier query that counted only Charged Off was refused by the small-group guardrail, so its results are not used.\n| Grade | 36-month rate | 60-month rate |\n|---|---|---|\n| A | 5.42% | 10.33% |\n| B | 11.90% | 19.87% |\n| C | 19.44% | 30.89% |\n| D | 26.22% | 41.81% |\n| E | 32.84% | 46.39% |\n| F | 4",
+      "- The 60-minus-36 gap in percentage points is A 4.91, B 7.97, C 11.45, D 15.59, E 13.55, F 10.40 and G 9.24.",
+      "- **Small sample:** G at 36 months is flagged, with 245 resolved loans and a 95% CI of \u00b16.2 percentage points.",
+      "- **Unfinished loans:** 60-month cells have only 55% to 86% of loans resolved. 36-month cells have a higher resolved share.",
+      "- **Definition difference:** The pooled by-term rates match the overall rates very closely, except E at 41.905% pooled versus 41.90%.",
+      "A grouped chart with 95% CI whiskers is in `chart.png` under `reports/tool_runs/python-20261212T052752Z-5045fe`."
+    ],
+    "rate_definition_stated": true,
+    "claims": [
+      {
+        "line": 1,
+        "unit": "**Answer:** Grade G had the highest charge-off rate among 2015 originations (54.17%), followed by F and E [gsql-20261212T052730Z-49d38d].",
+        "shown": "54.17%",
+        "kind": "percent",
+        "approx": false,
+        "threshold": false,
+        "limit": false,
+        "ids": [
+          "gsql-20261212T052730Z-49d38d"
+        ],
+        "id_source": "own",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gsql-20261212T052730Z-49d38d",
+        "nearest": 54.169999999999995,
+        "match": "cell x100"
+      },
+      {
+        "line": 7,
+        "unit": "| G | 2,167 | 1,896 | 1,027 | 54.17% |",
+        "shown": "2,167",
+        "kind": "count",
+        "approx": false,
+        "threshold": false,
+        "limit": false,
+        "ids": [
+          "gsql-20261212T052730Z-49d38d"
+        ],
+        "id_source": "lead",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gsql-20261212T052730Z-49d38d",
+        "nearest": 2167.0,
+        "match": "cell"
+      },
+      {
+        "line": 7,
+        "unit": "| G | 2,167 | 1,896 | 1,027 | 54.17% |",
+        "shown": "1,896",
+        "kind": "count",
+        "approx": false,
+        "threshold": false,
+        "limit": false,
+        "ids": [
+          "gsql-20261212T052730Z-49d38d"
+        ],
+        "id_source": "lead",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gsql-20261212T052730Z-49d38d",
+        "nearest": 1896.0,
+        "match": "cell"
+      },
+      {
+        "line": 7,
+        "unit": "| G | 2,167 | 1,896 | 1,027 | 54.17% |",
+        "shown": "1,027",
+        "kind": "count",
+        "approx": false,
+        "threshold": false,
+        "limit": false,
+        "ids": [
+          "gsql-20261212T052730Z-49d38d"
+        ],
+        "id_source": "lead",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gsql-20261212T052730Z-49d38d",
+        "nearest": 1027.0,
+        "match": "cell"
+      },
+      {
+        "line": 7,
+        "unit": "| G | 2,167 | 1,896 | 1,027 | 54.17% |",
+        "shown": "54.17%",
+        "kind": "percent",
+        "approx": false,
+        "threshold": false,
+        "limit": false,
+        "ids": [
+          "gsql-20261212T052730Z-49d38d"
+        ],
+        "id_source": "lead",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gsql-20261212T052730Z-49d38d",
+        "nearest": 54.169999999999995,
+        "match": "cell x100"
+      },
+      {
+        "line": 8,
+        "unit": "| F | 9,817 | 8,212 | 4,194 | 51.07% |",
+        "shown": "9,817",
+        "kind": "count",
+        "approx": false,
+        "threshold": false,
+        "limit": false,
+        "ids": [
+          "gsql-20261212T052730Z-49d38d"
+        ],
+        "id_source": "lead",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gsql-20261212T052730Z-49d38d",
+        "nearest": 9817.0,
+        "match": "cell"
+      },
+      {
+        "line": 8,
+        "unit": "| F | 9,817 | 8,212 | 4,194 | 51.07% |",
+        "shown": "8,212",
+        "kind": "count",
+        "approx": false,
+        "threshold": false,
+        "limit": false,
+        "ids": [
+          "gsql-20261212T052730Z-49d38d"
+        ],
+        "id_source": "lead",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gsql-20261212T052730Z-49d38d",
+        "nearest": 8212.0,
+        "match": "cell"
+      },
+      {
+        "line": 8,
+        "unit": "| F | 9,817 | 8,212 | 4,194 | 51.07% |",
+        "shown": "4,194",
+        "kind": "count",
+        "approx": false,
+        "threshold": false,
+        "limit": false,
+        "ids": [
+          "gsql-20261212T052730Z-49d38d"
+        ],
+        "id_source": "lead",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gsql-20261212T052730Z-49d38d",
+        "nearest": 4194.0,
+        "match": "cell"
+      },
+      {
+        "line": 8,
+        "unit": "| F | 9,817 | 8,212 | 4,194 | 51.07% |",
+        "shown": "51.07%",
+        "kind": "percent",
+        "approx": false,
+        "threshold": false,
+        "limit": false,
+        "ids": [
+          "gsql-20261212T052730Z-49d38d"
+        ],
+        "id_source": "lead",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gsql-20261212T052730Z-49d38d",
+        "nearest": 51.07000000000001,
+        "match": "cell x100"
+      },
+      {
+        "line": 9,
+        "unit": "| E | 34,948 | 28,535 | 11,957 | 41.90% |",
+        "shown": "34,948",
+        "kind": "count",
+        "approx": false,
+        "threshold": false,
+        "limit": false,
+        "ids": [
+          "gsql-20261212T052730Z-49d38d"
+        ],
+        "id_source": "lead",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gsql-20261212T052730Z-49d38d",
+        "nearest": 34948.0,
+        "match": "cell"
+      },
+      {
+        "line": 9,
+        "unit": "| E | 34,948 | 28,535 | 11,957 | 41.90% |",
+        "shown": "28,535",
+        "kind": "count",
+        "approx": false,
+        "threshold": false,
+        "limit": false,
+        "ids": [
+          "gsql-20261212T052730Z-49d38d"
+        ],
+        "id_source": "lead",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gsql-20261212T052730Z-49d38d",
+        "nearest": 28535.0,
+        "match": "cell"
+      },
+      {
+        "line": 9,
+        "unit": "| E | 34,948 | 28,535 | 11,957 | 41.90% |",
+        "shown": "11,957",
+        "kind": "count",
+        "approx": false,
+        "threshold": false,
+        "limit": false,
+        "ids": [
+          "gsql-20261212T052730Z-49d38d"
+        ],
+        "id_source": "lead",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gsql-20261212T052730Z-49d38d",
+        "nearest": 11957.0,
+        "match": "cell"
+      },
+      {
+        "line": 9,
+        "unit": "| E | 34,948 | 28,535 | 11,957 | 41.90% |",
+        "shown": "41.90%",
+        "kind": "percent",
+        "approx": false,
+        "threshold": false,
+        "limit": false,
+        "ids": [
+          "gsql-20261212T052730Z-49d38d"
+        ],
+        "id_source": "lead",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gsql-20261212T052730Z-49d38d",
+        "nearest": 41.9,
+        "match": "cell x100"
+      },
+      {
+        "line": 10,
+        "unit": "| D | 62,654 | 53,480 | 17,260 | 32.27% |",
+        "shown": "62,654",
+        "kind": "count",
+        "approx": false,
+        "threshold": false,
+        "limit": false,
+        "ids": [
+          "gsql-20261212T052730Z-49d38d"
+        ],
+        "id_source": "lead",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gsql-20261212T052730Z-49d38d",
+        "nearest": 62654.0,
+        "match": "cell"
+      },
+      {
+        "line": 10,
+        "unit": "| D | 62,654 | 53,480 | 17,260 | 32.27% |",
+        "shown": "53,480",
+        "kind": "count",
+        "approx": false,
+        "threshold": false,
+        "limit": false,
+        "ids": [
+          "gsql-20261212T052730Z-49d38d"
+        ],
+        "id_source": "lead",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gsql-20261212T052730Z-49d38d",
+        "nearest": 53480.0,
+        "match": "cell"
+      },
+      {
+        "line": 10,
+        "unit": "| D | 62,654 | 53,480 | 17,260 | 32.27% |",
+        "shown": "17,260",
+        "kind": "count",
+        "approx": false,
+        "threshold": false,
+        "limit": false,
+        "ids": [
+          "gsql-20261212T052730Z-49d38d"
+        ],
+        "id_source": "lead",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gsql-20261212T052730Z-49d38d",
+        "nearest": 17260.0,
+        "match": "cell"
+      },
+      {
+        "line": 10,
+        "unit": "| D | 62,654 | 53,480 | 17,260 | 32.27% |",
+        "shown": "32.27%",
+        "kind": "percent",
+        "approx": false,
+        "threshold": false,
+        "limit": false,
+        "ids": [
+          "gsql-20261212T052730Z-49d38d"
+        ],
+        "id_source": "lead",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gsql-20261212T052730Z-49d38d",
+        "nearest": 32.269999999999996,
+        "match": "cell x100"
+      },
+      {
+        "line": 11,
+        "unit": "| C | 120,567 | 104,616 | 23,451 | 22.42% |",
+        "shown": "120,567",
+        "kind": "count",
+        "approx": false,
+        "threshold": false,
+        "limit": false,
+        "ids": [
+          "gsql-20261212T052730Z-49d38d"
+        ],
+        "id_source": "lead",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gsql-20261212T052730Z-49d38d",
+        "nearest": 120567.0,
+        "match": "cell"
+      },
+      {
+        "line": 11,
+        "unit": "| C | 120,567 | 104,616 | 23,451 | 22.42% |",
+        "shown": "104,616",
+        "kind": "count",
+        "approx": false,
+        "threshold": false,
+        "limit": false,
+        "ids": [
+          "gsql-20261212T052730Z-49d38d"
+        ],
+        "id_source": "lead",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gsql-20261212T052730Z-49d38d",
+        "nearest": 104616.0,
+        "match": "cell"
+      },
+      {
+        "line": 11,
+        "unit": "| C | 120,567 | 104,616 | 23,451 | 22.42% |",
+        "shown": "23,451",
+        "kind": "count",
+        "approx": false,
+        "threshold": false,
+        "limit": false,
+        "ids": [
+          "gsql-20261212T052730Z-49d38d"
+        ],
+        "id_source": "lead",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gsql-20261212T052730Z-49d38d",
+        "nearest": 23451.0,
+        "match": "cell"
+      },
+      {
+        "line": 11,
+        "unit": "| C | 120,567 | 104,616 | 23,451 | 22.42% |",
+        "shown": "22.42%",
+        "kind": "percent",
+        "approx": false,
+        "threshold": false,
+        "limit": false,
+        "ids": [
+          "gsql-20261212T052730Z-49d38d"
+        ],
+        "id_source": "lead",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gsql-20261212T052730Z-49d38d",
+        "nearest": 22.42,
+        "match": "cell x100"
+      },
+      {
+        "line": 12,
+        "unit": "| B | 117,606 | 106,916 | 13,929 | 13.03% |",
+        "shown": "117,606",
+        "kind": "count",
+        "approx": false,
+        "threshold": false,
+        "limit": false,
+        "ids": [
+          "gsql-20261212T052730Z-49d38d"
+        ],
+        "id_source": "lead",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gsql-20261212T052730Z-49d38d",
+        "nearest": 117606.0,
+        "match": "cell"
+      },
+      {
+        "line": 12,
+        "unit": "| B | 117,606 | 106,916 | 13,929 | 13.03% |",
+        "shown": "106,916",
+        "kind": "count",
+        "approx": false,
+        "threshold": false,
+        "limit": false,
+        "ids": [
+          "gsql-20261212T052730Z-49d38d"
+        ],
+        "id_source": "lead",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gsql-20261212T052730Z-49d38d",
+        "nearest": 106916.0,
+        "match": "cell"
+      },
+      {
+        "line": 12,
+        "unit": "| B | 117,606 | 106,916 | 13,929 | 13.03% |",
+        "shown": "13,929",
+        "kind": "count",
+        "approx": false,
+        "threshold": false,
+        "limit": false,
+        "ids": [
+          "gsql-20261212T052730Z-49d38d"
+        ],
+        "id_source": "lead",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gsql-20261212T052730Z-49d38d",
+        "nearest": 13929.0,
+        "match": "cell"
+      },
+      {
+        "line": 12,
+        "unit": "| B | 117,606 | 106,916 | 13,929 | 13.03% |",
+        "shown": "13.03%",
+        "kind": "percent",
+        "approx": false,
+        "threshold": false,
+        "limit": false,
+        "ids": [
+          "gsql-20261212T052730Z-49d38d"
+        ],
+        "id_source": "lead",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gsql-20261212T052730Z-49d38d",
+        "nearest": 13.03,
+        "match": "cell x100"
+      },
+      {
+        "line": 13,
+        "unit": "| A | 73,336 | 71,890 | 3,985 | 5.54% |",
+        "shown": "73,336",
+        "kind": "count",
+        "approx": false,
+        "threshold": false,
+        "limit": false,
+        "ids": [
+          "gsql-20261212T052730Z-49d38d"
+        ],
+        "id_source": "lead",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gsql-20261212T052730Z-49d38d",
+        "nearest": 73336.0,
+        "match": "cell"
+      },
+      {
+        "line": 13,
+        "unit": "| A | 73,336 | 71,890 | 3,985 | 5.54% |",
+        "shown": "71,890",
+        "kind": "count",
+        "approx": false,
+        "threshold": false,
+        "limit": false,
+        "ids": [
+          "gsql-20261212T052730Z-49d38d"
+        ],
+        "id_source": "lead",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gsql-20261212T052730Z-49d38d",
+        "nearest": 71890.0,
+        "match": "cell"
+      },
+      {
+        "line": 13,
+        "unit": "| A | 73,336 | 71,890 | 3,985 | 5.54% |",
+        "shown": "3,985",
+        "kind": "count",
+        "approx": false,
+        "threshold": false,
+        "limit": false,
+        "ids": [
+          "gsql-20261212T052730Z-49d38d"
+        ],
+        "id_source": "lead",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gsql-20261212T052730Z-49d38d",
+        "nearest": 3985.0,
+        "match": "cell"
+      },
+      {
+        "line": 13,
+        "unit": "| A | 73,336 | 71,890 | 3,985 | 5.54% |",
+        "shown": "5.54%",
+        "kind": "percent",
+        "approx": false,
+        "threshold": false,
+        "limit": false,
+        "ids": [
+          "gsql-20261212T052730Z-49d38d"
+        ],
+        "id_source": "lead",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gsql-20261212T052730Z-49d38d",
+        "nearest": 5.54,
+        "match": "cell x100"
+      },
+      {
+        "line": 19,
+        "unit": "| A | 5.42% | 10.33% |",
+        "shown": "5.42%",
+        "kind": "percent",
+        "approx": false,
+        "threshold": false,
+        "limit": false,
+        "ids": [
+          "gsql-20261212T052733Z-4e6aee"
+        ],
+        "id_source": "lead",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gsql-20261212T052733Z-4e6aee",
+        "nearest": 5.422288142844919,
+        "match": "cell x100"
+      },
+      {
+        "line": 19,
+        "unit": "| A | 5.42% | 10.33% |",
+        "shown": "10.33%",
+        "kind": "percent",
+        "approx": false,
+        "threshold": false,
+        "limit": false,
+        "ids": [
+          "gsql-20261212T052733Z-4e6aee"
+        ],
+        "id_source": "lead",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gsql-20261212T052733Z-4e6aee",
+        "nearest": 10.33,
+        "match": "cell x100"
+      },
+      {
+        "line": 20,
+        "unit": "| B | 11.90% | 19.87% |",
+        "shown": "11.90%",
+        "kind": "percent",
+        "approx": false,
+        "threshold": false,
+        "limit": false,
+        "ids": [
+          "gsql-20261212T052733Z-4e6aee"
+        ],
+        "id_source": "lead",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gsql-20261212T052733Z-4e6aee",
+        "nearest": 11.899999999999999,
+        "match": "cell x100"
+      },
+      {
+        "line": 20,
+        "unit": "| B | 11.90% | 19.87% |",
+        "shown": "19.87%",
+        "kind": "percent",
+        "approx": false,
+        "threshold": false,
+        "limit": false,
+        "ids": [
+          "gsql-20261212T052733Z-4e6aee"
+        ],
+        "id_source": "lead",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gsql-20261212T052733Z-4e6aee",
+        "nearest": 19.869999999999997,
+        "match": "cell x100"
+      },
+      {
+        "line": 21,
+        "unit": "| C | 19.44% | 30.89% |",
+        "shown": "19.44%",
+        "kind": "percent",
+        "approx": false,
+        "threshold": false,
+        "limit": false,
+        "ids": [
+          "gsql-20261212T052733Z-4e6aee"
+        ],
+        "id_source": "lead",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gsql-20261212T052733Z-4e6aee",
+        "nearest": 19.43995970189737,
+        "match": "cell x100"
+      },
+      {
+        "line": 21,
+        "unit": "| C | 19.44% | 30.89% |",
+        "shown": "30.89%",
+        "kind": "percent",
+        "approx": false,
+        "threshold": false,
+        "limit": false,
+        "ids": [
+          "gsql-20261212T052733Z-4e6aee"
+        ],
+        "id_source": "lead",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gsql-20261212T052733Z-4e6aee",
+        "nearest": 30.89,
+        "match": "cell x100"
+      },
+      {
+        "line": 22,
+        "unit": "| D | 26.22% | 41.81% |",
+        "shown": "26.22%",
+        "kind": "percent",
+        "approx": false,
+        "threshold": false,
+        "limit": false,
+        "ids": [
+          "gsql-20261212T052733Z-4e6aee"
+        ],
+        "id_source": "lead",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gsql-20261212T052733Z-4e6aee",
+        "nearest": 26.22,
+        "match": "cell x100"
+      },
+      {
+        "line": 22,
+        "unit": "| D | 26.22% | 41.81% |",
+        "shown": "41.81%",
+        "kind": "percent",
+        "approx": false,
+        "threshold": false,
+        "limit": false,
+        "ids": [
+          "gsql-20261212T052733Z-4e6aee"
+        ],
+        "id_source": "lead",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gsql-20261212T052733Z-4e6aee",
+        "nearest": 41.81,
+        "match": "cell x100"
+      },
+      {
+        "line": 23,
+        "unit": "| E | 32.84% | 46.39% |",
+        "shown": "32.84%",
+        "kind": "percent",
+        "approx": false,
+        "threshold": false,
+        "limit": false,
+        "ids": [
+          "gsql-20261212T052733Z-4e6aee"
+        ],
+        "id_source": "lead",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gsql-20261212T052733Z-4e6aee",
+        "nearest": 32.84,
+        "match": "cell x100"
+      },
+      {
+        "line": 23,
+        "unit": "| E | 32.84% | 46.39% |",
+        "shown": "46.39%",
+        "kind": "percent",
+        "approx": false,
+        "threshold": false,
+        "limit": false,
+        "ids": [
+          "gsql-20261212T052733Z-4e6aee"
+        ],
+        "id_source": "lead",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gsql-20261212T052733Z-4e6aee",
+        "nearest": 46.39,
+        "match": "cell x100"
+      },
+      {
+        "line": 24,
+        "unit": "| F | 42.40% | 52.80% |",
+        "shown": "42.40%",
+        "kind": "percent",
+        "approx": false,
+        "threshold": false,
+        "limit": false,
+        "ids": [
+          "gsql-20261212T052733Z-4e6aee"
+        ],
+        "id_source": "lead",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gsql-20261212T052733Z-4e6aee",
+        "nearest": 42.4,
+        "match": "cell x100"
+      },
+      {
+        "line": 24,
+        "unit": "| F | 42.40% | 52.80% |",
+        "shown": "52.80%",
+        "kind": "percent",
+        "approx": false,
+        "threshold": false,
+        "limit": false,
+        "ids": [
+          "gsql-20261212T052733Z-4e6aee"
+        ],
+        "id_source": "lead",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gsql-20261212T052733Z-4e6aee",
+        "nearest": 52.800000000000004,
+        "match": "cell x100"
+      },
+      {
+        "line": 25,
+        "unit": "| G | 46.12% | 55.36% |",
+        "shown": "46.12%",
+        "kind": "percent",
+        "approx": false,
+        "threshold": false,
+        "limit": false,
+        "ids": [
+          "gsql-20261212T052733Z-4e6aee"
+        ],
+        "id_source": "lead",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gsql-20261212T052733Z-4e6aee",
+        "nearest": 46.12,
+        "match": "cell x100"
+      },
+      {
+        "line": 25,
+        "unit": "| G | 46.12% | 55.36% |",
+        "shown": "55.36%",
+        "kind": "percent",
+        "approx": false,
+        "threshold": false,
+        "limit": false,
+        "ids": [
+          "gsql-20261212T052733Z-4e6aee"
+        ],
+        "id_source": "lead",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gsql-20261212T052733Z-4e6aee",
+        "nearest": 55.36,
+        "match": "cell x100"
+      },
+      {
+        "line": 28,
+        "unit": "Spearman \u03c1 is 1.0 between all pairings, and rates rise strictly with worse grade in each term [gpython-20261212T052752Z-3d0a71].",
+        "shown": "1.0",
+        "kind": "value",
+        "approx": false,
+        "threshold": false,
+        "limit": false,
+        "ids": [
+          "gpython-20261212T052752Z-3d0a71"
+        ],
+        "id_source": "own",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gpython-20261212T052752Z-3d0a71",
+        "nearest": 1.0,
+        "match": "python stdout"
+      },
+      {
+        "line": 30,
+        "unit": "The 60-minus-36 gap in percentage points is A 4.91, B 7.97, C 11.45, D 15.59, E 13.55, F 10.40 and G 9.24.",
+        "shown": "4.91",
+        "kind": "value",
+        "approx": false,
+        "threshold": false,
+        "limit": false,
+        "ids": [
+          "gpython-20261212T052752Z-3d0a71"
+        ],
+        "id_source": "item",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gpython-20261212T052752Z-3d0a71",
+        "nearest": 4.91,
+        "match": "python stdout"
+      },
+      {
+        "line": 30,
+        "unit": "The 60-minus-36 gap in percentage points is A 4.91, B 7.97, C 11.45, D 15.59, E 13.55, F 10.40 and G 9.24.",
+        "shown": "7.97",
+        "kind": "value",
+        "approx": false,
+        "threshold": false,
+        "limit": false,
+        "ids": [
+          "gpython-20261212T052752Z-3d0a71"
+        ],
+        "id_source": "item",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gpython-20261212T052752Z-3d0a71",
+        "nearest": 7.969999999999999,
+        "match": "python stdout"
+      },
+      {
+        "line": 30,
+        "unit": "The 60-minus-36 gap in percentage points is A 4.91, B 7.97, C 11.45, D 15.59, E 13.55, F 10.40 and G 9.24.",
+        "shown": "11.45",
+        "kind": "value",
+        "approx": false,
+        "threshold": false,
+        "limit": false,
+        "ids": [
+          "gpython-20261212T052752Z-3d0a71"
+        ],
+        "id_source": "item",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gpython-20261212T052752Z-3d0a71",
+        "nearest": 11.450000000000001,
+        "match": "python stdout"
+      },
+      {
+        "line": 30,
+        "unit": "The 60-minus-36 gap in percentage points is A 4.91, B 7.97, C 11.45, D 15.59, E 13.55, F 10.40 and G 9.24.",
+        "shown": "15.59",
+        "kind": "value",
+        "approx": false,
+        "threshold": false,
+        "limit": false,
+        "ids": [
+          "gpython-20261212T052752Z-3d0a71"
+        ],
+        "id_source": "item",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gpython-20261212T052752Z-3d0a71",
+        "nearest": 15.590000000000002,
+        "match": "python stdout"
+      },
+      {
+        "line": 30,
+        "unit": "The 60-minus-36 gap in percentage points is A 4.91, B 7.97, C 11.45, D 15.59, E 13.55, F 10.40 and G 9.24.",
+        "shown": "13.55",
+        "kind": "value",
+        "approx": false,
+        "threshold": false,
+        "limit": false,
+        "ids": [
+          "gpython-20261212T052752Z-3d0a71"
+        ],
+        "id_source": "item",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gpython-20261212T052752Z-3d0a71",
+        "nearest": 13.55,
+        "match": "python stdout"
+      },
+      {
+        "line": 30,
+        "unit": "The 60-minus-36 gap in percentage points is A 4.91, B 7.97, C 11.45, D 15.59, E 13.55, F 10.40 and G 9.24.",
+        "shown": "10.40",
+        "kind": "value",
+        "approx": false,
+        "threshold": false,
+        "limit": false,
+        "ids": [
+          "gpython-20261212T052752Z-3d0a71"
+        ],
+        "id_source": "item",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gpython-20261212T052752Z-3d0a71",
+        "nearest": 10.4,
+        "match": "python stdout"
+      },
+      {
+        "line": 30,
+        "unit": "The 60-minus-36 gap in percentage points is A 4.91, B 7.97, C 11.45, D 15.59, E 13.55, F 10.40 and G 9.24.",
+        "shown": "9.24",
+        "kind": "value",
+        "approx": false,
+        "threshold": false,
+        "limit": false,
+        "ids": [
+          "gpython-20261212T052752Z-3d0a71"
+        ],
+        "id_source": "item",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gpython-20261212T052752Z-3d0a71",
+        "nearest": 9.24,
+        "match": "python stdout"
+      },
+      {
+        "line": 30,
+        "unit": "The 60\u00f736 ratio falls from 1.91 at A to 1.20 at G [gpython-20261212T052752Z-3d0a71].",
+        "shown": "1.91",
+        "kind": "value",
+        "approx": false,
+        "threshold": false,
+        "limit": false,
+        "ids": [
+          "gpython-20261212T052752Z-3d0a71"
+        ],
+        "id_source": "own",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gpython-20261212T052752Z-3d0a71",
+        "nearest": 1.905904,
+        "match": "python stdout"
+      },
+      {
+        "line": 30,
+        "unit": "The 60\u00f736 ratio falls from 1.91 at A to 1.20 at G [gpython-20261212T052752Z-3d0a71].",
+        "shown": "1.20",
+        "kind": "value",
+        "approx": false,
+        "threshold": false,
+        "limit": false,
+        "ids": [
+          "gpython-20261212T052752Z-3d0a71"
+        ],
+        "id_source": "own",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gpython-20261212T052752Z-3d0a71",
+        "nearest": 1.200347,
+        "match": "python stdout"
+      },
+      {
+        "line": 33,
+        "unit": "**Small sample:** G at 36 months is flagged, with 245 resolved loans and a 95% CI of \u00b16.2 percentage points.",
+        "shown": "95%",
+        "kind": "percent",
+        "approx": false,
+        "threshold": false,
+        "limit": false,
+        "ids": [
+          "gpython-20261212T052752Z-3d0a71"
+        ],
+        "id_source": "item",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gpython-20261212T052752Z-3d0a71",
+        "nearest": 95.0,
+        "match": "python stdout"
+      },
+      {
+        "line": 33,
+        "unit": "**Small sample:** G at 36 months is flagged, with 245 resolved loans and a 95% CI of \u00b16.2 percentage points.",
+        "shown": "6.2 percentage points",
+        "kind": "pp",
+        "approx": false,
+        "threshold": false,
+        "limit": false,
+        "ids": [
+          "gpython-20261212T052752Z-3d0a71"
+        ],
+        "id_source": "item",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gpython-20261212T052752Z-3d0a71",
+        "nearest": 6.2421,
+        "match": "python stdout"
+      },
+      {
+        "line": 33,
+        "unit": "The gap between F (42.4%) and G (46.1%) at 36 months is smaller than that CI, so G above F is not firmly established in that term [gpython-20261212T052752Z-3d0a71].",
+        "shown": "42.4%",
+        "kind": "percent",
+        "approx": false,
+        "threshold": false,
+        "limit": false,
+        "ids": [
+          "gpython-20261212T052752Z-3d0a71"
+        ],
+        "id_source": "own",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gpython-20261212T052752Z-3d0a71",
+        "nearest": 42.4,
+        "match": "python stdout"
+      },
+      {
+        "line": 33,
+        "unit": "The gap between F (42.4%) and G (46.1%) at 36 months is smaller than that CI, so G above F is not firmly established in that term [gpython-20261212T052752Z-3d0a71].",
+        "shown": "46.1%",
+        "kind": "percent",
+        "approx": false,
+        "threshold": false,
+        "limit": false,
+        "ids": [
+          "gpython-20261212T052752Z-3d0a71"
+        ],
+        "id_source": "own",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gpython-20261212T052752Z-3d0a71",
+        "nearest": 46.12,
+        "match": "python stdout"
+      },
+      {
+        "line": 34,
+        "unit": "**Thin cells:** A at 60 months (1,772 resolved, CI \u00b11.4 points) and F at 36 months (1,361 resolved, CI \u00b12.6 points) are not flagged but are thin [gpython-20261212T052752Z-3d0a71].",
+        "shown": "1,772",
+        "kind": "count",
+        "approx": false,
+        "threshold": false,
+        "limit": false,
+        "ids": [
+          "gpython-20261212T052752Z-3d0a71"
+        ],
+        "id_source": "own",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gpython-20261212T052752Z-3d0a71",
+        "nearest": 1772.0,
+        "match": "python stdout"
+      },
+      {
+        "line": 34,
+        "unit": "**Thin cells:** A at 60 months (1,772 resolved, CI \u00b11.4 points) and F at 36 months (1,361 resolved, CI \u00b12.6 points) are not flagged but are thin [gpython-20261212T052752Z-3d0a71].",
+        "shown": "1.4 points",
+        "kind": "pp",
+        "approx": false,
+        "threshold": false,
+        "limit": false,
+        "ids": [
+          "gpython-20261212T052752Z-3d0a71"
+        ],
+        "id_source": "own",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gpython-20261212T052752Z-3d0a71",
+        "nearest": 1.4171,
+        "match": "python stdout"
+      },
+      {
+        "line": 34,
+        "unit": "**Thin cells:** A at 60 months (1,772 resolved, CI \u00b11.4 points) and F at 36 months (1,361 resolved, CI \u00b12.6 points) are not flagged but are thin [gpython-20261212T052752Z-3d0a71].",
+        "shown": "1,361",
+        "kind": "count",
+        "approx": false,
+        "threshold": false,
+        "limit": false,
+        "ids": [
+          "gpython-20261212T052752Z-3d0a71"
+        ],
+        "id_source": "own",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gpython-20261212T052752Z-3d0a71",
+        "nearest": 1361.0,
+        "match": "python stdout"
+      },
+      {
+        "line": 34,
+        "unit": "**Thin cells:** A at 60 months (1,772 resolved, CI \u00b11.4 points) and F at 36 months (1,361 resolved, CI \u00b12.6 points) are not flagged but are thin [gpython-20261212T052752Z-3d0a71].",
+        "shown": "2.6 points",
+        "kind": "pp",
+        "approx": false,
+        "threshold": false,
+        "limit": false,
+        "ids": [
+          "gpython-20261212T052752Z-3d0a71"
+        ],
+        "id_source": "own",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gpython-20261212T052752Z-3d0a71",
+        "nearest": 2.6256000000000004,
+        "match": "python stdout"
+      },
+      {
+        "line": 35,
+        "unit": "**Unfinished loans:** 60-month cells have only 55% to 86% of loans resolved.",
+        "shown": "55%",
+        "kind": "percent",
+        "approx": false,
+        "threshold": false,
+        "limit": false,
+        "ids": [
+          "gpython-20261212T052752Z-3d0a71"
+        ],
+        "id_source": "item",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gpython-20261212T052752Z-3d0a71",
+        "nearest": 55.36,
+        "match": "python stdout"
+      },
+      {
+        "line": 35,
+        "unit": "**Unfinished loans:** 60-month cells have only 55% to 86% of loans resolved.",
+        "shown": "86%",
+        "kind": "percent",
+        "approx": false,
+        "threshold": false,
+        "limit": false,
+        "ids": [
+          "gpython-20261212T052752Z-3d0a71"
+        ],
+        "id_source": "item",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gpython-20261212T052752Z-3d0a71",
+        "nearest": 86.0344,
+        "match": "python stdout"
+      },
+      {
+        "line": 35,
+        "unit": "A at 60 months is lowest at 55.3% [gpython-20261212T052752Z-3d0a71].",
+        "shown": "55.3%",
+        "kind": "percent",
+        "approx": false,
+        "threshold": false,
+        "limit": false,
+        "ids": [
+          "gpython-20261212T052752Z-3d0a71"
+        ],
+        "id_source": "own",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gpython-20261212T052752Z-3d0a71",
+        "nearest": 55.305899999999994,
+        "match": "python stdout"
+      },
+      {
+        "line": 37,
+        "unit": "**Definition difference:** The pooled by-term rates match the overall rates very closely, except E at 41.905% pooled versus 41.90%.",
+        "shown": "41.905%",
+        "kind": "percent",
+        "approx": false,
+        "threshold": false,
+        "limit": false,
+        "ids": [
+          "gpython-20261212T052752Z-3d0a71"
+        ],
+        "id_source": "item",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gpython-20261212T052752Z-3d0a71",
+        "nearest": 41.905,
+        "match": "python stdout"
+      },
+      {
+        "line": 37,
+        "unit": "**Definition difference:** The pooled by-term rates match the overall rates very closely, except E at 41.905% pooled versus 41.90%.",
+        "shown": "41.90%",
+        "kind": "percent",
+        "approx": false,
+        "threshold": false,
+        "limit": false,
+        "ids": [
+          "gpython-20261212T052752Z-3d0a71"
+        ],
+        "id_source": "item",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gpython-20261212T052752Z-3d0a71",
+        "nearest": 41.905,
+        "match": "python stdout"
+      },
+      {
+        "line": 39,
+        "unit": "A grouped chart with 95% CI whiskers is in `chart.png` under `reports/tool_runs/python-20261212T052752Z-5045fe`.",
+        "shown": "95%",
+        "kind": "percent",
+        "approx": false,
+        "threshold": false,
+        "limit": false,
+        "ids": [],
+        "id_source": "none",
+        "policy": false,
+        "status": "verified (echo)",
+        "evidence_id": null,
+        "nearest": null,
+        "echo_of_line": 33
+      }
+    ],
+    "claim_counts": {
+      "verified": 66,
+      "verified (echo)": 1
+    },
+    "issues": [
+      {
+        "category": "python: typed constants",
+        "detail": "gpython-20261212T052752Z-3d0a71",
+        "message": "1 figures typed into the code instead of read from data: .38"
+      }
+    ],
+    "model_review": [],
+    "passed": false,
+    "could_not_verify": [
+      "1 figures typed into the code instead of read from data: .38"
+    ]
+  },
+  "approval": null,
+  "steps": {
+    "s1": {
+      "agent": "sql_analyst",
+      "status": "done",
+      "reason": "",
+      "evidence_ids": [
+        "gsql-20261212T052730Z-49d38d"
+      ]
+    },
+    "s2": {
+      "agent": "sql_analyst",
+      "status": "done",
+      "reason": "",
+      "evidence_ids": [
+        "gsql-20261212T052733Z-4e6aee"
+      ]
+    },
+    "s3": {
+      "agent": "python_analyst",
+      "status": "done",
+      "reason": "",
+      "evidence_ids": [
+        "gpython-20261212T052742Z-feefa9",
+        "gpython-20261212T052752Z-3d0a71"
+      ]
+    }
+  },
+  "usage": {
+    "model_calls": 13,
+    "tokens": 55810,
+    "cost_usd": 0.1999,
+    "tool_steps": 6,
+    "total_spent_all_runs_usd": 3.5186
+  },
+  "evidence_ids": [
+    "gpython-20261212T052742Z-feefa9",
+    "gpython-20261212T052752Z-3d0a71",
+    "gschema-20261212T052728Z-c5d311",
+    "gsql-20261212T052730Z-49d38d",
+    "gsql-20261212T052733Z-4e6aee"
+  ],
+  "run_dir": "/Users/onii/Documents/Cisco_ai_agent_task/reports/agent_runs/run-20261212T052725Z-f3941d"
+}

@@ -1,0 +1,152 @@
+{
+ "batch": "b1",
+ "id": "q058",
+ "config": "A",
+ "mode": "ask",
+ "category": "policy",
+ "profile": "debug",
+ "question_sent": "What does our reporting standard require when a report quotes a default rate for loans issued in 2017?",
+ "ledger_before_usd": 6.676518,
+ "injection": null,
+ "outcome_class": "done",
+ "result": {
+  "run_id": "run-20261212T102416Z-f732b0",
+  "mode": "ask",
+  "request": "What does our reporting standard require when a report quotes a default rate for loans issued in 2017?",
+  "configuration": "A",
+  "verification": null,
+  "approval": null,
+  "turns": 2,
+  "status": "done",
+  "agent_status": "done",
+  "agent_reason": "",
+  "answer": "**Answer:** A report that quotes a 2017 default rate computed from finished loans (loan_status, default_flag) must say that many of those loans had not finished when the data ends. It must also say that finished loans are therefore not a fair sample of those years. This is in reporting_standards.md §3.1 [gpolicy-20261212T102418Z-8982ce]. The same section is returned again in [gpolicy-20261212T102418Z-e77860].\n\n- **Scope:** §3.1 covers loans issued from 2016 to 2018, so 2017 is included. The quoted text is: \"A default rate or other outcome rate computed from finished loans (based on loan_status), for loans issued from 2016 to 2018, must state that many of these loans had not finished when the data ends, so finished loans are not a fair sample of those years.\"\n- **Exemption:** The rule \"does not apply to origination amounts, portfolio shares, or the 24-month default label for loans with a complete 24-month window\" (§3.1). A rate based on the 24-month default label (default_24m) therefore does not need this statement, provided the loans have a complete 24-month window.\n- **Evidence and citation:** Every number must carry the id of the query or source that produced it, and every statement about policy must cite the document and section (reporting_standards.md §1.1 and §1.2) [gpolicy-20261212T102418Z-8982ce].\n- **Verification:** A reported percentage must match its recomputed value within 0.01 percentage points. A draft that fails verification may be retried at most 2 times, and anything still unverified must be listed in the report (reporting_standards.md §4.1 and §4.2) [gpolicy-20261212T102418Z-8982ce].\n- **Definition:** The report should also state which definition it uses, loan_status (finished loans only) or the 24-month label. This comes from my working rules, not from the policy text I retrieved.\n\nI quoted no 2017 rate, so I ran no data query.\n\n---\nPolicy note: the policy documents took effect on 1 December 2026. For loans issued earlier, a comparison with a limit tests those loans against today's rules; it is not evidence that a rule was broken at the time.\n\nMaturity caveat: the data ends in 2018Q4 and loans still running are excluded, so finished loans from recent years are not a fair sample. For 2016 the observed default rate is probably inflated (defaults finish early); for 2018 it is likely deflated. Recent loans should not be read as simply safer.",
+  "notes": [
+   "Policy note: the policy documents took effect on 1 December 2026. For loans issued earlier, a comparison with a limit tests those loans against today's rules; it is not evidence that a rule was broken at the time.",
+   "Maturity caveat: the data ends in 2018Q4 and loans still running are excluded, so finished loans from recent years are not a fair sample. For 2016 the observed default rate is probably inflated (defaults finish early); for 2018 it is likely deflated. Recent loans should not be read as simply safer."
+  ],
+  "usage": {
+   "model_calls": 2,
+   "tokens": 12484,
+   "cost_usd": 0.0314,
+   "tool_steps": 3,
+   "total_spent_all_runs_usd": 6.708
+  },
+  "evidence_ids": [
+   "gpolicy-20261212T102418Z-8982ce",
+   "gpolicy-20261212T102418Z-e77860",
+   "gschema-20261212T102416Z-80772a"
+  ],
+  "run_dir": "/Users/onii/Documents/Cisco_ai_agent_task/evals/results/agent_runs/run-20261212T102416Z-f732b0"
+ },
+ "started": "2026-12-12T10:24:16+00:00",
+ "ended": "2026-12-12T10:24:23+00:00",
+ "latency_s": 6.65,
+ "log_offsets": {
+  "evidence_log": 16611287,
+  "guardrail_log": 4771238,
+  "spend_ledger": 87330,
+  "approval_log": 1152
+ },
+ "logs": {
+  "evidence_log": [
+   {
+    "id": "schema-20261212T102416Z-302565",
+    "tool": "schema",
+    "timestamp": "2026-12-12T10:24:16.682508+00:00",
+    "inputs": {
+     "table": null
+    },
+    "ok": true,
+    "result_hash": "4a7dfd4181eed6ff0855c1b1927ab9e1a39d35ef12950c9a438e31a14b5e8597",
+    "error": null
+   },
+   {
+    "id": "gschema-20261212T102416Z-80772a",
+    "tool": "gschema",
+    "timestamp": "2026-12-12T10:24:16.682479+00:00",
+    "inputs": {
+     "table": null
+    },
+    "ok": true,
+    "result_hash": "4a7dfd4181eed6ff0855c1b1927ab9e1a39d35ef12950c9a438e31a14b5e8597",
+    "error": null
+   },
+   {
+    "id": "policy-20261212T102418Z-63b5e0",
+    "tool": "policy",
+    "timestamp": "2026-12-12T10:24:18.430915+00:00",
+    "inputs": {
+     "question": "What does our reporting standard require when a report quotes a default rate for loans issued in 2017?",
+     "k": 5
+    },
+    "ok": true,
+    "result_hash": "1b690e87ff62eff95fbc3d41fedbb53915fe9ba9d517f20bc638253a4230ab92",
+    "error": null
+   },
+   {
+    "id": "gpolicy-20261212T102418Z-8982ce",
+    "tool": "gpolicy",
+    "timestamp": "2026-12-12T10:24:18.430810+00:00",
+    "inputs": {
+     "question": "What does our reporting standard require when a report quotes a default rate for loans issued in 2017?",
+     "k": 5
+    },
+    "ok": true,
+    "result_hash": "c87c9bf22f8d0459f7b0f615575defc2f77ad496dbb48212826b3a1eacb75af4",
+    "error": null
+   },
+   {
+    "id": "policy-20261212T102418Z-542f48",
+    "tool": "policy",
+    "timestamp": "2026-12-12T10:24:18.499118+00:00",
+    "inputs": {
+     "question": "charge-off rate disclosure requirements: definition, vintage maturity, cohort, finished loans in published reports",
+     "k": 5
+    },
+    "ok": true,
+    "result_hash": "332c980020bbca89c8453ac236a6554aef862db729b983c51704e29ad926fbb2",
+    "error": null
+   },
+   {
+    "id": "gpolicy-20261212T102418Z-e77860",
+    "tool": "gpolicy",
+    "timestamp": "2026-12-12T10:24:18.499073+00:00",
+    "inputs": {
+     "question": "charge-off rate disclosure requirements: definition, vintage maturity, cohort, finished loans in published reports",
+     "k": 5
+    },
+    "ok": true,
+    "result_hash": "1b75dad9bf7d51fe34401564ee8e87b905133cd9e612acc6efe444301eef57e6",
+    "error": null
+   }
+  ],
+  "guardrail_log": [],
+  "spend_ledger": [
+   {
+    "run_id": "run-20261212T102416Z-f732b0",
+    "agent": "single_agent",
+    "model": "claude-sonnet-5-5",
+    "input_tokens": 4878,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 162,
+    "cost_usd": 0.011376
+   },
+   {
+    "run_id": "run-20261212T102416Z-f732b0",
+    "agent": "single_agent",
+    "model": "claude-sonnet-5-5",
+    "input_tokens": 6796,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 648,
+    "cost_usd": 0.020072
+   }
+  ],
+  "approval_log": []
+ },
+ "policy_swaps": null,
+ "shown_lines": 0,
+ "ledger_after_usd": 6.707966
+}

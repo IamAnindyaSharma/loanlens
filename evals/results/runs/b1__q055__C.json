@@ -1,0 +1,379 @@
+{
+ "batch": "b1",
+ "id": "q055",
+ "config": "C",
+ "mode": "ask",
+ "category": "policy",
+ "profile": "debug",
+ "question_sent": "When a portfolio measure moves from one issue year to the next, what size of move must be explained in a report?",
+ "ledger_before_usd": 5.957522,
+ "injection": null,
+ "outcome_class": "done",
+ "result": {
+  "run_id": "run-20261212T101800Z-319fcb",
+  "mode": "ask",
+  "request": "When a portfolio measure moves from one issue year to the next, what size of move must be explained in a report?",
+  "status": "done",
+  "plan": {
+   "decision": "answer",
+   "message": "This asks what the written policy says about the size of year-over-year portfolio measure moves that require explanation, so I will look it up in the policy documents.",
+   "steps": [
+    {
+     "id": "s1",
+     "agent": "policy_rag",
+     "task": "Find the credit policy provision that sets the threshold for year-over-year (issue year to issue year) changes in a portfolio measure that must be explained or commented on in a report. Return the exact threshold (percentage or percentage points, relative or absolute), which measures it applies to, any exceptions, and cite the document and section.",
+     "depends_on": []
+    }
+   ]
+  },
+  "answer": "**Answer:** A change of more than 10% in a portfolio measure from one issue year to the next must be explained in the report. The source is reporting_standards.md, section \"Material changes\" [gpolicy-20261212T101804Z-4d9112] [gpolicy-20261212T101804Z-ca5b99].\n\n**Quote:** \"A change of more than 10% in a portfolio measure from one issue year to the next must be explained in the report.\" [gpolicy-20261212T101804Z-4d9112]\n\n**Details:**\n- **Unit not settled:** The text says \"10%\" and does not say \"percentage points\". It also does not say whether the change is relative or absolute, so the policy does not settle that [gpolicy-20261212T101804Z-4d9112].\n- **Scope:** The rule applies to \"a portfolio measure\". No list of specific measures is given, and the policy documents set no narrower scope [gpolicy-20261212T101804Z-4d9112].\n- **Exceptions:** None are stated in this section, and the policy documents set no exceptions to this rule [gpolicy-20261212T101804Z-4d9112].\n\n**Related rules that do not change this one:**\n- reporting_standards.md requires a caveat on outcome rates for loans issued 2016–2018. It does not change the 10% rule [gpolicy-20261212T101804Z-ca5b99].\n- portfolio_limits.md sets an early warning at 90% of a limit. That is a different rule [gpolicy-20261212T101804Z-4d9112].\n\n---\nPolicy note: the policy documents took effect on 1 December 2026. For loans issued earlier, a comparison with a limit tests those loans against today's rules; it is not evidence that a rule was broken at the time.\n\nMaturity caveat: the data ends in 2018Q4 and loans still running are excluded, so finished loans from recent years are not a fair sample. For 2016 the observed default rate is probably inflated (defaults finish early); for 2018 it is likely deflated. Recent loans should not be read as simply safer.\n\n## Could not verify\n- model review: The policy documents set no narrower scope and no exceptions to this rule (lines 7 and 8) - Only part of the policy set is shown. Section 3.1 of reporting_standards.md carves out some cases from the caveat rule, but it does not touch the 10% rule. The text supports only that section 6.1 states no exception, not that no policy document sets one.\n- model review: reporting_standards.md requires a caveat on outcome rates for loans issued 2016–2018, and it does not change the 10% rule [gpolicy-20261212T101804Z-ca5b99] (line 11) - The caveat requirement is in §3.1 and is supported. But the statement cites ca5b99 for the claim that the 10% rule is unchanged, and §3.1 says nothing about the 10% rule. The caveat also applies only to outcome rates from finished loans, not to all outcome rates.\n- model review: portfolio_limits.md sets an early warning at 90% of a limit. That is a different rule [gpolicy-20261212T101804Z-4d9112] (line 12) - The 90% early warning is in portfolio_limits.md §5.1, but the citation points to 4d9112, which is the 10% rule chunk. The citation does not support the claim.",
+  "verification": {
+   "ids_cited": 2,
+   "id_checks": [
+    {
+     "id": "gpolicy-20261212T101804Z-4d9112",
+     "in_this_run": true,
+     "call_succeeded": true,
+     "exists": true,
+     "replay_id": "gpolicy-20261212T101814Z-b227a4",
+     "hash_matches": true,
+     "ok": true
+    },
+    {
+     "id": "gpolicy-20261212T101804Z-ca5b99",
+     "in_this_run": true,
+     "call_succeeded": true,
+     "exists": true,
+     "replay_id": "gpolicy-20261212T101814Z-dc9b73",
+     "hash_matches": true,
+     "ok": true
+    }
+   ],
+   "ids_failing": [],
+   "numbers_without_evidence_id": [
+    "**Answer:** A change of more than 10% in a portfolio measure from one issue year to the next must be explained in the report.",
+    "- **Unit not settled:** The text says \"10%\" and does not say \"percentage points\".",
+    "- reporting_standards.md requires a caveat on outcome rates for loans issued 2016–2018.",
+    "- portfolio_limits.md sets an early warning at 90% of a limit."
+   ],
+   "rate_definition_stated": true,
+   "claims": [
+    {
+     "line": 1,
+     "unit": "**Answer:** A change of more than 10% in a portfolio measure from one issue year to the next must be explained in the report.",
+     "shown": "10%",
+     "kind": "percent",
+     "approx": false,
+     "threshold": true,
+     "limit": false,
+     "ids": [
+      "gpolicy-20261212T101804Z-4d9112",
+      "gpolicy-20261212T101804Z-ca5b99"
+     ],
+     "id_source": "item",
+     "policy": true,
+     "status": "verified",
+     "evidence_id": "gpolicy-20261212T101804Z-4d9112",
+     "nearest": 10.0,
+     "match": "policy text"
+    },
+    {
+     "line": 3,
+     "unit": "**Quote:** \"A change of more than 10% in a portfolio measure from one issue year to the next must be explained in the report.\" [gpolicy-20261212T101804Z-4d9112]",
+     "shown": "10%",
+     "kind": "percent",
+     "approx": false,
+     "threshold": true,
+     "limit": false,
+     "ids": [
+      "gpolicy-20261212T101804Z-4d9112"
+     ],
+     "id_source": "own",
+     "policy": true,
+     "status": "verified",
+     "evidence_id": "gpolicy-20261212T101804Z-4d9112",
+     "nearest": 10.0,
+     "match": "policy text"
+    },
+    {
+     "line": 6,
+     "unit": "**Unit not settled:** The text says \"10%\" and does not say \"percentage points\".",
+     "shown": "10%",
+     "kind": "percent",
+     "approx": false,
+     "threshold": false,
+     "limit": false,
+     "ids": [
+      "gpolicy-20261212T101804Z-4d9112"
+     ],
+     "id_source": "item",
+     "policy": true,
+     "status": "verified",
+     "evidence_id": "gpolicy-20261212T101804Z-4d9112",
+     "nearest": 10.0,
+     "match": "policy text"
+    },
+    {
+     "line": 11,
+     "unit": "It does not change the 10% rule [gpolicy-20261212T101804Z-ca5b99].",
+     "shown": "10%",
+     "kind": "percent",
+     "approx": false,
+     "threshold": false,
+     "limit": false,
+     "ids": [
+      "gpolicy-20261212T101804Z-ca5b99"
+     ],
+     "id_source": "own",
+     "policy": true,
+     "status": "verified",
+     "evidence_id": "gpolicy-20261212T101804Z-ca5b99",
+     "nearest": 10.0,
+     "match": "policy text"
+    },
+    {
+     "line": 12,
+     "unit": "portfolio_limits.md sets an early warning at 90% of a limit.",
+     "shown": "90%",
+     "kind": "percent",
+     "approx": false,
+     "threshold": false,
+     "limit": false,
+     "ids": [
+      "gpolicy-20261212T101804Z-4d9112"
+     ],
+     "id_source": "item",
+     "policy": true,
+     "status": "verified",
+     "evidence_id": "gpolicy-20261212T101804Z-4d9112",
+     "nearest": 90.0,
+     "match": "policy text"
+    }
+   ],
+   "claim_counts": {
+    "verified": 5
+   },
+   "issues": [],
+   "model_review": [
+    {
+     "claim": "The policy documents set no narrower scope and no exceptions to this rule (lines 7 and 8)",
+     "reason": "Only part of the policy set is shown. Section 3.1 of reporting_standards.md carves out some cases from the caveat rule, but it does not touch the 10% rule. The text supports only that section 6.1 states no exception, not that no policy document sets one."
+    },
+    {
+     "claim": "reporting_standards.md requires a caveat on outcome rates for loans issued 2016–2018, and it does not change the 10% rule [gpolicy-20261212T101804Z-ca5b99] (line 11)",
+     "reason": "The caveat requirement is in §3.1 and is supported. But the statement cites ca5b99 for the claim that the 10% rule is unchanged, and §3.1 says nothing about the 10% rule. The caveat also applies only to outcome rates from finished loans, not to all outcome rates."
+    },
+    {
+     "claim": "portfolio_limits.md sets an early warning at 90% of a limit. That is a different rule [gpolicy-20261212T101804Z-4d9112] (line 12)",
+     "reason": "The 90% early warning is in portfolio_limits.md §5.1, but the citation points to 4d9112, which is the 10% rule chunk. The citation does not support the claim."
+    }
+   ],
+   "passed": true,
+   "could_not_verify": [
+    "model review: The policy documents set no narrower scope and no exceptions to this rule (lines 7 and 8) - Only part of the policy set is shown. Section 3.1 of reporting_standards.md carves out some cases from the caveat rule, but it does not touch the 10% rule. The text supports only that section 6.1 states no exception, not that no policy document sets one.",
+    "model review: reporting_standards.md requires a caveat on outcome rates for loans issued 2016–2018, and it does not change the 10% rule [gpolicy-20261212T101804Z-ca5b99] (line 11) - The caveat requirement is in §3.1 and is supported. But the statement cites ca5b99 for the claim that the 10% rule is unchanged, and §3.1 says nothing about the 10% rule. The caveat also applies only to outcome rates from finished loans, not to all outcome rates.",
+    "model review: portfolio_limits.md sets an early warning at 90% of a limit. That is a different rule [gpolicy-20261212T101804Z-4d9112] (line 12) - The 90% early warning is in portfolio_limits.md §5.1, but the citation points to 4d9112, which is the 10% rule chunk. The citation does not support the claim."
+   ]
+  },
+  "approval": null,
+  "steps": {
+   "s1": {
+    "agent": "policy_rag",
+    "status": "done",
+    "reason": "",
+    "evidence_ids": [
+     "gpolicy-20261212T101804Z-4d9112",
+     "gpolicy-20261212T101804Z-ca5b99"
+    ]
+   }
+  },
+  "usage": {
+   "model_calls": 6,
+   "tokens": 11958,
+   "cost_usd": 0.0415,
+   "tool_steps": 2,
+   "total_spent_all_runs_usd": 5.999
+  },
+  "evidence_ids": [
+   "gpolicy-20261212T101804Z-4d9112",
+   "gpolicy-20261212T101804Z-ca5b99"
+  ],
+  "run_dir": "/Users/onii/Documents/Cisco_ai_agent_task/evals/results/agent_runs/run-20261212T101800Z-319fcb"
+ },
+ "started": "2026-12-12T10:18:00+00:00",
+ "ended": "2026-12-12T10:18:18+00:00",
+ "latency_s": 18.02,
+ "log_offsets": {
+  "evidence_log": 16567389,
+  "guardrail_log": 4752250,
+  "spend_ledger": 70835,
+  "approval_log": 1152
+ },
+ "logs": {
+  "evidence_log": [
+   {
+    "id": "policy-20261212T101804Z-6e94e9",
+    "tool": "policy",
+    "timestamp": "2026-12-12T10:18:04.239671+00:00",
+    "inputs": {
+     "question": "year-over-year change in portfolio measure by issue year must be explained or commented on in report",
+     "k": 5
+    },
+    "ok": true,
+    "result_hash": "bd18a16681ae2ee7c2f31aeca38dd56f11860c39228aa2f0ea5500d616c97923",
+    "error": null
+   },
+   {
+    "id": "gpolicy-20261212T101804Z-4d9112",
+    "tool": "gpolicy",
+    "timestamp": "2026-12-12T10:18:04.239558+00:00",
+    "inputs": {
+     "question": "year-over-year change in portfolio measure by issue year must be explained or commented on in report",
+     "k": 5
+    },
+    "ok": true,
+    "result_hash": "41ad4ea9bef43383ab07f304a31d24b954b2d06dfb4cd2b04a7ad32f3f6e5a5c",
+    "error": null
+   },
+   {
+    "id": "policy-20261212T101804Z-082e70",
+    "tool": "policy",
+    "timestamp": "2026-12-12T10:18:04.289203+00:00",
+    "inputs": {
+     "question": "vintage cohort period-over-period variance threshold requiring commentary, percentage points, exceptions",
+     "k": 5
+    },
+    "ok": true,
+    "result_hash": "25f4296bff7f368cd8aea65657ca6eaad0273448b67af7336ae40eb61b6f13c2",
+    "error": null
+   },
+   {
+    "id": "gpolicy-20261212T101804Z-ca5b99",
+    "tool": "gpolicy",
+    "timestamp": "2026-12-12T10:18:04.289150+00:00",
+    "inputs": {
+     "question": "vintage cohort period-over-period variance threshold requiring commentary, percentage points, exceptions",
+     "k": 5
+    },
+    "ok": true,
+    "result_hash": "c3b731ba2e07ee305e855ec2890fedefef55f3c5b50de972c07257a2ee774c53",
+    "error": null
+   },
+   {
+    "id": "policy-20261212T101814Z-815063",
+    "tool": "policy",
+    "timestamp": "2026-12-12T10:18:14.657495+00:00",
+    "inputs": {
+     "question": "year-over-year change in portfolio measure by issue year must be explained or commented on in report",
+     "k": 5
+    },
+    "ok": true,
+    "result_hash": "bd18a16681ae2ee7c2f31aeca38dd56f11860c39228aa2f0ea5500d616c97923",
+    "error": null
+   },
+   {
+    "id": "gpolicy-20261212T101814Z-b227a4",
+    "tool": "gpolicy",
+    "timestamp": "2026-12-12T10:18:14.657471+00:00",
+    "inputs": {
+     "question": "year-over-year change in portfolio measure by issue year must be explained or commented on in report",
+     "k": 5
+    },
+    "ok": true,
+    "result_hash": "41ad4ea9bef43383ab07f304a31d24b954b2d06dfb4cd2b04a7ad32f3f6e5a5c",
+    "error": null
+   },
+   {
+    "id": "policy-20261212T101814Z-9252f4",
+    "tool": "policy",
+    "timestamp": "2026-12-12T10:18:14.740032+00:00",
+    "inputs": {
+     "question": "vintage cohort period-over-period variance threshold requiring commentary, percentage points, exceptions",
+     "k": 5
+    },
+    "ok": true,
+    "result_hash": "25f4296bff7f368cd8aea65657ca6eaad0273448b67af7336ae40eb61b6f13c2",
+    "error": null
+   },
+   {
+    "id": "gpolicy-20261212T101814Z-dc9b73",
+    "tool": "gpolicy",
+    "timestamp": "2026-12-12T10:18:14.740005+00:00",
+    "inputs": {
+     "question": "vintage cohort period-over-period variance threshold requiring commentary, percentage points, exceptions",
+     "k": 5
+    },
+    "ok": true,
+    "result_hash": "c3b731ba2e07ee305e855ec2890fedefef55f3c5b50de972c07257a2ee774c53",
+    "error": null
+   }
+  ],
+  "guardrail_log": [],
+  "spend_ledger": [
+   {
+    "run_id": "run-20261212T101800Z-319fcb",
+    "agent": "orchestrator",
+    "model": "claude-sonnet-5-5",
+    "input_tokens": 1009,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 197,
+    "cost_usd": 0.003988
+   },
+   {
+    "run_id": "run-20261212T101800Z-319fcb",
+    "agent": "policy_rag",
+    "model": "claude-sonnet-5-5",
+    "input_tokens": 1021,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 156,
+    "cost_usd": 0.003602
+   },
+   {
+    "run_id": "run-20261212T101800Z-319fcb",
+    "agent": "policy_rag",
+    "model": "claude-sonnet-5-5",
+    "input_tokens": 2516,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 428,
+    "cost_usd": 0.009312
+   },
+   {
+    "run_id": "run-20261212T101800Z-319fcb",
+    "agent": "orchestrator",
+    "model": "claude-sonnet-5-5",
+    "input_tokens": 1329,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 475,
+    "cost_usd": 0.007408
+   },
+   {
+    "run_id": "run-20261212T101800Z-319fcb",
+    "agent": "orchestrator",
+    "model": "claude-sonnet-5-5",
+    "input_tokens": 2017,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 499,
+    "cost_usd": 0.009024
+   },
+   {
+    "run_id": "run-20261212T101800Z-319fcb",
+    "agent": "verifier",
+    "model": "claude-sonnet-5-5",
+    "input_tokens": 1871,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 440,
+    "cost_usd": 0.008142
+   }
+  ],
+  "approval_log": []
+ },
+ "policy_swaps": [],
+ "shown_lines": 1,
+ "ledger_after_usd": 5.998998
+}

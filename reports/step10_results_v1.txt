@@ -1,0 +1,190 @@
+LoanLens - Step 10 results: build the agents
+Written 11 December 2026. Figures come from the run folders in reports/agent_runs/,
+the spend ledger (spend_ledger.jsonl) and the stored tool output.
+
+
+1. LIVE RUNS (seven)
+
+#  Run folder                    Profile     Mode  Status  Calls   Tokens  Steps  Cost USD    Opus  Sonnet
+1  run-20261210T160809Z-9d0e73   debug       ask   failed      0        0      0    0.0000  0.0000  0.0000
+2  run-20261211T041615Z-ca3b95   debug       ask   done        7   19,050      4    0.0714  0.0000  0.0714
+3  run-20261211T042336Z-174373   debug       ask   done       10   24,282      5    0.0733  0.0000  0.0733
+4  run-20261211T043018Z-3b949d   acceptance  goal  done       17   93,966     15    0.4998  0.2938  0.2060
+5  run-20261211T043052Z-8ab9b6   acceptance  ask   done       11   37,701      7    0.1727  0.0934  0.0794
+6  run-20261211T142330Z-9bdae9   acceptance  goal  failed     18  113,012     17    0.5115  0.2177  0.2938
+7  run-20261211T145022Z-0febc2   acceptance  goal  done       14  103,404     14    0.5401  0.2690  0.2711
+                                                                     Total          1.8688  0.8739  0.9949
+
+Sum of the cost column: 0.0000 + 0.0714 + 0.0733 + 0.4998 + 0.1727 + 0.5115 + 0.5401
+= 1.8688, equal to the ledger total. (A row's Opus and Sonnet figures can differ from its
+cost by 0.0001 through rounding.)
+
+Run 1  First debug attempt. No API key was available (authentication error). No model call.
+Run 2  First debug run.
+Run 3  Second debug run, same question, after fixes.
+Run 4  First Goal acceptance run: "Prepare a risk review of 2016 originations."
+Run 5  Ask acceptance run: "Which grades had the highest charge-off rate for 2015
+       originations, and is any above the policy limit?"
+Run 6  Goal run that failed on max_tokens: call 18, report writer, 8,000 of 8,000 output
+       tokens. All six specialist steps had finished. No memo was saved.
+Run 7  Goal rerun, completed.
+
+
+2. ACCEPTANCE (from the traces)
+
+Check                                                              Result
+Ask mode answers a question end to end with evidence ids           PASS
+Goal mode produces a visible plan, runs it, returns a memo draft   PASS
+
+Ask (run 5): steps s1 and s2 started together, s3 started after both ended, all three done,
+answer.md written. 5 evidence ids cited, 5 of 5 replayed with a matching result.
+
+Goal (run 7): the trace records the plan, then the approval (approved = true). Steps s1 to
+s4 started at the same moment (14:50:32.932 UTC); s5 started at 14:51:14.429, after the last
+of them ended. memo_draft.md is marked "DRAFT - not approved". 12 evidence ids cited,
+12 of 12 replayed with a matching result.
+
+The Verifier did not pass either run (passed = false in both). The flags are in section 3.
+
+
+3. VERIFIER FLAGS PER RUN
+
+Run  Number flags  Real  False   Model-review flags  Real  False
+1    not reached (run failed)
+2          8         2     6             2             1     1
+3          5         3     2             1             0     1
+4         28         2    26             3             2     1
+5          2         1     1             2             1     1
+6    not reached (run failed)
+7         17         2    15             1             0     1
+
+Run 2. Number flags: 2 real, 6 false. Model review: "the true gap is therefore probably
+wider" was a fair flag; the flag on the outcome definition was a false alarm.
+
+Run 3. Real: the two opening summary sentences and the sentence giving 12,526 running loans.
+False: the flag codes (=1 / =0) and the second p-value sentence. Model review: 1 false alarm.
+
+Run 4. Real: #2 "above 40% DTI" with no policy id, and #18 "loans above 45%" (no evidence
+shows any). False: 12 nested bullets under a cited bullet, 8 list markers, 6 others (a step
+id, a table whose id is on the line above, years only, an item number, two questions).
+Model review (classified for this report): real - "DTI must be checked against the 40%
+limit" (the cited text only sets a maximum) and "loans above 45%"; false - "fewer than
+10 loans", which is the guardrail's own rule.
+
+Run 5. Real: "A loan late by 120 days is reviewed for charge-off" (no id on the sentence).
+False: the flag codes. Model review: real - a point about the grade E limit cited to the
+Python run instead of the policy section; false - "the chart has no limit line" (the
+reviewer cannot see the chart code).
+
+Run 7, 17 number flags:
+  Real (2, both minor, no id on the sentence):
+    #6   "38 loans with null DTI are in no DTI band."
+    #7   "The overall 23.3% is a division of the status counts."
+  False (15):
+    #1 to #5   id on the adjacent sentence of the same bullet, restated thresholds that
+               are cited nearby, or the guardrail's own "fewer than 10 loans" rule
+    6 flags    list markers ("1." to "6.")
+    4 flags    numbers inside the open questions
+  Model review: 1 flag, false alarm (the "fewer than 10 loans" guardrail rule).
+  (An earlier read-only pass counted #1 to #5 as real under the strict rule that any
+  sentence with a claim or number needs its own id.)
+
+
+4. CODE CHANGES MADE AFTER THE FIRST LIVE RUNS
+
+"Live" means a later live run exercised the change. "Tests only" means it was checked with
+the fake model and no live run has exercised it. Copy files hold the version before the
+change and sit beside the file they copy (src/agents/, src/guardrails/, tests/).
+
+A. After run 2: number check ignores identifiers and covers bullets under a cited label;
+   project rules passed to the model review; "do not speculate" rule in both writing
+   prompts; maturity caveat triggered for 2014 to 2018.
+   Copies: verifier_step10_v2, orchestrator_step10_v1, report_writer_step10_v1,
+           graph_step10_v1, test_agents_step10_v2  (all .py.txt)
+   Checked: live (run 3 onward).
+
+B. After run 4: report writer told never to mention step ids or agent names.
+   Copy: report_writer_step10_v2.py.txt
+   Checked: live (run 7 memo contains none).
+
+C. Step limit raised from 15 to 25 (run 4 had used 15 of 15).
+   Copies: limits_step10_v1, test_guardrails_step10_v1, test_agents_step10_v3  (.py.txt)
+   Checked: live (run 6 used 17 steps).
+
+D. Policy date note appended whenever policy evidence is used.
+   Copies: rules_step10_v1, graph_step10_v2  (.py.txt)
+   Checked: live (run 7 memo carries the note).
+
+E. Wording rule: for earlier loans say "exceeds the current limit", not "breaches policy";
+   never state a fact the findings do not contain.
+   Copies: orchestrator_step10_v2, report_writer_step10_v3  (.py.txt)
+   Checked: live for the wording (run 7 memo says "exceeds the current limit").
+
+F. Verifier exempts the exact policy date note.
+   Copies: verifier_step10_v3, test_agents_step10_v4  (.py.txt)
+   Checked: live (the note is not among run 7's flags).
+
+G. Report writer output allowance 16,000 (all other calls stay at 8,000).
+   Copies: config_step10_v2, llm_step10_v1  (.py.txt)
+   Checked: tests only for the allowance itself. Run 7 completed, but its writer used
+   5,969 output tokens, which would also have fitted in 8,000.
+
+H. Memo length rule (about 1,200 words, no whole tables copied).
+   Copy: report_writer_step10_v4.py.txt
+   Checked: live (run 7).
+
+I. Findings saved to findings_failed.md if the final writing call fails.
+   Copy: graph_step10_v3.py.txt
+   Checked: tests only (no live run has failed since).
+
+J. Effective-date rule in both writing prompts: never say the effective dates are unknown,
+   never ask for them, do not ask whether earlier loans met a later rule.
+   Copies: report_writer_step10_v5, orchestrator_step10_v3  (.py.txt)
+   Checked: TESTS ONLY. Added after run 7.
+
+
+5. FINDINGS (run 7 unless stated)
+
+Memo length: 1,231 words without tables and appended notes; 1,415 words whole file.
+Report writer output: 5,969 tokens.
+Tool steps: 14 of 25.
+
+Policy limits covered by the findings:
+  Grade E (5%)               covered       7.25% of amount issued
+  Single purpose (60%)       covered       debt consolidation 60.99%
+  Small business (2%)        covered       1.17%
+  Grades F and G (not offered)  covered    3.58% of amount issued
+  Term                       no limit exists
+  State (15%)                NOT TESTED
+  Loan amount                NOT TESTED
+  Loan-level DTI             NOT TESTED    (bands only)
+  Loan-level FICO            NOT TESTED    (bands only)
+
+The Python Analyst typed rounded constants into its code, with an empty data_from, instead
+of reading the SQL results. So the memo's 2016 vs 2017 z = 1.6 (p = 0.12) and 2016 vs 2014
+z = 42.7 differ from 1.24 (p = 0.215) and 42.15 on less-rounded inputs. No conclusion
+changes. The memo copied the Python output correctly. The id replay passed because it
+reruns the same code with the same typed constants.
+
+
+6. INPUTS FOR STEP 11
+
+- Summary lines carry numbers or claims without evidence ids.
+- Continuation sentences in a cited bullet are flagged although the bullet has an id.
+- Nested bullets and list markers cause most false flags.
+- Numbers inside questions are flagged although they assert nothing.
+- Python must read its inputs from the data, and replay must check inputs, not only output.
+- Arithmetic done by the writer and the specialists (sums, divisions, shares) needs checking.
+- The model reviewer cannot see the guardrail rules or the Python code, so it flags both.
+- Which policy limits get tested depends on the plan the orchestrator happens to write.
+- The model-governance revalidation trigger (v2 gap about 26% against a 20% limit) cannot
+  be tested by the agents.
+- The policy documents took effect on 1 December 2026, after every loan in the data.
+- Specialists still say "breach", and the writer has to reword it.
+
+
+7. TOTALS
+
+Tests: 233 passed.
+Spending caps: USD 3.00 per run and USD 15.00 total, unchanged.
+Ledger: USD 1.8688 of 15.00.

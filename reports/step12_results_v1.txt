@@ -1,0 +1,391 @@
+LoanLens Step 12: the Streamlit interface. Final report.
+Date: 12 Dec 2026. Written offline from files: no model calls, no cost, no server started or stopped.
+Sources checked: app/views.py, app/runner.py, app/main.py, tests/test_app_step12.py, src/agents/llm.py and its
+copy, the two live run folders in reports/agent_runs/ (trace.jsonl, result.json, evidence.json,
+verification_rounds.json, answer.md or memo_draft.md and memo_final.md), reports/approvals/approval_log.jsonl,
+reports/agent_runs/spend_ledger.jsonl, and the pytest counts printed at each stage of the build.
+"unconfirmed" = no file states it. What the screen showed comes from the user's account in the conversation
+(the screen itself was not seen by the assistant); every number below that is also in a file was re-read from
+the file. Where the plan and the build differ, section 13 lists it.
+
+======================================================================
+1. What Step 12 built (one line each)
+======================================================================
+app/views.py       (287 lines) Plain functions, no Streamlit, no agent imports. Turn trace.jsonl, result.json,
+                   evidence.json, verification_rounds.json and the spend ledger into rows and numbers: plan,
+                   steps, tool calls (including blocked calls), model calls and cost, verification summary,
+                   rounds (file first, trace as fallback, "none"), round differences, evidence rows,
+                   citations, the SHA-256 hash guard (fails closed), and redact() for every text shown.
+app/runner.py      (233 lines) One background thread running run.run_request(...), one run at a time (a lock),
+                   callbacks that wait on a threading event that the buttons set, a 30-minute wait limit, a
+                   Cancel, and the run state kept in one object with st.cache_resource. Module attributes
+                   (CLIENT_FACTORY, RUNS_DIR, LEDGER, ENV_FILE, APPROVAL_TIMEOUT_S) so tests can swap them.
+                   It imports run and config first. It never imports src/tools or the gate, never writes under
+                   the runs folder and never calls approval.require: the memo button only returns True or
+                   False to approve(info), so graph.approve_report_node and approval.require remain the only
+                   way memo_final.md is written.
+app/main.py        (291 lines) The screen: Ask, Goal and Monitor tabs; sidebar (profile, "key found: yes/no",
+                   spending against config.RUN_CAP_USD and config.TOTAL_CAP_USD, the 2 dollar reserve line);
+                   live panel polled once a second with st.fragment(run_every); plan and memo buttons; the
+                   verification block; a trace expander. Monitor is a labelled "Not built" panel.
+tests/test_app_step12.py   (681 lines, 30 test functions, 33 tests collected) Pure views, runner with a fake
+                   client, AppTest screens, key canaries, static scan, steps-table text.
+app/main_step12_v1.py.txt  Copy of app/main.py before the display fix (293 lines; cmp-verified at the time).
+src/agents/llm_step12_v1.py.txt  Copy of src/agents/llm.py before the key redaction (101 lines; cmp-verified).
+Changed existing file: src/agents/llm.py (106 lines now), one block in llm.call (section 5).
+Not written: reports/step12_results_v1.txt existed nowhere before this file. No other existing file was edited;
+the two frozen tests still have their recorded SHA-256 values.
+
+======================================================================
+2. Acceptance
+======================================================================
+Wording used: "Ask and Goal work from the screen with the approval gate; Monitor is shown as not built."
+(The plan's wording, "all three modes work from the screen", was changed because Monitor is not built; D3.)
+
+check                                                         result   evidence
+Ask works from the screen                                     pass     live run f3941d (status done);
+                                                                       tests: Ask through the runner and
+                                                                       through AppTest
+Goal works from the screen with the plan pause                pass     live run 006155; tests: nothing runs
+                                                                       before a yes, plan declined, timeout
+Goal memo approval gate from the screen                       pass     live run 006155: one log entry,
+                                                                       decision yes, SHA-256 equal to
+                                                                       memo_draft.md; tests: yes, no, no
+                                                                       answer, cancel; Approve disabled on a
+                                                                       hash mismatch
+memo_final.md written only after a yes                        pass     tests; live run (files compared in
+                                                                       section 7)
+Monitor shown as not built, no numbers, no buttons            pass     test (every text element of the tab
+                                                                       checked for digits)
+Trace lists every tool call with its evidence id              pass     live runs: every tool_call id in the
+                                                                       trace is in evidence.json and the
+                                                                       evidence log; test compares the table
+                                                                       rows with the trace
+Key never in the screen, session_state, run folder, ledger,   pass     canary tests (section 4), live files
+approval log                                                           (zero lines with sk-ant-)
+Run buttons need a key or the key file; no key shown          pass     test (file existence only; the file is
+                                                                       never opened)
+No cap or limit raised                                        pass     config.py and limits.py unchanged
+                                                                       (checksum comparison)
+Display bug in the steps table                                found    found by the user on a live run;
+                                                                       fixed and tested (section 8)
+
+======================================================================
+3. Tests (pytest counts printed at each stage; no live run or model call in any test)
+======================================================================
+stage                                               app tests    full suite
+before Step 12 (end of Step 11)                     0            407 passed, 1 skipped
+stage 1: views.py                                   11           418 passed, 1 skipped
+stage 2: runner.py                                  22           429 passed, 1 skipped
+stage 3: main.py (screens, canaries, static scan)   31           437 passed, 1 skipped, 1 FAILED
+llm.py key redaction (one test added)               32           439 passed, 1 skipped
+steps-table fix (one test added)                    33           440 passed, 1 skipped
+
+The stage 3 failure was test_key_in_a_client_error_never_reaches_the_run_folder: with a fake client whose error
+message holds the canary key, the key reached trace.jsonl (llm_error) and result.json (reason) through existing
+code in llm.call. It was reported, not worked around; the user approved the fix (section 5) and the same test
+passed unchanged afterwards. The new steps-table test was also run against a scratch copy of the old main.py and
+failed with the symptom the user saw ('s, 1, ,,  , s, 2' instead of 's1, s2').
+Checksum comparisons against the snapshot taken before Step 12 (1,325 files): each time only the files named in
+this report differed, plus the usual test side effects (evidence and guardrail logs, two vectorstore files that
+Chroma rewrites when the index is opened, python-* sandbox folders under reports/tool_runs/). After the two live
+runs the ledger, the approval log and the two run folders also differ, as expected. Nothing was removed.
+
+======================================================================
+4. Decisions D1 to D6 as finally applied
+======================================================================
+D1  Plan: no change to llm.py. APPLIED, THEN CHANGED by the user for one edit: the key redaction in llm.call
+    (section 5). llm.make_client still calls load_dotenv(.env); the app itself never opens, reads or prints .env
+    (checked by a static scan of app/*.py: no ".env", no dotenv, no password input, no ANTHROPIC read other than
+    bool(os.environ.get("ANTHROPIC_API_KEY")), no import of toolbox, gate, tools, guardrails or anthropic, no
+    file write, no approval import).
+D2  No change: the plan pause stays a trace event (plan_decision) and is not in the approval log. The buttons
+    call the existing confirm() callback. Applied as planned.
+D3  Monitor is a clearly labelled "Not built" panel with no numbers and no buttons. Applied.
+D4  Default profile debug; acceptance selectable and labelled as costing more. Applied (radio in the sidebar).
+D5  The 2 dollar reserve line is shown ("After your $2.0000 reserve: ...") and never blocks a run. Applied;
+    the caps are still enforced by llm.py and context.py, not by the app.
+D6  Approval wait limit 30 minutes (APPROVAL_TIMEOUT_S = 1800). At the memo pause the wait returns None, which
+    approval.require logs as "none", with no memo_final.md. At the plan pause the wait returns False (section 13).
+    Applied; tests set the limit to a fraction of a second.
+
+======================================================================
+5. The key redaction in llm.call (change to an existing file, approved by the user)
+======================================================================
+Why: the stage 3 canary test showed that an API error message goes into the trace and the run's result.json as
+str(e)[:300]. A real authentication error can echo part of a key.
+What changed (src/agents/llm.py, the except-Exception branch of llm.call only; copy in
+src/agents/llm_step12_v1.py.txt):
+  - the exact value of the ANTHROPIC_API_KEY environment variable, if set, is replaced by [key redacted]
+    (compared and replaced only; never printed, logged or stored; .env is not opened);
+  - then anything matching sk-ant-[A-Za-z0-9_\-]+ becomes [key redacted];
+  - then the text is cut to 300 characters, and that one string goes into the llm_error trace event and into
+    ModelError. Before, the cut came first, so a key cut in half could escape the pattern.
+Tests: test_key_in_a_client_error_never_reaches_the_run_folder (pattern case, passes unchanged) and
+test_exact_environment_key_value_is_redacted_from_model_errors (a plain value that does not look like a key; the
+reason in result.json and the trace read "RuntimeError: rejected credential [key redacted] for this request" and no
+file in the run folder holds the value). The screen also redacts every text it shows (views.redact).
+Limit: only the exact environment value and sk-ant- shaped text are masked. A key that was changed, split by the
+provider or sent in a form that is neither is not covered. A "key found: yes" on the screen means a key or the key
+file exists; it does not show that the key works (a bad key would fail at the first model call: unconfirmed).
+
+======================================================================
+6. How the screen behaves (from the code and tests)
+======================================================================
+- Run button: enabled when the key is found and no run is active. On an empty box it stays enabled and shows a
+  warning (section 13). One run at a time: a second start raises Busy and the other tab's button is disabled.
+- Plan pause (Goal): the plan and the step table are shown with Run plan / Decline plan. Nothing has run before a
+  yes (tests: no step_start or tool_call event, the SQL analyst is not called).
+- Memo pause (Goal): the draft is recovered from the text run.py shows by removing the "Verification counts /
+  SHA-256" suffix; the screen shows the gate's SHA-256 beside the SHA-256 of the text shown and the word
+  match: yes or NO. Approve is disabled on NO, after the first click, and when the pause is no longer open; the
+  runner also refuses Approve if the hash guard fails. Do not approve is always available.
+- Cancel: the client is wrapped so that, once Cancel is asked, the next model call raises StopRun
+  ("Run cancelled by the user before the next model call."; status stopped). A tool call already running finishes.
+  A waiting plan pause is released with False (plan declined, nothing run); a waiting memo pause with None.
+- After the run: status line, reason or question if any, the answer or memo (final if approved), a citations
+  table (evidence id, agent, tool, ok), the verification block (counts, Could not verify, per-claim table with a
+  status filter, rounds with SHA-256, issues, the reviser's removed or added figures and a diff between rounds),
+  and the trace expander (tool calls, model calls with cost, stored evidence, other events, raw events).
+- If verification_rounds.json is missing, the screen says so and builds the rounds from the trace (without
+  drafts); a rounds_not_written event shows its error.
+
+======================================================================
+7. The two live runs (made from the screen on 12 Dec 2026; both within the caps)
+======================================================================
+                         Ask                                       Goal
+run folder               run-20261212T052725Z-f3941d               run-20261212T053144Z-006155
+request                  Which loan grades had the highest         Prepare a risk review of 2016
+                         charge-off rate among 2015                originations for the credit committee.
+                         originations, and does the pattern
+                         hold across terms?
+profile                  debug (all Sonnet)                        acceptance (Opus: orchestrator, verifier,
+                                                                   report writer; Sonnet: the others)
+plan                     3 steps: s1, s2 SQL; s3 python after     5 steps: s1, s2 SQL; s3 policy; s4 python
+                         s1+s2                                     after s1+s2; s5 python after s1+s2+s3
+model calls / tokens     13 / 55,810                               26 / 155,867
+tool steps               6                                         22
+cost (result.json and    0.1999                                    0.8492
+sum of llm_usage events)
+status                   done                                      done
+rounds (verify)          3                                         3
+evidence ids cited       3                                         12
+final counts             66 verified, 1 verified (echo)            103 verified
+passed                   False (one Could not verify item)         False (one Could not verify item)
+approval                 none (no gate in Ask, decision D)         one entry: yes, 05:42:49, SHA-256 8792ec4f...
+files                    answer.md, evidence.json, result.json,    memo_draft.md, memo_final.md,
+                         trace.jsonl, verification_rounds.json     evidence.json, result.json, trace.jsonl,
+                                                                   verification_rounds.json
+Time (first to last trace    about 69 s                            about 11 min 5 s (includes the two pauses)
+event)
+
+What the screen showed (the user's account) and what the files hold:
+- Goal: 3 rounds and a final SHA-256 starting 8792ec4f. The files agree: three rounds in verification_rounds.json
+  and the approval entry, result.json and the SHA-256 of memo_draft.md are the same value (full value in the
+  approval log).
+- Ask: 3 rounds. The file agrees.
+- Cost: the screen's Ask 0.1999 and Goal 0.8492 equal the result.json usage and the trace sums. The ledger total
+  is 4.3677 (3.3186 before these two runs plus 0.1999 plus 0.8492).
+- memo_final.md and memo_draft.md have 135 lines each and differ only in line 1 (the Approved line carries the time
+  and the same SHA-256).
+- Hash check (the Step 11 check, recomputed offline from the stored content, no replay): every successful stored
+  result hashes to its logged result_hash: Ask 5 of 5 (1 schema, 2 SQL, 2 python), Goal 21 of 21 (1 schema,
+  3 policy, 11 SQL, 6 python). Each run also holds one logged failed call, shown as not ok (Ask: a small-group
+  refusal; Goal: a python NameError for np).
+- Zero lines with text shaped like sk-ant- in any file of the two run folders, the approval log and the ledger.
+
+The first real verification_rounds.json worked live. Both runs wrote it, with no rounds_not_written event. The
+SHA-256 stored for each round equals the SHA-256 of that round's stored draft (all six). The per-round claim counts
+and issue numbers equal the trace's verification_round events. The file is written at the end of the run (its
+"written" time, 05:42:49.238, is after the approval) and is audit only: it is in no hash and no approval record.
+
+Rounds (counts as recorded):
+Ask f3941d   round 1: 67 verified, 1 verified (echo), 2 mismatch, 1 not recomputable; 5 issues
+             round 2: 67 verified, 1 verified (echo); 1 issue (typed constants)       revision applied, removed 98.5%
+             round 3: 66 verified, 1 verified (echo); 1 issue (typed constants)       revision applied, removed
+                      "0.01 percentage points"
+Goal 006155  round 1: 99 verified, 1 verified (echo), 1 mismatch, 4 not recomputable, 3 not verifiable,
+                      1 no evidence id; 11 issues
+             round 2: 104 verified; 1 issue (typed constants)                         revision applied, removed
+                      $150k, $40k, 27.74%
+             round 3: 103 verified; 1 issue (typed constants)                         revision applied, removed 91.7%
+In both runs the loop ended at the retry limit with the same typed-constants item open, and the item is listed in
+the "## Could not verify" section of the answer and the memo.
+
+======================================================================
+8. The display bug in the steps table, its fix and its test
+======================================================================
+Symptom (seen by the user on a live run): in the steps table each character of the evidence ids and of the
+dependencies was followed by a comma ("s, 1, ,,  , s, 2" for "s1, s2").
+Cause: views.steps_of already returns evidence_ids and depends_on as comma-joined text; plan_block in main.py
+joined that text again, so each character was treated as an item.
+Fix: plan_block passes views.steps_of(events) to the table as it is (copy before the change:
+app/main_step12_v1.py.txt). No other change.
+Test: test_steps_table_text_on_an_ask_run_and_a_goal_run. A fake Ask run and a fake Goal run, each with a
+three-step plan (s3 depends on s1 and s2) and real evidence ids, are read through AppTest. It checks that
+depends_on reads "s1, s2", that each evidence-id cell is exactly one whole id and that all statuses are done; for
+the Goal run it also checks the plan table before approval (statuses waiting, no ids). It fails on the old
+main.py and passes on the new one.
+Why the earlier tests missed it: they checked the buttons, the files and the text of the page, and an evidence id
+is also in the answer text, so a broken table cell did not fail them; no test read the table cells themselves.
+Unconfirmed: whether the user saw any other display problem; none was reported.
+
+======================================================================
+9. Verifier observations from the two live runs (read-only inspection; nothing was changed in the verifier)
+======================================================================
+1. Ask ".38" is a false alarm of the typed-constant rule. The flagged line is
+   fig,ax=plt.subplots(figsize=(9,5)); x=np.arange(7); w=.38
+   (python line 29 of gpython-...3d0a71, a chart call): .38 is a bar width. The scan's chart-styling exemption
+   lists keyword names (width, alpha, fontsize, ...); here the value sits in a plain variable w, so it is not
+   exempt (the exemption's mechanism was read from the list; whether it would have exempted width=.38 written as a
+   keyword was not run). Effect: the Ask run shows passed False and a "Could not verify" item for a harmless figure.
+2. Goal "0.15" is a true positive in substance, and the memo discloses it. The code (gpython-...09af08) divides by a
+   typed 0.15 ("pct of 15% limit"), the policy's state limit, and its data_from lists only three SQL ids, so the
+   limit was not read from the policy evidence. The memo's "## Could not verify" lists it. Two details:
+   - The rule fired by a scaled coincidence, not by recognising the limit: the literal 0.15 matches an evidence
+     number 147,640.0 at scale 1e-06 (0.1476 within the rule's tolerance). The cell that number comes from was not
+     located (unconfirmed).
+   - The same code types 0.05 (the 5% limit) too; 0.05 is on the rule's allow-list (and has one significant
+     figure), so it was not flagged. The memo's "Grade E is 119% of the current 5% concentration limit" figure
+     rests on that typed 0.05 and remains in the final memo with its citation.
+3. 27.74% was a correct figure that the check could not match. The home-ownership query (gsql-...c59a11, 2016)
+   stores renters at 0.2774; the draft said "renters have the highest rate (27.74%) and borrowers with a mortgage
+   have the lowest (19.69%)". The recompute treats a unit as naming a row when a text cell of the row appears in
+   the sentence; "mortgage" names the row MORTGAGE, but "renters" does not name the row RENT. With one row named,
+   only that row's cells are candidates, so 27.74 was not among them (the nearest value was 19.69). Rerun on the
+   stored evidence with the word RENT in the sentence, 0.2774 is a candidate. The writer deleted the figure in
+   round 2; the final memo says renters have the highest rate with no number.
+4. The "$40k" and "$150k" labels failed in a related way. In the income query (gsql-...14208c) the bands are text
+   labels ("1: <40k", ..., "6: 150k+") and the bucket edges 40000 and 150000 are in the SQL text, not in a result
+   cell. The draft's "28.58% for incomes under $40k and 17.05% for $150k and above" holds two band edges as money
+   figures; the check compared them with numeric cells: "$40k" was reported as a mismatch with a nearby unrelated
+   value (nearest 42.065, which is 42,065 resolved loans in thousands) and "$150k" as not recomputable (nearest
+   109.318). Neither is a measured value. The writer deleted both in round 2 ("the lowest income band ... the
+   highest"); the rates 28.58% and 17.05% stayed and verified.
+5. The "p<0.001" bound failed in a related way. A bound is a statement, not a printed number: the stdout of
+   gpython-...ac39bb prints the grade test as p 0.0 (underflow) and the quarter test as 1.1995819233135126e-203.
+   Lines 33 and 59 of the round 1 draft were "not recomputable" (nearest 0.0). In round 2 the writer rewrote those
+   two sentences without the bound. A third use ("z = 86.1, p<0.001") was not flagged (reason unconfirmed) and
+   remains once in the final memo.
+6. The 48,955 claim had its citation two lines away. Line 35 of round 1: "Grade A has 48,955 finished loans and a
+   7.23% charge-off rate." It has no id; the id sits in a separate "Source: [gsql-...7a92e2]" line after a blank line,
+   and a claim does not inherit from a later line. The figures are in that query's result (the 48,955 and 0.0723
+   appear in gsql-...7a92e2). Round 2 put the id inline and the claim verified. The number was correct; the
+   citation was in the wrong place.
+7. Other round 1 issues in the Goal run that were fixed by re-citing: "5%", "15%" and "90%" on lines 13 and 14
+   were "not verifiable" (cited only a python call; limits are checked against policy evidence only, change d of
+   Step 11). Round 2 added the gpolicy ids inline and they verified. One line used "breach" for a loan issued
+   before the policy date; the wording rule flagged it and it was fixed.
+8. Round 3 deleted one figure in each run while the only open issue was the typed-constants flag. Goal: 91.7%,
+   which was computed with the typed 0.15 (removal is consistent with the flag). Ask: "0.01 percentage points",
+   cited to the flagged chart call (gpython-...3d0a71); whether that figure was correct is unconfirmed. The loop
+   fails safe but loses content, as already noted in Step 11.
+9. Ask round 1 raised "51.07%" (mismatch, nearest 54.17) and "41.90%" (not recomputable, nearest 47.39) in
+   "followed by F (51.07%) and E (41.90%)", and "98.5%" in "more than 98.5%" (mismatch, nearest 98.79; a bound).
+   The F and E figures are in the stored result (a table row "| F | ... | 51.07% |" appears in later rounds). The
+   cause was not tested; it matches the known Step 11 limit for single-letter grade names ("F at" not read as a
+   row), unconfirmed. Round 2 moved the figures into a table where they verified, and deleted the 98.5% bound.
+   The Ask draft also cited a failed call (gsql-...335e3b, the small-group refusal): flagged "id: failed call".
+10. The approved SHA-256 is not a round hash. 8792ec4f... is the SHA-256 of the whole memo as shown at the memo
+   pause: the round 3 draft (SHA-256 starting 7b39df57) plus the "## Could not verify" section that finalize
+   appends after the last round (3 added lines, the only difference). The rounds file records the draft at each
+   verify, so the approved text never appears in it. That is by design (audit only, in no hash), but it means the
+   file cannot be used on its own to reproduce the approved text; the approval log and memo_draft.md can.
+11. Both runs ended passed False although every claim count is "verified": the only open item in each is the
+   typed-constants flag. The memo was approved with that item disclosed (decision C of Step 11).
+
+======================================================================
+10. Cost (from reports/agent_runs/spend_ledger.jsonl and each result.json)
+======================================================================
+Step 12 live runs: Ask 0.1999 + Goal 0.8492 = 1.0491.
+Ledger after Step 12: 4.3677 of the total cap 15.00 (3.3186 before Step 12). Left: 10.6323; about 8.63 after the
+2 dollar reserve. The per-run cap is 3.00; neither run came close to it. No cap was changed.
+Each pytest run, including the canary and screen tests, used a fake client and cost nothing.
+
+======================================================================
+11. Known limits
+======================================================================
+1. One process, one run at a time. The run object lives in the server process (st.cache_resource): restarting the
+   server forgets the current run (the files stay); closing the browser does not stop the worker thread, it waits
+   at a pause for up to 30 minutes, then the memo is logged "none" or the plan is declined.
+2. Cancel acts before the next model call; a tool call already running (up to its own 30 s limit) finishes first.
+3. Monitor is not built (drift, challenger model, model-swap approval). The model-swap gate exists as a function
+   and a test (Step 11, decision E); nothing in the app uses it.
+4. The plan decision is a trace event only (D2); it is not in the approval log.
+5. At the memo pause the screen can show only counts and the issues of the verify rounds from the trace; the
+   per-claim table and the rounds file with drafts appear after the click, when the run has ended.
+6. The screen polls trace.jsonl once a second; there is no push. A run that fails before its first trace line shows
+   the error from the runner object.
+7. "key found: yes" is an existence check (environment variable or the key file); it does not test the key.
+8. llm.make_client still loads .env through load_dotenv (existing code); the app never opens the file.
+9. Redaction covers the exact environment value and sk-ant- shaped text only (section 5).
+10. Tests use AppTest and fake clients; no real browser was driven by the assistant, so layout, scrolling and
+    anything visual rest on the user's own look at the screen.
+11. The static scan of app/*.py is a text scan: it finds forbidden words and call names, not what they might do
+    indirectly.
+12. Verifier limits seen live (section 9): a correct figure for a row the sentence does not name by its label
+    (renters / RENT) is not matched; band edges and bounds written as figures cannot be matched; a citation placed
+    on a later line is not inherited; the typed-constant rule can fire on a chart parameter or by a scaled
+    coincidence, and exempts allow-listed constants; the revision loop can delete correct figures. These are Step 11
+    code; proposals are in section 12 and none was made.
+
+======================================================================
+12. Proposals only (nothing below was changed; each needs the user's approval)
+======================================================================
+a. recompute.py: when a sentence names a row by a stem or synonym of its label (renters for RENT, owners for OWN),
+   treat the row as named; or, when a named row does not hold a figure, fall back to all rows with a lower-weight
+   tag. Needs a test on the 2016 home-ownership evidence.
+b. claims.py: do not read a figure inside a band label or a bucket edge shown in the SQL text as a claim, or tell
+   the writer to say "under 40,000 dollars" (a figure that the SQL text carries) so it can be matched to the query.
+c. claims.py: treat "p<x" and "p<=x" bounds as statements checked against the printed p-value (bound holds or not),
+   not as a figure to recompute.
+d. claims.py or the writer prompt: inherit an id from an adjacent "Source:" line of the same paragraph, or ask the
+   writer to cite inline.
+e. python_inputs.py: add variable assignment of a width or size to the chart-styling exemption, or exempt literals
+   used only as arguments to plotting calls; do not remove 0.15-style limit detection, and consider flagging typed
+   policy limits whatever their significant figures.
+f. app: show the rounds and the Could not verify list before the Approve button (already shown as counts and
+   issues), and show the full SHA-256 on the page.
+g. graph.py: record the appended text (the Could not verify section) as a final line in verification_rounds.json,
+   so the approved SHA-256 appears in the file.
+
+======================================================================
+13. Differences found (file or build vs the plan or the task text)
+======================================================================
+1. Cancel: the plan said Cancel acts between steps. Built: it acts before the next model call (the wrapped client
+   raises StopRun), so a tool call in progress finishes first.
+2. Plan-pause timeout: the plan did not say what a timeout does at the plan pause. Built: after 30 minutes the
+   plan is declined (False; status cancelled; nothing runs). The memo-pause timeout returns None (logged "none").
+3. The trace expander is shown in the Ask and Goal tabs (the tab of the run), not on Monitor, because Monitor must
+   show no numbers.
+4. Citations are a table (evidence id, agent, tool, ok), not links to trace entries.
+5. A second guard: besides the disabled button, the runner itself refuses Approve when the hash guard fails.
+6. The static scan checks that no app file imports approval (instead of searching for the string
+   approval.require, which appears in a caption on the Monitor tab as plain text).
+7. Run button: it is not disabled on an empty box; it stays enabled and a warning asks for a question or an
+   objective. It is disabled only when no key is found or a run is active.
+8. Run state is one object per server process (cache_resource), shared by every browser tab.
+9. D1: the plan said no change to llm.py; one edit was made with the user's approval (section 5).
+10. Test count: the plan did not state one; 33 tests were collected (30 functions, one parametrised four ways).
+11. The Goal memo is about 1,538 words by a whitespace count (including evidence ids, caveats and the Could not
+    verify section); the Step 10 writer rule is about 1,200 words. How that rule counts is unconfirmed, so this is
+    not recorded as a breach. The Ask answer is about 644 words.
+12. The user's account says the screen showed the steps table with the comma bug; the file-based checks in this
+    report cannot show what the screen rendered, only what the files hold.
+
+======================================================================
+14. Notes for Step 13
+======================================================================
+- Budget: ledger 4.3677 of 15.00; left 10.6323; about 8.63 after the 2 dollar reserve. Measured per run: Ask
+  0.1999 (debug profile, 3 plan steps, 6 tool steps, 55,810 tokens), Goal 0.8492 (acceptance profile, 5 plan steps,
+  22 tool steps, 155,867 tokens). Decision J (300 runs will not fit) is still open: choose fewer questions, the
+  debug profile or fewer configurations.
+- Report tool steps and tokens per run (both are in result.json usage: model_calls, tokens, cost_usd, tool_steps).
+- The run folder now holds verification_rounds.json for every run that reaches verify; evaluation runs should use
+  a fresh evidence log and guardrail log (or filter by start time), as Step 13 already says.
+- The typed-constants rule fired on both live runs and so made passed False in both; Step 13 should either count
+  "passed" separately from "no unverified claims" or settle proposal e of section 12 first. Whichever is chosen
+  must be decided before the runs, not after seeing results.
+- The writer's revision loop deleted figures in every round-2 or round-3 revision of these runs; Step 13 should
+  record figures removed per run.
+- The approval gate is exercised only in Goal mode; Ask has none (decision D of Step 11).

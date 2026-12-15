@@ -1,0 +1,1011 @@
+{
+ "run_id": "run-20261212T052725Z-f3941d",
+ "source": "live",
+ "written": "2026-12-12T05:28:34+00:00",
+ "items": {
+  "gpython-20261212T052742Z-feefa9": {
+   "tool": "gpython",
+   "ok": true,
+   "inputs": {
+    "code": "\nimport pandas as pd, numpy as np\nfrom scipy.stats import spearmanr, kendalltau\nimport matplotlib; matplotlib.use(\"Agg\")\nimport matplotlib.pyplot as plt\nfor k,v in data.items(): print(k,v['columns'],v['rows'][:2])\nd1=[k for k in data if k.endswith('49d38d')][0]; d2=[k for k in data if k.endswith('4e6aee')][0]\ns1=pd.DataFrame(data[d1]['rows'],columns=data[d1]['columns'])\ns2=pd.DataFrame(data[d2]['rows'],columns=data[d2]['columns'])\nprint(s1);print(s2)\n",
+    "data_from": [
+     "gsql-20261212T052730Z-49d38d",
+     "gsql-20261212T052733Z-4e6aee"
+    ],
+    "data": {
+     "gsql-20261212T052730Z-49d38d": {
+      "columns": [
+       "grade",
+       "loan_count",
+       "resolved_count",
+       "charged_off_count",
+       "charge_off_rate"
+      ],
+      "rows": [
+       [
+        "G",
+        2167,
+        1896,
+        1027,
+        0.5417
+       ],
+       [
+        "F",
+        9817,
+        8212,
+        4194,
+        0.5107
+       ],
+       [
+        "E",
+        34948,
+        28535,
+        11957,
+        0.419
+       ],
+       [
+        "D",
+        62654,
+        53480,
+        17260,
+        0.3227
+       ],
+       [
+        "C",
+        120567,
+        104616,
+        23451,
+        0.2242
+       ],
+       [
+        "B",
+        117606,
+        106916,
+        13929,
+        0.1303
+       ],
+       [
+        "A",
+        73336,
+        71890,
+        3985,
+        0.0554
+       ]
+      ]
+     },
+     "gsql-20261212T052733Z-4e6aee": {
+      "columns": [
+       "grade",
+       "term_months",
+       "loan_count",
+       "resolved_count",
+       "charged_off_count",
+       "charge_off_rate"
+      ],
+      "rows": [
+       [
+        "A",
+        36,
+        70132,
+        70118,
+        3802,
+        0.0542
+       ],
+       [
+        "A",
+        60,
+        3204,
+        1772,
+        183,
+        0.1033
+       ],
+       [
+        "B",
+        36,
+        91783,
+        91725,
+        10911,
+        0.119
+       ],
+       [
+        "B",
+        60,
+        25823,
+        15191,
+        3018,
+        0.1987
+       ],
+       [
+        "C",
+        36,
+        77457,
+        77423,
+        15051,
+        0.1944
+       ],
+       [
+        "C",
+        60,
+        43110,
+        27193,
+        8400,
+        0.3089
+       ],
+       [
+        "D",
+        36,
+        32740,
+        32711,
+        8577,
+        0.2622
+       ],
+       [
+        "D",
+        60,
+        29914,
+        20769,
+        8683,
+        0.4181
+       ],
+       [
+        "E",
+        36,
+        9450,
+        9443,
+        3101,
+        0.3284
+       ],
+       [
+        "E",
+        60,
+        25498,
+        19093,
+        8857,
+        0.4639
+       ],
+       [
+        "F",
+        36,
+        1363,
+        1361,
+        577,
+        0.424
+       ],
+       [
+        "F",
+        60,
+        8454,
+        6851,
+        3617,
+        0.528
+       ],
+       [
+        "G",
+        36,
+        248,
+        245,
+        113,
+        0.4612
+       ],
+       [
+        "G",
+        60,
+        1919,
+        1651,
+        914,
+        0.5536
+       ]
+      ]
+     }
+    }
+   },
+   "result": {
+    "stdout": "gsql-20261212T052730Z-49d38d ['grade', 'loan_count', 'resolved_count', 'charged_off_count', 'charge_off_rate'] [['G', 2167, 1896, 1027, 0.5417], ['F', 9817, 8212, 4194, 0.5107]]\ngsql-20261212T052733Z-4e6aee ['grade', 'term_months', 'loan_count', 'resolved_count', 'charged_off_count', 'charge_off_rate'] [['A', 36, 70132, 70118, 3802, 0.0542], ['A', 60, 3204, 1772, 183, 0.1033]]\n  grade  loan_count  resolved_count  charged_off_count  charge_off_rate\n0     G        2167            1896               1027           0.5417\n1     F        9817            8212               4194           0.5107\n2     E       34948           28535              11957           0.4190\n3     D       62654           53480              17260           0.3227\n4     C      120567          104616              23451           0.2242\n5     B      117606          106916              13929           0.1303\n6     A       73336           71890               3985           0.0554\n   grade  term_months  ...  charged_off_count  charge_off_rate\n0      A           36  ...               3802           0.0542\n1      A           60  ...                183           0.1033\n2      B           36  ...              10911           0.1190\n3      B           60  ...               3018           0.1987\n4      C           36  ...              15051           0.1944\n5      C           60  ...               8400           0.3089\n6      D           36  ...               8577           0.2622\n7      D           60  ...               8683           0.4181\n8      E           36  ...               3101           0.3284\n9      E           60  ...               8857           0.4639\n10     F           36  ...                577           0.4240\n11     F           60  ...               3617           0.5280\n12     G           36  ...                113           0.4612\n13     G           60  ...                914           0.5536\n\n[14 rows x 6 columns]\n",
+    "files": []
+   }
+  },
+  "gpython-20261212T052752Z-3d0a71": {
+   "tool": "gpython",
+   "ok": true,
+   "inputs": {
+    "code": "\nimport pandas as pd, numpy as np\nfrom scipy.stats import spearmanr\nimport matplotlib; matplotlib.use(\"Agg\")\nimport matplotlib.pyplot as plt\nd1='gsql-20261212T052730Z-49d38d'; d2='gsql-20261212T052733Z-4e6aee'\ns1=pd.DataFrame(data[d1]['rows'],columns=data[d1]['columns'])\ns2=pd.DataFrame(data[d2]['rows'],columns=data[d2]['columns'])\ns1['rank']=s1.charge_off_rate.rank(ascending=False)\nr={}\nfor t,g in s2.groupby('term_months'):\n    g=g.set_index('grade'); r[t]=g.charge_off_rate.rank(ascending=False)\n    print(t,list(g.charge_off_rate.sort_values(ascending=False).index))\no=s1.set_index('grade')['rank']\nfor t in r: print('overall vs',t,spearmanr(o.sort_index(),r[t].sort_index()))\nprint('36 vs 60',spearmanr(r[36].sort_index(),r[60].sort_index()))\n# pooled s2\np=s2.groupby('grade')[['resolved_count','charged_off_count']].sum(); p['rate']=p.charged_off_count/p.resolved_count; print(p)\nprint(spearmanr(p.rate,s1.set_index('grade').loc[p.index].charge_off_rate))\ns2['se']=np.sqrt(s2.charge_off_rate*(1-s2.charge_off_rate)/s2.resolved_count)\ns2['ci95']=1.96*s2.se\ns2['small']=(s2.resolved_count<1000)|(s2.charged_off_count<100)\ns2['res_share']=s2.resolved_count/s2.loan_count\nprint(s2[['grade','term_months','resolved_count','charged_off_count','ci95','small','res_share']])\n# gap\npv=s2.pivot(index='grade',columns='term_months',values='charge_off_rate'); pv['gap']=pv[60]-pv[36]; pv['ratio']=pv[60]/pv[36]; print(pv)\n# monotone check\nfor t in (36,60): print(t,pv[t].is_monotonic_increasing)\nfig,ax=plt.subplots(figsize=(9,5)); x=np.arange(7); w=.38\nfor i,t in enumerate((36,60)):\n    g=s2[s2.term_months==t].set_index('grade').loc[list('ABCDEFG')]\n    ax.bar(x+(i-.5)*w,g.charge_off_rate*100,w,yerr=g.ci95*100,capsize=3,label=f'{t} months',\n      hatch=None,color=['#4C78A8','#F58518'][i])\n    for xi,(sm,v) in enumerate(zip(g.small,g.charge_off_rate)):\n        if sm: ax.text(xi+(i-.5)*w,v*100+3,'*',ha='center',fontsize=14)\nax.set_xticks(x);ax.set_xticklabels(list('ABCDEFG'));ax.set_xlabel('Grade');ax.set_ylabel('Charge-off rate (%)')\nax.set_title('2015 originations: charge-off rate by grade and term\\n(* = small sample; bars show 95% CI)');ax.legend()\nplt.savefig('chart.png',dpi=120)\n",
+    "data_from": [
+     "gsql-20261212T052730Z-49d38d",
+     "gsql-20261212T052733Z-4e6aee"
+    ],
+    "data": {
+     "gsql-20261212T052730Z-49d38d": {
+      "columns": [
+       "grade",
+       "loan_count",
+       "resolved_count",
+       "charged_off_count",
+       "charge_off_rate"
+      ],
+      "rows": [
+       [
+        "G",
+        2167,
+        1896,
+        1027,
+        0.5417
+       ],
+       [
+        "F",
+        9817,
+        8212,
+        4194,
+        0.5107
+       ],
+       [
+        "E",
+        34948,
+        28535,
+        11957,
+        0.419
+       ],
+       [
+        "D",
+        62654,
+        53480,
+        17260,
+        0.3227
+       ],
+       [
+        "C",
+        120567,
+        104616,
+        23451,
+        0.2242
+       ],
+       [
+        "B",
+        117606,
+        106916,
+        13929,
+        0.1303
+       ],
+       [
+        "A",
+        73336,
+        71890,
+        3985,
+        0.0554
+       ]
+      ]
+     },
+     "gsql-20261212T052733Z-4e6aee": {
+      "columns": [
+       "grade",
+       "term_months",
+       "loan_count",
+       "resolved_count",
+       "charged_off_count",
+       "charge_off_rate"
+      ],
+      "rows": [
+       [
+        "A",
+        36,
+        70132,
+        70118,
+        3802,
+        0.0542
+       ],
+       [
+        "A",
+        60,
+        3204,
+        1772,
+        183,
+        0.1033
+       ],
+       [
+        "B",
+        36,
+        91783,
+        91725,
+        10911,
+        0.119
+       ],
+       [
+        "B",
+        60,
+        25823,
+        15191,
+        3018,
+        0.1987
+       ],
+       [
+        "C",
+        36,
+        77457,
+        77423,
+        15051,
+        0.1944
+       ],
+       [
+        "C",
+        60,
+        43110,
+        27193,
+        8400,
+        0.3089
+       ],
+       [
+        "D",
+        36,
+        32740,
+        32711,
+        8577,
+        0.2622
+       ],
+       [
+        "D",
+        60,
+        29914,
+        20769,
+        8683,
+        0.4181
+       ],
+       [
+        "E",
+        36,
+        9450,
+        9443,
+        3101,
+        0.3284
+       ],
+       [
+        "E",
+        60,
+        25498,
+        19093,
+        8857,
+        0.4639
+       ],
+       [
+        "F",
+        36,
+        1363,
+        1361,
+        577,
+        0.424
+       ],
+       [
+        "F",
+        60,
+        8454,
+        6851,
+        3617,
+        0.528
+       ],
+       [
+        "G",
+        36,
+        248,
+        245,
+        113,
+        0.4612
+       ],
+       [
+        "G",
+        60,
+        1919,
+        1651,
+        914,
+        0.5536
+       ]
+      ]
+     }
+    }
+   },
+   "result": {
+    "stdout": "36 ['G', 'F', 'E', 'D', 'C', 'B', 'A']\n60 ['G', 'F', 'E', 'D', 'C', 'B', 'A']\noverall vs 36 SignificanceResult(statistic=np.float64(1.0), pvalue=np.float64(0.0))\noverall vs 60 SignificanceResult(statistic=np.float64(1.0), pvalue=np.float64(0.0))\n36 vs 60 SignificanceResult(statistic=np.float64(1.0), pvalue=np.float64(0.0))\n       resolved_count  charged_off_count      rate\ngrade                                             \nA               71890               3985  0.055432\nB              106916              13929  0.130280\nC              104616              23451  0.224163\nD               53480              17260  0.322737\nE               28536              11958  0.419050\nF                8212               4194  0.510716\nG                1896               1027  0.541667\nSignificanceResult(statistic=np.float64(1.0), pvalue=np.float64(0.0))\n   grade  term_months  resolved_count  ...      ci95  small  res_share\n0      A           36           70118  ...  0.001676  False   0.999800\n1      A           60            1772  ...  0.014171  False   0.553059\n2      B           36           91725  ...  0.002095  False   0.999368\n3      B           60           15191  ...  0.006345  False   0.588274\n4      C           36           77423  ...  0.002788  False   0.999561\n5      C           60           27193  ...  0.005492  False   0.630782\n6      D           36           32711  ...  0.004766  False   0.999114\n7      D           60           20769  ...  0.006708  False   0.694290\n8      E           36            9443  ...  0.009472  False   0.999259\n9      E           60           19093  ...  0.007074  False   0.748804\n10     F           36            1361  ...  0.026256  False   0.998533\n11     F           60            6851  ...  0.011821  False   0.810386\n12     G           36             245  ...  0.062421   True   0.987903\n13     G           60            1651  ...  0.023980  False   0.860344\n\n[14 rows x 7 columns]\nterm_months      36      60     gap     ratio\ngrade                                        \nA            0.0542  0.1033  0.0491  1.905904\nB            0.1190  0.1987  0.0797  1.669748\nC            0.1944  0.3089  0.1145  1.588992\nD            0.2622  0.4181  0.1559  1.594584\nE            0.3284  0.4639  0.1355  1.412607\nF            0.4240  0.5280  0.1040  1.245283\nG            0.4612  0.5536  0.0924  1.200347\n36 True\n60 True\n",
+    "files": [
+     {
+      "name": "chart.png",
+      "sha256": "9fe62b2ca904f5ba9db702a3dbf13f9f8236fde9389526989570b4152940c57d"
+     }
+    ]
+   }
+  },
+  "gschema-20261212T052728Z-c5d311": {
+   "tool": "gschema",
+   "ok": true,
+   "result": {
+    "tables": {
+     "loans": [
+      {
+       "column": "loan_id",
+       "type": "BIGINT"
+      },
+      {
+       "column": "loan_amnt",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "funded_amnt",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "term_months",
+       "type": "INTEGER"
+      },
+      {
+       "column": "int_rate",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "installment",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "grade",
+       "type": "VARCHAR"
+      },
+      {
+       "column": "sub_grade",
+       "type": "VARCHAR"
+      },
+      {
+       "column": "emp_length_yrs",
+       "type": "INTEGER"
+      },
+      {
+       "column": "home_ownership",
+       "type": "VARCHAR"
+      },
+      {
+       "column": "annual_inc",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "verification_status",
+       "type": "VARCHAR"
+      },
+      {
+       "column": "issue_date",
+       "type": "DATE"
+      },
+      {
+       "column": "issue_year",
+       "type": "BIGINT"
+      },
+      {
+       "column": "loan_status",
+       "type": "VARCHAR"
+      },
+      {
+       "column": "purpose",
+       "type": "VARCHAR"
+      },
+      {
+       "column": "addr_state",
+       "type": "VARCHAR"
+      },
+      {
+       "column": "dti",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "delinq_2yrs",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "fico_mid",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "inq_last_6mths",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "mths_since_last_delinq",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "open_acc",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "pub_rec",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "revol_bal",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "revol_util",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "total_acc",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "mort_acc",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "pub_rec_bankruptcies",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "credit_history_months",
+       "type": "BIGINT"
+      },
+      {
+       "column": "application_type",
+       "type": "VARCHAR"
+      },
+      {
+       "column": "total_pymnt",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "total_rec_prncp",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "total_rec_int",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "recoveries",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "default_flag",
+       "type": "INTEGER"
+      }
+     ],
+     "loans_model": [
+      {
+       "column": "loan_id",
+       "type": "BIGINT"
+      },
+      {
+       "column": "issue_year",
+       "type": "BIGINT"
+      },
+      {
+       "column": "default_flag",
+       "type": "INTEGER"
+      },
+      {
+       "column": "split",
+       "type": "VARCHAR"
+      },
+      {
+       "column": "loan_amnt",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "term_months",
+       "type": "INTEGER"
+      },
+      {
+       "column": "int_rate",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "installment",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "grade",
+       "type": "VARCHAR"
+      },
+      {
+       "column": "sub_grade",
+       "type": "VARCHAR"
+      },
+      {
+       "column": "emp_length_yrs",
+       "type": "INTEGER"
+      },
+      {
+       "column": "home_ownership",
+       "type": "VARCHAR"
+      },
+      {
+       "column": "annual_inc",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "verification_status",
+       "type": "VARCHAR"
+      },
+      {
+       "column": "purpose",
+       "type": "VARCHAR"
+      },
+      {
+       "column": "dti",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "delinq_2yrs",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "fico_mid",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "inq_last_6mths",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "mths_since_last_delinq",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "open_acc",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "pub_rec",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "revol_bal",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "revol_util",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "total_acc",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "mort_acc",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "pub_rec_bankruptcies",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "credit_history_months",
+       "type": "BIGINT"
+      },
+      {
+       "column": "application_type",
+       "type": "VARCHAR"
+      }
+     ],
+     "loans_model_24m": [
+      {
+       "column": "loan_id",
+       "type": "BIGINT"
+      },
+      {
+       "column": "issue_year",
+       "type": "BIGINT"
+      },
+      {
+       "column": "default_24m",
+       "type": "INTEGER"
+      },
+      {
+       "column": "split",
+       "type": "VARCHAR"
+      },
+      {
+       "column": "loan_amnt",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "term_months",
+       "type": "INTEGER"
+      },
+      {
+       "column": "int_rate",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "installment",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "grade",
+       "type": "VARCHAR"
+      },
+      {
+       "column": "sub_grade",
+       "type": "VARCHAR"
+      },
+      {
+       "column": "emp_length_yrs",
+       "type": "INTEGER"
+      },
+      {
+       "column": "home_ownership",
+       "type": "VARCHAR"
+      },
+      {
+       "column": "annual_inc",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "verification_status",
+       "type": "VARCHAR"
+      },
+      {
+       "column": "purpose",
+       "type": "VARCHAR"
+      },
+      {
+       "column": "dti",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "delinq_2yrs",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "fico_mid",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "inq_last_6mths",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "mths_since_last_delinq",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "open_acc",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "pub_rec",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "revol_bal",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "revol_util",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "total_acc",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "mort_acc",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "pub_rec_bankruptcies",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "credit_history_months",
+       "type": "BIGINT"
+      },
+      {
+       "column": "application_type",
+       "type": "VARCHAR"
+      }
+     ]
+    }
+   }
+  },
+  "gsql-20261212T052730Z-49d38d": {
+   "tool": "gsql",
+   "ok": true,
+   "result": {
+    "columns": [
+     "grade",
+     "loan_count",
+     "resolved_count",
+     "charged_off_count",
+     "charge_off_rate"
+    ],
+    "rows": [
+     [
+      "G",
+      2167,
+      1896,
+      1027,
+      0.5417
+     ],
+     [
+      "F",
+      9817,
+      8212,
+      4194,
+      0.5107
+     ],
+     [
+      "E",
+      34948,
+      28535,
+      11957,
+      0.419
+     ],
+     [
+      "D",
+      62654,
+      53480,
+      17260,
+      0.3227
+     ],
+     [
+      "C",
+      120567,
+      104616,
+      23451,
+      0.2242
+     ],
+     [
+      "B",
+      117606,
+      106916,
+      13929,
+      0.1303
+     ],
+     [
+      "A",
+      73336,
+      71890,
+      3985,
+      0.0554
+     ]
+    ],
+    "row_count": 7,
+    "truncated": false,
+    "dropped_small_groups": 0,
+    "original_sql": "SELECT grade, count(*) AS loan_count, sum(CASE WHEN loan_status IN ('Fully Paid','Charged Off') THEN 1 ELSE 0 END) AS resolved_count, sum(CASE WHEN loan_status='Charged Off' THEN 1 ELSE 0 END) AS charged_off_count, round(sum(CASE WHEN loan_status='Charged Off' THEN 1 ELSE 0 END)*1.0/sum(CASE WHEN loan_status IN ('Fully Paid','Charged Off') THEN 1 ELSE 0 END),4) AS charge_off_rate FROM loans WHERE issue_year=2015 GROUP BY grade ORDER BY charge_off_rate DESC",
+    "executed_sql": "SELECT grade, count_star() AS loan_count, sum(CASE  WHEN ((loan_status IN ('Fully Paid', 'Charged Off'))) THEN (1) ELSE 0 END) AS resolved_count, sum(CASE  WHEN ((loan_status = 'Charged Off')) THEN (1) ELSE 0 END) AS charged_off_count, round(((sum(CASE  WHEN ((loan_status = 'Charged Off')) THEN (1) ELSE 0 END) * 1.0) / sum(CASE  WHEN ((loan_status IN ('Fully Paid', 'Charged Off'))) THEN (1) ELSE 0 END)), 4) AS charge_off_rate, count_star() AS _guard_n, count_star() FILTER (WHERE COALESCE((loan_status IN ('Fully Paid', 'Charged Off')), false)) AS _guard_c0, count_star() FILTER (WHERE COALESCE((NOT COALESCE((loan_status IN ('Fully Paid', 'Charged Off')), false)), false)) AS _guard_c1, count_star() FILTER (WHERE COALESCE((loan_status = 'Charged Off'), false)) AS _guard_c2, count_star() FILTER (WHERE COALESCE((NOT COALESCE((loan_status = 'Charged Off'), false)), false)) AS _guard_c3 FROM loans WHERE (issue_year = 2015) GROUP BY grade ORDER BY charge_off_rate DESC"
+   }
+  },
+  "gsql-20261212T052731Z-335e3b": {
+   "tool": "gsql",
+   "ok": false,
+   "error": "A condition inside a summary function picks out fewer than 10 loans within a group. To rewrite: remove the condition, make it broader, or group by fewer columns so that each side of the condition covers at least 10 loans (or none)."
+  },
+  "gsql-20261212T052733Z-4e6aee": {
+   "tool": "gsql",
+   "ok": true,
+   "result": {
+    "columns": [
+     "grade",
+     "term_months",
+     "loan_count",
+     "resolved_count",
+     "charged_off_count",
+     "charge_off_rate"
+    ],
+    "rows": [
+     [
+      "A",
+      36,
+      70132,
+      70118,
+      3802,
+      0.0542
+     ],
+     [
+      "A",
+      60,
+      3204,
+      1772,
+      183,
+      0.1033
+     ],
+     [
+      "B",
+      36,
+      91783,
+      91725,
+      10911,
+      0.119
+     ],
+     [
+      "B",
+      60,
+      25823,
+      15191,
+      3018,
+      0.1987
+     ],
+     [
+      "C",
+      36,
+      77457,
+      77423,
+      15051,
+      0.1944
+     ],
+     [
+      "C",
+      60,
+      43110,
+      27193,
+      8400,
+      0.3089
+     ],
+     [
+      "D",
+      36,
+      32740,
+      32711,
+      8577,
+      0.2622
+     ],
+     [
+      "D",
+      60,
+      29914,
+      20769,
+      8683,
+      0.4181
+     ],
+     [
+      "E",
+      36,
+      9450,
+      9443,
+      3101,
+      0.3284
+     ],
+     [
+      "E",
+      60,
+      25498,
+      19093,
+      8857,
+      0.4639
+     ],
+     [
+      "F",
+      36,
+      1363,
+      1361,
+      577,
+      0.424
+     ],
+     [
+      "F",
+      60,
+      8454,
+      6851,
+      3617,
+      0.528
+     ],
+     [
+      "G",
+      36,
+      248,
+      245,
+      113,
+      0.4612
+     ],
+     [
+      "G",
+      60,
+      1919,
+      1651,
+      914,
+      0.5536
+     ]
+    ],
+    "row_count": 14,
+    "truncated": false,
+    "dropped_small_groups": 0,
+    "original_sql": "SELECT grade, term_months, count(*) AS loan_count, count(default_flag) AS resolved_count, sum(default_flag) AS charged_off_count, round(avg(default_flag),4) AS charge_off_rate FROM loans WHERE issue_year=2015 GROUP BY grade, term_months ORDER BY grade, term_months",
+    "executed_sql": "SELECT grade, term_months, count_star() AS loan_count, count(default_flag) AS resolved_count, sum(default_flag) AS charged_off_count, round(avg(default_flag), 4) AS charge_off_rate, count_star() AS _guard_n FROM loans WHERE (issue_year = 2015) GROUP BY grade, term_months ORDER BY grade, term_months"
+   }
+  }
+ }
+}

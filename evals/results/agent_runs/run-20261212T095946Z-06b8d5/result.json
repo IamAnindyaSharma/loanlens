@@ -1,0 +1,946 @@
+{
+  "run_id": "run-20261212T095946Z-06b8d5",
+  "mode": "goal",
+  "request": "Draft a committee note on small business lending in 2016: its share of the amount issued against the small business limit, and its charge-off performance.",
+  "status": "done",
+  "plan": {
+    "decision": "answer",
+    "message": "I will pull 2016 small business volume and charge-off data, retrieve the policy limit on small business lending, and cross-check the share against that limit and compare charge-off performance with other purposes.",
+    "steps": [
+      {
+        "id": "s1",
+        "agent": "sql_analyst",
+        "task": "For loans issued in 2016, return total amount issued (sum of funded loan amount) and loan count for purpose = small_business, and the same totals for all purposes combined, so the small business share of 2016 issuance by amount and by count can be computed.",
+        "depends_on": []
+      },
+      {
+        "id": "s2",
+        "agent": "sql_analyst",
+        "task": "For loans issued in 2016, by purpose (small_business versus all other purposes combined, and also each purpose if easy), return loan count, count of charged-off loans, charge-off rate by count, charged-off amount, and charge-off rate by amount. Use only loans with a resolved status (Fully Paid or Charged Off) as the base for the rate, and also report the rate over all loans. State which definition each figure uses.",
+        "depends_on": []
+      },
+      {
+        "id": "s3",
+        "agent": "policy_rag",
+        "task": "Find what the credit policy documents say about the limit on small business lending (e.g. maximum share of originations or portfolio by amount, any thresholds, monitoring or reporting requirements, and any charge-off triggers or tolerances for small business). Quote the limit, its basis (portfolio vs. annual issuance, amount vs. count) and give citations.",
+        "depends_on": []
+      },
+      {
+        "id": "s4",
+        "agent": "python_analyst",
+        "task": "Using the SQL results from s1 and s2 and the policy limit from s3, compute the small business share of 2016 issued amount, compare it to the policy limit (headroom or breach, noting if the limit's basis differs from the data basis), and compare small business charge-off rate with the all-other-purposes rate, including the gap in percentage points and a simple significance test for the difference. Reconcile the totals between s1 and s2 as a cross-check and flag caveats such as 2016 loans still maturing, which affects charge-off rates.",
+        "depends_on": [
+          "s1",
+          "s2",
+          "s3"
+        ]
+      }
+    ]
+  },
+  "answer": "**DRAFT - not approved.** Written by LoanLens agents from the evidence below. It is not final until a person approves it.\n\n# Small business lending in 2016: share of issuance against the policy limit, and charge-off performance\n\n## Summary\n\n- Small business was 1.170% of 2016 issued amount [gpython-20261212T100013Z-4e0ad8], against a policy limit of 2% [gpolicy-20261212T095954Z-950b4f]. That leaves 0.83 percentage points of headroom [gpython-20261212T100013Z-4e0ad8].\n- The share is also below the early-warning level that follows from the policy's early-warning rule. That level is our calculation, not a quoted figure [gpython-20261212T100013Z-4e0ad8].\n- Small business had the highest charge-off rate of any purpose on every measure in the findings [gsql-20261212T100001Z-57d8b5].\n- On the resolved base, the small business charge-off rate by count was 33.37% against 23.17% for all other purposes, a gap of 10.20 percentage points [gpython-20261212T100013Z-4e0ad8]. The gap is statistically significant.\n- The policy documents set no charge-off trigger or tolerance for small business [gpolicy-20261212T095954Z-3b5504].\n\n## Findings\n\n**Issuance, 2016 (all loans regardless of status).**\n- Small business funded amount was 74,898,200 across 4,790 loans [gsql-20261212T095954Z-5e8263].\n- All other purposes funded 6,325,643,500 across 429,617 loans [gsql-20261212T095954Z-5e8263].\n- Combined issuance was 6,400,541,700 [gpython-20261212T100013Z-4e0ad8] across 434,407 loans [gsql-20261212T095954Z-5e8263].\n- The small business share was about 1.17% by amount and about 1.10% by count [gsql-20261212T095954Z-5e8263].\n- No small groups were dropped from this query [gsql-20261212T095954Z-5e8263].\n\n**Charge-off performance, 2016 loans.** The outcome definition is `loan_status` = 'Charged Off'. Loans with status 'Default' are not counted. The resolved base is Fully Paid plus Charged Off. The \"all loans\" base includes loans still running.\n\nEvidence for the table: [gsql-20261212T100001Z-d65010], with gaps and tests from [gpython-20261212T100013Z-4e0ad8].\n\n| Measure | Small business | All other |\n|---|---|---|\n| Resolved loans | 3,215 | 289,880 |\n| Charged-off loans | 1,073 | 67,169 |\n| Count rate, resolved base | 33.37% | 23.17% |\n| Count rate, all loans | 22.40% | 15.63% |\n| Amount rate, resolved base | 36.05% | 24.66% |\n| Amount rate, all loans | 24.23% | 16.33% |\n\n- Small business charged-off amount was $18,151,675 against $1,033,077,475 for all other purposes [gsql-20261212T100001Z-d65010].\n- Count-rate gap, resolved base: 10.20 percentage points, z = 13.6, p about 3e-42 [gpython-20261212T100013Z-4e0ad8].\n- Count-rate gap, all loans: 6.77 percentage points, z = 12.8, p about 2e-37 [gpython-20261212T100013Z-4e0ad8].\n- The test is a two-proportion z-test on counts.\n- Among the other purposes, the next highest resolved-base count rates were renewable_energy at 27.75% and house at 26.51% [gsql-20261212T100001Z-57d8b5]. The lowest was car at 17.29% [gsql-20261212T100001Z-57d8b5].\n\n## Policy check\n\n- **Limit:** \"Loans for small business purposes must not exceed **2%** of the amount issued.\" (portfolio_limits.md \u00a73.2) [gpolicy-20261212T095954Z-950b4f] [gpolicy-20261212T095954Z-3b5504]\n- **Basis:** \"Each limit is a share of the total loan amount issued in one calendar year.\" (portfolio_limits.md \u00a71.1) [gpolicy-20261212T095954Z-3b5504] The limit is measured on annual issuance by dollar amount. It is not a loan count and not the outstanding portfolio. This matches the basis of the 2016 issuance figure.\n- **Result:** at 1.170% [gpython-20261212T100013Z-4e0ad8], 2016 small business issuance does not exceed the current limit. It uses 58.5% of the limit [gpython-20261212T100013Z-4e0ad8].\n- **Early warning:** \"A portfolio measure that reaches **90%** of its limit is reported as an early warning.\" (portfolio_limits.md \u00a75.1) [gpolicy-20261212T095954Z-3b5504] The resulting trigger level for the small business limit is our calculation, not a quoted figure. The share is below it.\n- **Reporting an excess:** the policy requires an excess over a limit to be reported to the credit risk committee within 5 business days (portfolio_limits.md \u00a75.2) [gpolicy-20261212T095954Z-3b5504]. The 2016 share does not exceed the current limit.\n- **General cap:** a single-purpose cap of 60% of amount issued also exists (portfolio_limits.md \u00a73.1) [gpolicy-20261212T095954Z-950b4f]. It may apply in addition to the small business cap.\n- **Charge-off triggers or tolerances for small business:** the policy documents set no such limit.\n- **Not found in the retrieved sections:** a small-business-specific monitoring frequency, and small-business-specific loan amount rules.\n\n## Limits and caveats\n\n- **Maturity.** The data ends in 2018Q4 and loans still running are excluded from the resolved base. Finished loans from recent years are not a fair sample, so recent loans should not be read as simply safer. The two bases give different rates, and the findings do not establish which is closer to the final outcome.\n- **Amount definition.** The issuance query uses funded loan amount, while the charge-off query uses `loan_amnt`. The policy may define \"amount issued\" differently.\n- **Reconciliation.** Loan counts reconcile across the two queries [gpython-20261212T100013Z-4e0ad8]. Amounts could not be reconciled, because the charge-off query reports no total issued amount.\n- **Hand-entered figures.** Several totals and counts in the calculations were typed in rather than read from the data. They are the same figures as in the SQL results [gsql-20261212T095954Z-5e8263] [gsql-20261212T100001Z-d65010].\n- **Dropped group.** One purpose group with fewer than 10 loans was dropped from the by-purpose table, so those rows may not add up to the total [gsql-20261212T100001Z-57d8b5]. The two-group table has no dropped groups [gsql-20261212T100001Z-d65010].\n- **Statistical test.** The test treats loans as independent. It ignores shared economic conditions and clustering, and it says nothing about causes.\n- **Charge-off definition.** The definition excludes 'Default' status.\n\n## Open questions for a person\n\n- Does the policy's \"amount issued\" mean funded amount or `loan_amnt`? Confirming this would settle the 1.170% share.\n- Should the committee set a charge-off tolerance for small business, given that the policy sets none and small business has the highest charge-off rate of any purpose?\n- Does the 60% single-purpose cap apply alongside the small business cap?\n- Is a small-business-specific monitoring frequency defined elsewhere in the policy set?\n\nThis memo covers portfolio-level figures only. Decisions on individual applications go to a credit officer for human review.\n\n---\nPolicy note: the policy documents took effect on 1 December 2026. For loans issued earlier, a comparison with a limit tests those loans against today's rules; it is not evidence that a rule was broken at the time.\n\nMaturity caveat: the data ends in 2018Q4 and loans still running are excluded, so finished loans from recent years are not a fair sample. For 2016 the observed default rate is probably inflated (defaults finish early); for 2018 it is likely deflated. Recent loans should not be read as simply safer.\n\n## Could not verify\n- 12 figures typed into the code instead of read from data: 74898200, 6325643500, 4790, 429617, 3215, 1073, 289880, 67169, 4790, 1073, 429617, 67169\n- model review: line 47: the policy requires an excess over a limit to be reported to the credit risk committee within 5 business days (portfolio_limits.md \u00a75.2) - \u00a75.2 says a 'breach' must be reported within 5 business days. This is close to the draft's wording but not identical. It is minor and arguably supported.\n- model review: line 11: The policy documents set no charge-off trigger or tolerance for small business - The returned sections contain no charge-off trigger, so the absence is consistent. The citation is to the portfolio_limits \u00a71 and \u00a75 text, which does not itself state that no such limit exists. This is weak support, but nothing contradicts it.",
+  "verification": {
+    "ids_cited": 6,
+    "id_checks": [
+      {
+        "id": "gpolicy-20261212T095954Z-3b5504",
+        "in_this_run": true,
+        "call_succeeded": true,
+        "exists": true,
+        "replay_id": "gpolicy-20261212T100112Z-e69eee",
+        "hash_matches": true,
+        "ok": true
+      },
+      {
+        "id": "gpolicy-20261212T095954Z-950b4f",
+        "in_this_run": true,
+        "call_succeeded": true,
+        "exists": true,
+        "replay_id": "gpolicy-20261212T100112Z-8fe044",
+        "hash_matches": true,
+        "ok": true
+      },
+      {
+        "id": "gpython-20261212T100013Z-4e0ad8",
+        "in_this_run": true,
+        "call_succeeded": true,
+        "exists": true,
+        "replay_id": "gpython-20261212T100113Z-716181",
+        "hash_matches": true,
+        "ok": true
+      },
+      {
+        "id": "gsql-20261212T095954Z-5e8263",
+        "in_this_run": true,
+        "call_succeeded": true,
+        "exists": true,
+        "replay_id": "gsql-20261212T100113Z-73cfc0",
+        "hash_matches": true,
+        "ok": true
+      },
+      {
+        "id": "gsql-20261212T100001Z-57d8b5",
+        "in_this_run": true,
+        "call_succeeded": true,
+        "exists": true,
+        "replay_id": "gsql-20261212T100113Z-32f362",
+        "hash_matches": true,
+        "ok": true
+      },
+      {
+        "id": "gsql-20261212T100001Z-d65010",
+        "in_this_run": true,
+        "call_succeeded": true,
+        "exists": true,
+        "replay_id": "gsql-20261212T100113Z-c46167",
+        "hash_matches": true,
+        "ok": true
+      }
+    ],
+    "ids_failing": [],
+    "numbers_without_evidence_id": [
+      "Confirming this would settle the 1.170% share.",
+      "- Does the 60% single-purpose cap apply alongside the small business cap?"
+    ],
+    "rate_definition_stated": true,
+    "claims": [
+      {
+        "line": 7,
+        "unit": "Small business was 1.170% of 2016 issued amount [gpython-20261212T100013Z-4e0ad8], against a policy limit of 2% [gpolicy-20261212T095954Z-950b4f].",
+        "shown": "1.170%",
+        "kind": "percent",
+        "approx": false,
+        "threshold": false,
+        "limit": false,
+        "ids": [
+          "gpython-20261212T100013Z-4e0ad8",
+          "gpolicy-20261212T095954Z-950b4f"
+        ],
+        "id_source": "own",
+        "policy": true,
+        "status": "verified",
+        "evidence_id": "gpython-20261212T100013Z-4e0ad8",
+        "nearest": 1.1701853297823215,
+        "match": "python stdout"
+      },
+      {
+        "line": 7,
+        "unit": "Small business was 1.170% of 2016 issued amount [gpython-20261212T100013Z-4e0ad8], against a policy limit of 2% [gpolicy-20261212T095954Z-950b4f].",
+        "shown": "2%",
+        "kind": "percent",
+        "approx": false,
+        "threshold": true,
+        "limit": true,
+        "ids": [
+          "gpython-20261212T100013Z-4e0ad8",
+          "gpolicy-20261212T095954Z-950b4f"
+        ],
+        "id_source": "own",
+        "policy": true,
+        "status": "verified",
+        "evidence_id": "gpolicy-20261212T095954Z-950b4f",
+        "nearest": 2.0,
+        "match": "policy text"
+      },
+      {
+        "line": 7,
+        "unit": "That leaves 0.83 percentage points of headroom [gpython-20261212T100013Z-4e0ad8].",
+        "shown": "0.83 percentage points",
+        "kind": "pp",
+        "approx": false,
+        "threshold": false,
+        "limit": false,
+        "ids": [
+          "gpython-20261212T100013Z-4e0ad8"
+        ],
+        "id_source": "own",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gpython-20261212T100013Z-4e0ad8",
+        "nearest": 0.8298146702176785,
+        "match": "python stdout"
+      },
+      {
+        "line": 10,
+        "unit": "On the resolved base, the small business charge-off rate by count was 33.37% against 23.17% for all other purposes, a gap of 10.20 percentage points [gpython-20261212T100013Z-4e0ad8].",
+        "shown": "33.37%",
+        "kind": "percent",
+        "approx": false,
+        "threshold": false,
+        "limit": false,
+        "ids": [
+          "gpython-20261212T100013Z-4e0ad8"
+        ],
+        "id_source": "own",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gpython-20261212T100013Z-4e0ad8",
+        "nearest": 33.37480559875583,
+        "match": "python stdout"
+      },
+      {
+        "line": 10,
+        "unit": "On the resolved base, the small business charge-off rate by count was 33.37% against 23.17% for all other purposes, a gap of 10.20 percentage points [gpython-20261212T100013Z-4e0ad8].",
+        "shown": "23.17%",
+        "kind": "percent",
+        "approx": false,
+        "threshold": false,
+        "limit": false,
+        "ids": [
+          "gpython-20261212T100013Z-4e0ad8"
+        ],
+        "id_source": "own",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gpython-20261212T100013Z-4e0ad8",
+        "nearest": 23.171312267145026,
+        "match": "python stdout"
+      },
+      {
+        "line": 10,
+        "unit": "On the resolved base, the small business charge-off rate by count was 33.37% against 23.17% for all other purposes, a gap of 10.20 percentage points [gpython-20261212T100013Z-4e0ad8].",
+        "shown": "10.20 percentage points",
+        "kind": "pp",
+        "approx": false,
+        "threshold": false,
+        "limit": false,
+        "ids": [
+          "gpython-20261212T100013Z-4e0ad8"
+        ],
+        "id_source": "own",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gpython-20261212T100013Z-4e0ad8",
+        "nearest": 10.203493331610805,
+        "match": "python stdout"
+      },
+      {
+        "line": 16,
+        "unit": "Small business funded amount was 74,898,200 across 4,790 loans [gsql-20261212T095954Z-5e8263].",
+        "shown": "74,898,200",
+        "kind": "count",
+        "approx": false,
+        "threshold": false,
+        "limit": false,
+        "ids": [
+          "gsql-20261212T095954Z-5e8263"
+        ],
+        "id_source": "own",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gsql-20261212T095954Z-5e8263",
+        "nearest": 74898200.0,
+        "match": "cell"
+      },
+      {
+        "line": 16,
+        "unit": "Small business funded amount was 74,898,200 across 4,790 loans [gsql-20261212T095954Z-5e8263].",
+        "shown": "4,790",
+        "kind": "count",
+        "approx": false,
+        "threshold": false,
+        "limit": false,
+        "ids": [
+          "gsql-20261212T095954Z-5e8263"
+        ],
+        "id_source": "own",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gsql-20261212T095954Z-5e8263",
+        "nearest": 4790.0,
+        "match": "cell"
+      },
+      {
+        "line": 17,
+        "unit": "All other purposes funded 6,325,643,500 across 429,617 loans [gsql-20261212T095954Z-5e8263].",
+        "shown": "6,325,643,500",
+        "kind": "count",
+        "approx": false,
+        "threshold": false,
+        "limit": false,
+        "ids": [
+          "gsql-20261212T095954Z-5e8263"
+        ],
+        "id_source": "own",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gsql-20261212T095954Z-5e8263",
+        "nearest": 6325643500.0,
+        "match": "cell"
+      },
+      {
+        "line": 17,
+        "unit": "All other purposes funded 6,325,643,500 across 429,617 loans [gsql-20261212T095954Z-5e8263].",
+        "shown": "429,617",
+        "kind": "count",
+        "approx": false,
+        "threshold": false,
+        "limit": false,
+        "ids": [
+          "gsql-20261212T095954Z-5e8263"
+        ],
+        "id_source": "own",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gsql-20261212T095954Z-5e8263",
+        "nearest": 429617.0,
+        "match": "cell"
+      },
+      {
+        "line": 18,
+        "unit": "Combined issuance was 6,400,541,700 [gpython-20261212T100013Z-4e0ad8] across 434,407 loans [gsql-20261212T095954Z-5e8263].",
+        "shown": "6,400,541,700",
+        "kind": "count",
+        "approx": false,
+        "threshold": false,
+        "limit": false,
+        "ids": [
+          "gpython-20261212T100013Z-4e0ad8",
+          "gsql-20261212T095954Z-5e8263"
+        ],
+        "id_source": "own",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gpython-20261212T100013Z-4e0ad8",
+        "nearest": 6400541700.0,
+        "match": "python stdout"
+      },
+      {
+        "line": 18,
+        "unit": "Combined issuance was 6,400,541,700 [gpython-20261212T100013Z-4e0ad8] across 434,407 loans [gsql-20261212T095954Z-5e8263].",
+        "shown": "434,407",
+        "kind": "count",
+        "approx": false,
+        "threshold": false,
+        "limit": false,
+        "ids": [
+          "gpython-20261212T100013Z-4e0ad8",
+          "gsql-20261212T095954Z-5e8263"
+        ],
+        "id_source": "own",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gpython-20261212T100013Z-4e0ad8",
+        "nearest": 434407.0,
+        "match": "python stdout"
+      },
+      {
+        "line": 19,
+        "unit": "The small business share was about 1.17% by amount and about 1.10% by count [gsql-20261212T095954Z-5e8263].",
+        "shown": "1.17%",
+        "kind": "percent",
+        "approx": true,
+        "threshold": false,
+        "limit": false,
+        "ids": [
+          "gsql-20261212T095954Z-5e8263"
+        ],
+        "id_source": "own",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gsql-20261212T095954Z-5e8263",
+        "nearest": 1.1701853297823215,
+        "match": "share of total"
+      },
+      {
+        "line": 19,
+        "unit": "The small business share was about 1.17% by amount and about 1.10% by count [gsql-20261212T095954Z-5e8263].",
+        "shown": "1.10%",
+        "kind": "percent",
+        "approx": true,
+        "threshold": false,
+        "limit": false,
+        "ids": [
+          "gsql-20261212T095954Z-5e8263"
+        ],
+        "id_source": "own",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gsql-20261212T095954Z-5e8263",
+        "nearest": 1.1026525815652142,
+        "match": "share of total"
+      },
+      {
+        "line": 28,
+        "unit": "| Resolved loans | 3,215 | 289,880 |",
+        "shown": "3,215",
+        "kind": "count",
+        "approx": false,
+        "threshold": false,
+        "limit": false,
+        "ids": [
+          "gsql-20261212T100001Z-d65010",
+          "gpython-20261212T100013Z-4e0ad8"
+        ],
+        "id_source": "lead",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gsql-20261212T100001Z-d65010",
+        "nearest": 3215.0,
+        "match": "cell"
+      },
+      {
+        "line": 28,
+        "unit": "| Resolved loans | 3,215 | 289,880 |",
+        "shown": "289,880",
+        "kind": "count",
+        "approx": false,
+        "threshold": false,
+        "limit": false,
+        "ids": [
+          "gsql-20261212T100001Z-d65010",
+          "gpython-20261212T100013Z-4e0ad8"
+        ],
+        "id_source": "lead",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gsql-20261212T100001Z-d65010",
+        "nearest": 289880.0,
+        "match": "cell"
+      },
+      {
+        "line": 29,
+        "unit": "| Charged-off loans | 1,073 | 67,169 |",
+        "shown": "1,073",
+        "kind": "count",
+        "approx": false,
+        "threshold": false,
+        "limit": false,
+        "ids": [
+          "gsql-20261212T100001Z-d65010",
+          "gpython-20261212T100013Z-4e0ad8"
+        ],
+        "id_source": "lead",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gsql-20261212T100001Z-d65010",
+        "nearest": 1073.0,
+        "match": "cell"
+      },
+      {
+        "line": 29,
+        "unit": "| Charged-off loans | 1,073 | 67,169 |",
+        "shown": "67,169",
+        "kind": "count",
+        "approx": false,
+        "threshold": false,
+        "limit": false,
+        "ids": [
+          "gsql-20261212T100001Z-d65010",
+          "gpython-20261212T100013Z-4e0ad8"
+        ],
+        "id_source": "lead",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gsql-20261212T100001Z-d65010",
+        "nearest": 67169.0,
+        "match": "cell"
+      },
+      {
+        "line": 30,
+        "unit": "| Count rate, resolved base | 33.37% | 23.17% |",
+        "shown": "33.37%",
+        "kind": "percent",
+        "approx": false,
+        "threshold": false,
+        "limit": false,
+        "ids": [
+          "gsql-20261212T100001Z-d65010",
+          "gpython-20261212T100013Z-4e0ad8"
+        ],
+        "id_source": "lead",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gsql-20261212T100001Z-d65010",
+        "nearest": 33.37480559875583,
+        "match": "cell x100"
+      },
+      {
+        "line": 30,
+        "unit": "| Count rate, resolved base | 33.37% | 23.17% |",
+        "shown": "23.17%",
+        "kind": "percent",
+        "approx": false,
+        "threshold": false,
+        "limit": false,
+        "ids": [
+          "gsql-20261212T100001Z-d65010",
+          "gpython-20261212T100013Z-4e0ad8"
+        ],
+        "id_source": "lead",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gsql-20261212T100001Z-d65010",
+        "nearest": 23.169999999999998,
+        "match": "cell x100"
+      },
+      {
+        "line": 31,
+        "unit": "| Count rate, all loans | 22.40% | 15.63% |",
+        "shown": "22.40%",
+        "kind": "percent",
+        "approx": false,
+        "threshold": false,
+        "limit": false,
+        "ids": [
+          "gsql-20261212T100001Z-d65010",
+          "gpython-20261212T100013Z-4e0ad8"
+        ],
+        "id_source": "lead",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gsql-20261212T100001Z-d65010",
+        "nearest": 22.400000000000002,
+        "match": "cell x100"
+      },
+      {
+        "line": 31,
+        "unit": "| Count rate, all loans | 22.40% | 15.63% |",
+        "shown": "15.63%",
+        "kind": "percent",
+        "approx": false,
+        "threshold": false,
+        "limit": false,
+        "ids": [
+          "gsql-20261212T100001Z-d65010",
+          "gpython-20261212T100013Z-4e0ad8"
+        ],
+        "id_source": "lead",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gsql-20261212T100001Z-d65010",
+        "nearest": 15.629999999999999,
+        "match": "cell x100"
+      },
+      {
+        "line": 32,
+        "unit": "| Amount rate, resolved base | 36.05% | 24.66% |",
+        "shown": "36.05%",
+        "kind": "percent",
+        "approx": false,
+        "threshold": false,
+        "limit": false,
+        "ids": [
+          "gsql-20261212T100001Z-d65010",
+          "gpython-20261212T100013Z-4e0ad8"
+        ],
+        "id_source": "lead",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gsql-20261212T100001Z-d65010",
+        "nearest": 36.05,
+        "match": "cell x100"
+      },
+      {
+        "line": 32,
+        "unit": "| Amount rate, resolved base | 36.05% | 24.66% |",
+        "shown": "24.66%",
+        "kind": "percent",
+        "approx": false,
+        "threshold": false,
+        "limit": false,
+        "ids": [
+          "gsql-20261212T100001Z-d65010",
+          "gpython-20261212T100013Z-4e0ad8"
+        ],
+        "id_source": "lead",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gsql-20261212T100001Z-d65010",
+        "nearest": 24.66,
+        "match": "cell x100"
+      },
+      {
+        "line": 33,
+        "unit": "| Amount rate, all loans | 24.23% | 16.33% |",
+        "shown": "24.23%",
+        "kind": "percent",
+        "approx": false,
+        "threshold": false,
+        "limit": false,
+        "ids": [
+          "gsql-20261212T100001Z-d65010",
+          "gpython-20261212T100013Z-4e0ad8"
+        ],
+        "id_source": "lead",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gsql-20261212T100001Z-d65010",
+        "nearest": 24.23,
+        "match": "cell x100"
+      },
+      {
+        "line": 33,
+        "unit": "| Amount rate, all loans | 24.23% | 16.33% |",
+        "shown": "16.33%",
+        "kind": "percent",
+        "approx": false,
+        "threshold": false,
+        "limit": false,
+        "ids": [
+          "gsql-20261212T100001Z-d65010",
+          "gpython-20261212T100013Z-4e0ad8"
+        ],
+        "id_source": "lead",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gsql-20261212T100001Z-d65010",
+        "nearest": 16.33,
+        "match": "cell x100"
+      },
+      {
+        "line": 35,
+        "unit": "Small business charged-off amount was $18,151,675 against $1,033,077,475 for all other purposes [gsql-20261212T100001Z-d65010].",
+        "shown": "$18,151,675",
+        "kind": "money",
+        "approx": false,
+        "threshold": false,
+        "limit": false,
+        "ids": [
+          "gsql-20261212T100001Z-d65010"
+        ],
+        "id_source": "own",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gsql-20261212T100001Z-d65010",
+        "nearest": 18151675.0,
+        "match": "cell"
+      },
+      {
+        "line": 35,
+        "unit": "Small business charged-off amount was $18,151,675 against $1,033,077,475 for all other purposes [gsql-20261212T100001Z-d65010].",
+        "shown": "$1,033,077,475",
+        "kind": "money",
+        "approx": false,
+        "threshold": false,
+        "limit": false,
+        "ids": [
+          "gsql-20261212T100001Z-d65010"
+        ],
+        "id_source": "own",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gsql-20261212T100001Z-d65010",
+        "nearest": 1033077475.0,
+        "match": "cell"
+      },
+      {
+        "line": 36,
+        "unit": "Count-rate gap, resolved base: 10.20 percentage points, z = 13.6, p about 3e-42 [gpython-20261212T100013Z-4e0ad8].",
+        "shown": "10.20 percentage points",
+        "kind": "pp",
+        "approx": false,
+        "threshold": false,
+        "limit": false,
+        "ids": [
+          "gpython-20261212T100013Z-4e0ad8"
+        ],
+        "id_source": "own",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gpython-20261212T100013Z-4e0ad8",
+        "nearest": 10.203493331610805,
+        "match": "python stdout"
+      },
+      {
+        "line": 36,
+        "unit": "Count-rate gap, resolved base: 10.20 percentage points, z = 13.6, p about 3e-42 [gpython-20261212T100013Z-4e0ad8].",
+        "shown": "13.6",
+        "kind": "value",
+        "approx": false,
+        "threshold": false,
+        "limit": false,
+        "ids": [
+          "gpython-20261212T100013Z-4e0ad8"
+        ],
+        "id_source": "own",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gpython-20261212T100013Z-4e0ad8",
+        "nearest": 13.613741141056831,
+        "match": "python stdout"
+      },
+      {
+        "line": 37,
+        "unit": "Count-rate gap, all loans: 6.77 percentage points, z = 12.8, p about 2e-37 [gpython-20261212T100013Z-4e0ad8].",
+        "shown": "6.77 percentage points",
+        "kind": "pp",
+        "approx": false,
+        "threshold": false,
+        "limit": false,
+        "ids": [
+          "gpython-20261212T100013Z-4e0ad8"
+        ],
+        "id_source": "own",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gpython-20261212T100013Z-4e0ad8",
+        "nearest": 6.766211675950065,
+        "match": "python stdout"
+      },
+      {
+        "line": 37,
+        "unit": "Count-rate gap, all loans: 6.77 percentage points, z = 12.8, p about 2e-37 [gpython-20261212T100013Z-4e0ad8].",
+        "shown": "12.8",
+        "kind": "value",
+        "approx": false,
+        "threshold": false,
+        "limit": false,
+        "ids": [
+          "gpython-20261212T100013Z-4e0ad8"
+        ],
+        "id_source": "own",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gpython-20261212T100013Z-4e0ad8",
+        "nearest": 12.797884469338694,
+        "match": "python stdout"
+      },
+      {
+        "line": 39,
+        "unit": "Among the other purposes, the next highest resolved-base count rates were renewable_energy at 27.75% and house at 26.51% [gsql-20261212T100001Z-57d8b5].",
+        "shown": "27.75%",
+        "kind": "percent",
+        "approx": false,
+        "threshold": false,
+        "limit": false,
+        "ids": [
+          "gsql-20261212T100001Z-57d8b5"
+        ],
+        "id_source": "own",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gsql-20261212T100001Z-57d8b5",
+        "nearest": 27.751196172248804,
+        "match": "cell x100"
+      },
+      {
+        "line": 39,
+        "unit": "Among the other purposes, the next highest resolved-base count rates were renewable_energy at 27.75% and house at 26.51% [gsql-20261212T100001Z-57d8b5].",
+        "shown": "26.51%",
+        "kind": "percent",
+        "approx": false,
+        "threshold": false,
+        "limit": false,
+        "ids": [
+          "gsql-20261212T100001Z-57d8b5"
+        ],
+        "id_source": "own",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gsql-20261212T100001Z-57d8b5",
+        "nearest": 26.51,
+        "match": "cell x100"
+      },
+      {
+        "line": 39,
+        "unit": "The lowest was car at 17.29% [gsql-20261212T100001Z-57d8b5].",
+        "shown": "17.29%",
+        "kind": "percent",
+        "approx": false,
+        "threshold": false,
+        "limit": false,
+        "ids": [
+          "gsql-20261212T100001Z-57d8b5"
+        ],
+        "id_source": "own",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gsql-20261212T100001Z-57d8b5",
+        "nearest": 17.29,
+        "match": "cell x100"
+      },
+      {
+        "line": 43,
+        "unit": "**Limit:** \"Loans for small business purposes must not exceed **2%** of the amount issued.\" (portfolio_limits.md \u00a73.2) [gpolicy-20261212T095954Z-950b4f] [gpolicy-20261212T095954Z-3b5504]",
+        "shown": "2%",
+        "kind": "percent",
+        "approx": false,
+        "threshold": false,
+        "limit": false,
+        "ids": [
+          "gpolicy-20261212T095954Z-950b4f",
+          "gpolicy-20261212T095954Z-3b5504"
+        ],
+        "id_source": "own",
+        "policy": true,
+        "status": "verified",
+        "evidence_id": "gpolicy-20261212T095954Z-950b4f",
+        "nearest": 2.0,
+        "match": "policy text"
+      },
+      {
+        "line": 45,
+        "unit": "**Result:** at 1.170% [gpython-20261212T100013Z-4e0ad8], 2016 small business issuance does not exceed the current limit.",
+        "shown": "1.170%",
+        "kind": "percent",
+        "approx": false,
+        "threshold": false,
+        "limit": false,
+        "ids": [
+          "gpython-20261212T100013Z-4e0ad8"
+        ],
+        "id_source": "own",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gpython-20261212T100013Z-4e0ad8",
+        "nearest": 1.1701853297823215,
+        "match": "python stdout"
+      },
+      {
+        "line": 45,
+        "unit": "It uses 58.5% of the limit [gpython-20261212T100013Z-4e0ad8].",
+        "shown": "58.5%",
+        "kind": "percent",
+        "approx": false,
+        "threshold": false,
+        "limit": false,
+        "ids": [
+          "gpython-20261212T100013Z-4e0ad8"
+        ],
+        "id_source": "own",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gpython-20261212T100013Z-4e0ad8",
+        "nearest": 58.50926648911607,
+        "match": "python stdout"
+      },
+      {
+        "line": 46,
+        "unit": "**Early warning:** \"A portfolio measure that reaches **90%** of its limit is reported as an early warning.\" (portfolio_limits.md \u00a75.1) [gpolicy-20261212T095954Z-3b5504] The resulting trigger level for the small business limit is our calculation, not a quoted figure.",
+        "shown": "90%",
+        "kind": "percent",
+        "approx": false,
+        "threshold": false,
+        "limit": false,
+        "ids": [
+          "gpolicy-20261212T095954Z-3b5504"
+        ],
+        "id_source": "own",
+        "policy": true,
+        "status": "verified",
+        "evidence_id": "gpolicy-20261212T095954Z-3b5504",
+        "nearest": 90.0,
+        "match": "policy text"
+      },
+      {
+        "line": 47,
+        "unit": "**Reporting an excess:** the policy requires an excess over a limit to be reported to the credit risk committee within 5 business days (portfolio_limits.md \u00a75.2) [gpolicy-20261212T095954Z-3b5504].",
+        "shown": "5",
+        "kind": "label",
+        "approx": false,
+        "threshold": false,
+        "limit": false,
+        "ids": [
+          "gpolicy-20261212T095954Z-3b5504"
+        ],
+        "id_source": "own",
+        "policy": true,
+        "status": "verified",
+        "evidence_id": "gpolicy-20261212T095954Z-3b5504",
+        "nearest": 5.0,
+        "match": "policy text"
+      },
+      {
+        "line": 48,
+        "unit": "**General cap:** a single-purpose cap of 60% of amount issued also exists (portfolio_limits.md \u00a73.1) [gpolicy-20261212T095954Z-950b4f].",
+        "shown": "60%",
+        "kind": "percent",
+        "approx": false,
+        "threshold": true,
+        "limit": true,
+        "ids": [
+          "gpolicy-20261212T095954Z-950b4f"
+        ],
+        "id_source": "own",
+        "policy": true,
+        "status": "verified",
+        "evidence_id": "gpolicy-20261212T095954Z-950b4f",
+        "nearest": 60.0,
+        "match": "policy text"
+      }
+    ],
+    "claim_counts": {
+      "verified": 41
+    },
+    "issues": [
+      {
+        "category": "python: typed constants",
+        "detail": "gpython-20261212T100013Z-4e0ad8",
+        "message": "12 figures typed into the code instead of read from data: 74898200, 6325643500, 4790, 429617, 3215, 1073, 289880, 67169, 4790, 1073, 429617, 67169"
+      }
+    ],
+    "model_review": [
+      {
+        "claim": "line 47: the policy requires an excess over a limit to be reported to the credit risk committee within 5 business days (portfolio_limits.md \u00a75.2)",
+        "reason": "\u00a75.2 says a 'breach' must be reported within 5 business days. This is close to the draft's wording but not identical. It is minor and arguably supported."
+      },
+      {
+        "claim": "line 11: The policy documents set no charge-off trigger or tolerance for small business",
+        "reason": "The returned sections contain no charge-off trigger, so the absence is consistent. The citation is to the portfolio_limits \u00a71 and \u00a75 text, which does not itself state that no such limit exists. This is weak support, but nothing contradicts it."
+      }
+    ],
+    "passed": false,
+    "could_not_verify": [
+      "12 figures typed into the code instead of read from data: 74898200, 6325643500, 4790, 429617, 3215, 1073, 289880, 67169, 4790, 1073, 429617, 67169",
+      "model review: line 47: the policy requires an excess over a limit to be reported to the credit risk committee within 5 business days (portfolio_limits.md \u00a75.2) - \u00a75.2 says a 'breach' must be reported within 5 business days. This is close to the draft's wording but not identical. It is minor and arguably supported.",
+      "model review: line 11: The policy documents set no charge-off trigger or tolerance for small business - The returned sections contain no charge-off trigger, so the absence is consistent. The citation is to the portfolio_limits \u00a71 and \u00a75 text, which does not itself state that no such limit exists. This is weak support, but nothing contradicts it."
+    ]
+  },
+  "approval": {
+    "decision": "pending",
+    "reason": "No human decision was given for this report; it is not approved."
+  },
+  "steps": {
+    "s1": {
+      "agent": "sql_analyst",
+      "status": "done",
+      "reason": "",
+      "evidence_ids": [
+        "gsql-20261212T095954Z-5e8263"
+      ]
+    },
+    "s2": {
+      "agent": "sql_analyst",
+      "status": "done",
+      "reason": "",
+      "evidence_ids": [
+        "gsql-20261212T100001Z-57d8b5",
+        "gsql-20261212T100001Z-d65010"
+      ]
+    },
+    "s3": {
+      "agent": "policy_rag",
+      "status": "done",
+      "reason": "",
+      "evidence_ids": [
+        "gpolicy-20261212T095954Z-950b4f",
+        "gpolicy-20261212T095954Z-3b5504"
+      ]
+    },
+    "s4": {
+      "agent": "python_analyst",
+      "status": "done",
+      "reason": "",
+      "evidence_ids": [
+        "gpython-20261212T100013Z-4e0ad8"
+      ]
+    }
+  },
+  "usage": {
+    "model_calls": 13,
+    "tokens": 64372,
+    "cost_usd": 0.2571,
+    "tool_steps": 7,
+    "total_spent_all_runs_usd": 4.8472
+  },
+  "evidence_ids": [
+    "gpolicy-20261212T095954Z-3b5504",
+    "gpolicy-20261212T095954Z-950b4f",
+    "gpython-20261212T100013Z-4e0ad8",
+    "gschema-20261212T095953Z-c9c951",
+    "gsql-20261212T095954Z-5e8263",
+    "gsql-20261212T100001Z-57d8b5",
+    "gsql-20261212T100001Z-d65010"
+  ],
+  "run_dir": "/Users/onii/Documents/Cisco_ai_agent_task/evals/results/agent_runs/run-20261212T095946Z-06b8d5"
+}

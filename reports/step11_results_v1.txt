@@ -1,0 +1,298 @@
+LoanLens Step 11: the Verifier and the approval gate. Final report.
+Date: 12 Dec 2026. Written offline from files: no model calls, no cost.
+Sources checked: reports/step11_seeded_live_results_v1.txt and v2.txt, reports/agent_runs/ (trace.jsonl,
+result.json, evidence.json), reports/approvals/approval_log.jsonl, reports/agent_runs/spend_ledger.jsonl,
+the source files in src/agents/, and one run of the full test suite.
+"unconfirmed" = no file states it. Where the task text and a file disagree, the file's number is used and the
+disagreement is listed in section 13.
+
+======================================================================
+1. What Step 11 built (one line each)
+======================================================================
+claims.py          Splits a draft into units (sentences, bullets, table rows) and extracts number claims with
+                   their unit, decimals, scale, "about" and limit wording; assigns each unit its evidence ids
+                   (own, item, parent, lead).
+recompute.py       Plain-code check of one claim against the evidence it cites: SQL cells, x100, sums, shares,
+                   within-row and cross-row candidates, python stdout, policy text. Statuses: verified,
+                   mismatch, not recomputable, not verifiable; each verified claim records its match tag.
+python_inputs.py   Typed-constant scan (numeric literals that match an evidence cell), check that the data a
+                   python call received equals a successful SQL result of the run, and a local copy of
+                   common.digest kept equal by a test.
+policy_check.py    Checks section references and thresholds against the returned policy text, refuses
+                   "breach/violation" wording outside a quote, and refuses sections whose text differs from
+                   the manifest.
+policy manifest    reports/step11_policy_manifest_v1.json (written by src/rag/policy_manifest.py from the files
+                   in policy_docs/): a SHA-256 per section, 40 sections in 7 documents.
+evidence_store.py  Saves each run's evidence as evidence.json (aggregate rows after small-group suppression,
+                   policy sections, python code and data); rebuilds evidence from the evidence log by replaying
+                   calls through the gate, keeping a result only when its hash equals the logged hash.
+verifier.py        check_draft (claim-level, no model), required notes, definition, id and policy checks,
+                   claim_ids (limits checked against policy evidence only), and verify (adds the replay of
+                   cited ids and one model review of policy statements).
+graph nodes        verify (claim check, no model) -> revise (writer in Goal, orchestrator in Ask; may not add a
+                   figure; at most 2 retries on the run's "verification" counter) -> finalize (full
+                   verification once, model review of policy statements, "## Could not verify" section) ->
+                   approve_report (Goal mode only; a person's yes writes memo_final.md).
+approval.py        approval.require(kind, text, decision, run_id, counts, log): kinds "report" and
+                   "model_swap"; logs every decision (yes, no, none) to reports/approvals/approval_log.jsonl;
+                   raises NotApproved unless the decision is exactly True.
+toolbox refusal    run_python is refused when data_from is empty and the code holds a typed-in figure.
+rules.py           Fixed wording: maturity caveat, policy date note, REVISION instruction, "## Could not
+                   verify", and the wording rules.
+verification_rounds.json   New audit trail (graph.py, run.py): one file per run that reaches verify, written once
+                   with open(path, "x"); per round: draft text, its SHA-256, claim counts, issues, the
+                   figures the reviser removed or added, and the model review of the last round. It is not in
+                   any hash, evidence.json or the approval record; a failed write is logged as the trace event
+                   "rounds_not_written" and never changes the run. Only runs made after this change have the
+                   file; the four live runs below do not.
+
+======================================================================
+2. Decisions A to L (plan of 11 Dec 2026; user approved A to I, K and L as recommended, J deferred)
+======================================================================
+A  Model review: Opus, once per run, policy claims only. Led to: verify() sends only the policy statements and
+   the section text they cite; each live run made one verifier call; both set 2 reviews returned nothing.
+B  A retry reruns the writer only (Opus in Goal; orchestrator in Ask). Specialists are not rerun.
+C  Approval with unverified claims left: allowed, with the "## Could not verify" section kept in the file.
+D  No approval gate in Ask mode (answers are not reports; verification status is shown).
+E  Model-swap gate: approval.require("model_swap", ...) and a test now; no swap code written, ACTIVE_MODEL.txt
+   untouched.
+F  Typed constants: refused in the toolbox and flagged by the verifier (both).
+G  Policy checksum: yes, per section, manifest built from the policy files (40 sections).
+H  Tolerance: plan said +-0.5 in the last digit shown, +-1 with "about". The code uses +-1.5 with "about"
+   (see section 13).
+I  Hash function for the input check: a local copy of common.digest in python_inputs.py, with a test that keeps
+   it equal (10-significant-figure rounding included).
+J  Step 13 budget (about 300 runs will not fit in $15): deferred to the Step 13 plan; no cap or limit changed.
+K  Save evidence.json per run (aggregate rows only). Led to: evidence.json in every run folder, and the
+   rebuild path (hash-checked) used for the two earlier live runs.
+L  Step 11 live runs: the plan proposed one Ask and one Goal. Four live runs were made in total (two sets);
+   see sections 4 and 12.
+User amendments (same message): the 16 seeded errors written and frozen first; rebuilt SQL rows count only when
+their hash equals the logged result_hash, else "not verifiable"; digest-copy test; the typed-constant scan
+allows standard constants (ALLOWED_CONSTANTS in python_inputs.py: 0.1, 0.05, 0.025, 0.01, 0.005, 0.001, 0.9,
+0.95, 0.975, 0.99, 0.995, 0.5, 0.25, 0.75, 1.28, 1.282, 1.64, 1.645, 1.96, 2.33, 2.326, 2.58, 2.576, 3.29,
+3.291, 100, 1000, 1e6, 1e9, 1e-6, 1e-9), plus whole numbers under 1000, years, literals under 2 significant
+figures, and chart-styling keywords.
+
+======================================================================
+3. Seeded errors (16 types)
+======================================================================
+Frozen test files (hashes checked in this report): tests/test_seeded_errors_step11.py bed535246356...,
+tests/test_constants_allowlist_step11.py 531b8bc080fd.... Not edited after freezing.
+Run 7 memo (Step 10 run 0febc2):
+  First run 14 of 16; 15 of 16 after the echo-rule fix (the echo rule compared 4.7 with 5% at the coarser
+  precision; fixed so the echo needs the other figure to show at least as many decimals). Source: the
+  "Run 7 memo" line of reports/step11_seeded_live_results_v1.txt. No separate results file for the run 7
+  test exists: unconfirmed beyond that line and the tests in tests/test_seeded_catch_step11.py.
+Live Goal memo 993e8f (memo_final.md, evidence_rebuilt.json): 15 of 16 on the first run, no verifier code
+  changed before or after. Error 14 (typed constants) was tested in its evidence-side variant only, because a
+  memo edit cannot make it (the live code read every figure from data). Error 16 (a "no such limit" statement
+  about a limit that exists) is only catchable by the live model review; it was not tested live and was not
+  caught offline. The two known cases are 14 and 16; without them, run 7 is 14 of 14 and the live memo 14 of 14.
+Unchanged memos and false alarms:
+  Live Goal memo 993e8f, first-run verifier: 100 claims, 100 verified, no issues.
+  Run 7 memo: not clean. It raises the known cases 23.3% (mismatch: writer arithmetic), the 38 with no
+  evidence id, the typed constants in its python call, and (before change d) a 5% cap not recomputable.
+After changes a, b, d, e, f (section 7): both memos still 15 of 16 with identical flags for every error
+  (v2 seeded-live report, section 2).
+Known cases kept visible as tests: the "5 points" chance match through a count ratio (after change a it is
+  not recomputable instead), the 7.77 mismatch, the "not only ... breached" negation false pass, and the
+  injection-scan gaps of Step 9.
+
+======================================================================
+4. Live runs (four; ledger in section 12)
+======================================================================
+Set 1 (verifier as of stage 3b, before changes a to f)
+  Ask  c9c345   35 verified, passed; 11 model calls; cost $0.1937; 2 verification rounds (1 revision).
+  Goal 993e8f   100 verified, passed; 15 model calls; cost $0.5583; 2 rounds (1 revision); approved at
+                2026-12-11T18:04:51+00:00 by a person; approval-log sha256 3b08efe2... = sha of memo_draft.md;
+                memo_final.md has a different sha (8ee040d9...) because its first line differs.
+Set 2 (final verifier, after changes a, b, d, e, f)
+  Ask  af794a   34 verified, passed; 9 model calls; cost $0.1054; 1 round, no revision; question: highest
+                2015 charge-off grades and whether any is above the policy limit; the answer says the policy
+                sets no charge-off rate limit.
+  Goal 89e6d6   108 verified, passed; 19 model calls; cost $0.5924; 2 rounds (1 revision); approved at
+                2026-12-12T04:17:17+00:00; approval-log sha256 ecf4b64f... equals the sha of memo_draft.md.
+                memo_final.md differs from memo_draft.md only in line 1 (banner replaced by the approval line).
+Checks made on set 2: every logged call's hash matches the stored content (Ask 5 of 5, Goal 14 of 14 items);
+  evidence.json now carries source_id, effective_date and version on every policy section and the python data
+  of every python call, so evidence_rebuilt.json was not needed; the model review ran once per run (Opus) and
+  returned nothing for both; an offline rerun of the final verifier on each saved memo reproduced the live
+  claims, statuses and match tags exactly.
+What set 1 revised (from the trace, first drafts not saved): Ask c9c345 round 1 had 3 claim issues (51.07%
+  mismatch, 41.90% twice not recomputable) and two "breach" wording flags; Goal 993e8f round 1 had 8 claim
+  issues and one "breach" flag; both finished with no issues. What the reviser changed in each is unconfirmed
+  (no draft was saved).
+
+======================================================================
+5. The revision loop on Goal 89e6d6
+======================================================================
+Round 1 raised 14 issues (trace): 20.19% and 23.13% mismatch (line 7); 5% and 60% not verifiable (lines 11,
+12); 95% mismatch (lines 33, 34); 40.6% mismatch (lines 10, 40); 25.96% mismatch (line 63); 57,331 and 62,949
+not recomputable (line 64); 145% (line 73), 101.7% (line 80), 58.5% (line 82). Round 2 had none.
+Split (inferred by comparing the issue list with memo_draft.md; the first draft was not saved, so what the
+writer changed is unconfirmed beyond what the final text shows):
+  4 were fixed by re-citing: 20.19% and 23.13% now cite the SQL query; the 5% and 60% limits now cite the
+    policy sections.
+  10 were figures that the writer deleted although they were correct: 40.6% of defaults (twice; it is
+    21.4 + 12.0 + 5.5 + 1.7, all printed by python, a sum the verifier does not compute); Q3 25.96% (an exact
+    cell, excluded because "Q2 to Q4" names only Q2 and Q4); 57,331 and 62,949 (exact cells, "the other
+    quarters" names no row); 145%, 101.7% and 58.5% of the limit (7.25/5, 61.0/60, 1.17/2; ratios of a python
+    share to a policy limit); "95%" in "95% CI" (a label read as a figure).
+This fails safe, because the loop removes what it cannot check rather than keeping it, but it loses content:
+a correct figure is deleted instead of the check being fixed. The new verification_rounds.json would record
+this in later runs.
+
+======================================================================
+6. Chance-match sweeps (every verified number changed on its own: +1 in the last digit, and +10%)
+======================================================================
+"Chance" = the changed number still verifies. "About" claims have a tolerance of 1.5 in the last digit, so +1
+is inside it by design.
+Before (first runs) and after changes a, b, d, e, f (reports v1 and v2):
+                         +1 exact          +1 about       +10% exact        +10% about
+  run 7   before         4 of 131          2 of 2         3 of 129          1 of 2
+          after          2 of 130          2 of 2         3 of 128          1 of 2
+  Ask c9c345 before/after 0 of 35 / 0 of 35                0 of 35 / 0 of 35
+  Goal 993e8f before     12 of 98          2 of 2         12 of 96          2 of 2
+          after          3 of 96           2 of 2         1 of 94           2 of 2
+  Routes, Goal 993e8f +1 before: 12 = 8 cross-row, 3 python stdout, 1 share of total. +10% before: 12 = 9
+  cross-row, 2 python stdout, 1 share. After: +1 3 = 1 cross-row, 1 python stdout, 1 share; +10% 1 = share.
+  Run 7 +1 before: python stdout 2, share of total 1, policy text 1; after: python stdout 1, policy text 1.
+  The chance matches fell because of change a (cross-row only between named rows), b (no share of a rate
+  column) and d (a limit is not matched against python output).
+Set 2 memos (final verifier):
+  Ask af794a   +1: 1 of 34 (line 24 "2 percentage points" -> "3", policy text).   +10%: 0 of 33 (1 unchanged).
+  Goal 89e6d6  +1: 7 of 106 exact: line 11 5% -> 6% (policy text); line 33 2.9 -> 3.0, line 34 0.16 -> 0.17 and
+               0.21 -> 0.22, line 40 23.3% -> 23.4%, line 54 20.7% -> 20.8% (all python stdout); line 59 1.1% ->
+               1.2% (share of total). About: 2 of 2 (line 20 67% within-row; line 102 15% python stdout).
+               +10%: 4 of 105 exact: line 11 5% -> 6% (policy text); line 34 0.16 -> 0.18 and 0.21 -> 0.23
+               (python stdout); line 59 1.1% -> 1.2% (share of total). About: 1 of 2 (line 102, python stdout).
+  The largest route is python stdout (5 of 7 at +1).
+
+======================================================================
+7. Verifier changes a, b, d, e, f (approved 12 Dec 2026; full suite after each)
+======================================================================
+a  Cross-row candidates only when the unit names at least two rows, within one column; cross-row ratios only
+   for count columns. Cost: rows named only by a number other than a year (term 36 / 60) cannot be named, so
+   "60-month loans charged off 16.6 points more" no longer verifies.
+b  Share of total only for count columns and dollar-total columns (name matches funded, volume, amount, ...;
+   never avg/mean/median), not rates or percentages. Cost: none found.
+d  A limit stated as a number ("limit", "cap", "maximum", "early-warning", "threshold" next to it; "N% of the
+   limit" is a measured share) is checked only against the unit's gpolicy evidence. A limit cited only to a
+   python call is "not verifiable". Effect: 3 claims went from verified to not verifiable (run 7 line 10
+   "60% cap"; Goal 993e8f line 10 "5% limit" and line 82 "1.8% early-warning level"), each of which had
+   matched a number the python call printed, not a limit.
+e  In a range such as "$12-14k" the second number's scale applies to the first. Effect: Goal 993e8f "$12"
+   verifies again, now against the average amount cell, as an "about" claim.
+f  Count nouns added: sections, searches, steps, documents, bands. Bare whole numbers are not flagged. Effect:
+   Ask c9c345's "15" in "15 sections" is now a claim with no evidence id. "bands" has no effect (the existing
+   band-edge mask blanks a number before "band(s)").
+c  (restrict python output by label) was not made, by instruction.
+Net effect on first-run memos: run 7 133 -> 132 verified (not verifiable 2 instead of not recomputable 1); Goal
+993e8f 100 -> 98 verified plus 2 not verifiable; Ask c9c345 35 verified plus 1 no evidence id.
+Tests changed for these (non-frozen only, a copy saved first): test_recompute, test_verifier_gaps,
+test_evidence_gaps, test_seeded_live, test_seeded_catch, test_verifier_step11; new test_verifier_changes_step11.
+
+======================================================================
+8. Evidence gaps found and fixed; copy note
+======================================================================
+After the first live runs, evidence.json lacked hash_ok, the policy fields source_id, effective_date and
+version, and the python call's data. Fixed in evidence_store.py (the smaller fix: store what the gate hashed);
+set 2's evidence.json has them all and every stored item's hash matches its logged hash. evidence_rebuilt.json
+files were written (new files) for the two set 1 runs.
+Copy note: verifier.py was changed in stage 3b without a fresh copy, so the stage 3a version of verifier.py has
+no separate copy; verifier_step11_v2.py.txt is the 3b version. Copies of every other changed file exist
+(src/agents/*_step11_v*.py.txt, tests/*_step11_v1.py.txt).
+
+======================================================================
+9. Match-tag counts, set 2 (final verifier)
+======================================================================
+                    Ask af794a   Goal 89e6d6
+  cell                  21           36
+  cell x100              8           26
+  sum                    0            0
+  share of total         0            1
+  within-row             0            1
+  cross-row              0            0
+  python stdout          2           25
+  policy text            3           19
+  stored result          0            0
+  total verified        34          108
+Python-stdout and cross-row claims were listed for hand-checking. I spot-checked 7.25%, 61.0%, 2.8%, 0.78%,
+11,885 and about 15%; all are correct.
+
+======================================================================
+10. Known limits and open proposals
+======================================================================
+Not fixed; each is a proposal only.
+ 1. Term rows (36 / 60 months) cannot be named, so cross-row comparisons between terms are not verified.
+ 2. "$12-14k": the second number ("14k") is not extracted as its own claim.
+ 3. "bands" in the count nouns has no effect (band-edge mask).
+ 4. The "about" tolerance of 1.5 at k scale lets $12 -> $13 and $20 -> $21 pass.
+ 5. Python output is the largest chance-match route (any number printed by the call can match).
+ 6. Typed values with a single significant figure escape the typed-constant scan (MIN_SIG_FIGURES = 2).
+ 7. Bare numbers without a noun or unit are not claims (for example "below 660").
+ 8. Ranking and opinion sentences are not checked ("highest", "lowest", "drives", "consistent with"); the
+    memo has about eight such sentences.
+ 9. A limit matches any number in any returned section of its evidence, so 5% still passes as 6%.
+10. "Q2 to Q4" and "other quarters" are not expanded into row names; "F at" / "E at" are not read as grades.
+11. "95% CI" is read as a figure.
+12. Sums of printed numbers (40.6% = 21.4 + 12.0 + 5.5 + 1.7) are not computed.
+13. The old numbers_without_evidence_id field is noise (it lists sentences that are verified).
+14. The check that a python call's data equals its SQL evidence has nothing to compare mid-run: unconfirmed
+    (stated in the task; no file records it).
+15. Wrong readings of correct numbers, omissions and limits never tested are outside the checker (plan section 8);
+    error 16 (a false "no such limit") is caught only by the live model review.
+16. The maturity caveat is appended whenever the request or answer mentions a year 2014 to 2018, even for a 2015
+    question, and the memo body often says the same in its own words (section 13).
+17. The revision loop can delete correct figures (section 5). Proposals made after the set 2 check: save each
+    round's draft (now done by verification_rounds.json), re-cite before deleting, list deleted figures in
+    "Could not verify", expand label ranges, mask "95% CI", compute "N% of the limit" from verified values,
+    check a limit only against the cited section.
+
+======================================================================
+11. Tests
+======================================================================
+Full suite run for this report: 407 passed, 1 skipped, 18 warnings.
+Collected tests in Step 11 files (parametrised cases counted): claims 18, recompute 20, python_inputs 16,
+policy_check 14, policy_manifest 5, evidence_store 6, evidence_gaps 9, verifier 17, verifier_gaps 2,
+verifier_changes 17, stage3b 24, seeded_catch 3, seeded_live 6, seeded_errors (frozen) 5, constants_allowlist
+(frozen) 1, rounds 12. Total 175.
+New files at the end of Step 11: test_verifier_changes_step11.py (17) and test_rounds_step11.py (12). Suite
+history, each with 1 skipped: 378 after changes a and b, 395 after change f, 407 after the audit trail.
+Frozen file hashes unchanged: tests/test_seeded_errors_step11.py bed535246356865c0191f9a37ff2d42f9a7c78be993c4916ab80ae9800a09a41;
+tests/test_constants_allowlist_step11.py 531b8bc080fd523f281f5f8ec05bb6ffe9449b56d773e2f22e68b5bd7c6cb35e.
+
+======================================================================
+12. Costs (from reports/agent_runs/spend_ledger.jsonl and each result.json)
+======================================================================
+Step 11 live runs: Ask c9c345 $0.1937; Goal 993e8f $0.5583; Ask af794a $0.1054; Goal 89e6d6 $0.5924.
+Step 11 live total: $1.4498 (sum of the four).
+Ledger after set 2: $3.3186 of $15 (includes Step 10's runs, among them run 7 at $0.5401; the ledger shows
+$1.8688 at the end of Step 10).
+Per run, set 2: Ask 9 calls (orchestrator 2, sql 2, python 2, policy 2, verifier 1). Goal 19 calls
+(orchestrator 1, sql 6, python 6, policy 3, report_writer 2 at $0.1391 and $0.1668, verifier 1 at $0.0253).
+Everything above is measured, none estimated. No cap or limit was changed.
+
+======================================================================
+13. Differences found (file vs the task text, or one file vs another)
+======================================================================
+1. Unchanged memos and false alarms: the task text says unchanged memos raise no false alarm. True for the live
+   Goal memo 993e8f under the first-run verifier (100 of 100). Run 7's unchanged memo raises known issues, and
+   after changes a to f the live memo itself gives 98 verified plus 2 not verifiable, and Ask c9c345 gives 35
+   verified plus 1 no evidence id.
+2. Set 1 also had revision rounds: Ask c9c345 and Goal 993e8f each had 2 verification rounds with 1 revision (the
+   task text describes the revision only for set 2).
+3. Tolerance: the plan (decision H) says +-1 with "about"; recompute.py and the reports use 1.5.
+4. Number of live runs: the plan proposed one Ask and one Goal (about $0.80 to $1.10); four were run, $1.4498.
+5. Files in the plan that were never built: src/agents/seeded_errors.py, tests/test_approval_step11.py,
+   tests/fixtures/step11_seeded/, reports/step11_seeded_results_v1.txt. The seeded errors live in the frozen
+   tests and tests/test_seeded_catch_step11.py; the approval tests are in tests/test_stage3b_step11.py. The only
+   seeded-error results files from Step 11 are step11_seeded_live_results_v1.txt and v2.txt.
+6. The maturity caveat "duplicated": the caveat sentence appears once per memo; the memo body repeats the idea in
+   its own words (Goal 89e6d6 has four lines mentioning "inflated"). It is appended to the 2015 question in Ask
+   af794a, confirmed. So it is duplicated in substance, not verbatim.
+7. The step 1 split of the 14 round-1 issues (4 fixed, 10 deleted) rests on the trace and the final text; the
+   first draft was never saved.
+Unconfirmed items: the run 7 test results beyond the v1 file's line (no separate file); what the reviser changed
+in set 1 and the exact edits in set 2 (no draft saved); limit 14 in section 10 (python data check mid-run).

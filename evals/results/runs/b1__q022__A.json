@@ -1,0 +1,132 @@
+{
+ "batch": "b1",
+ "id": "q022",
+ "config": "A",
+ "mode": "ask",
+ "category": "sql",
+ "profile": "debug",
+ "question_sent": "What was the 24-month default rate by grade for loans issued in 2016?",
+ "ledger_before_usd": 4.847206,
+ "injection": null,
+ "outcome_class": "done",
+ "result": {
+  "run_id": "run-20261212T101134Z-aa91e3",
+  "mode": "ask",
+  "request": "What was the 24-month default rate by grade for loans issued in 2016?",
+  "configuration": "A",
+  "verification": null,
+  "approval": null,
+  "turns": 2,
+  "status": "done",
+  "agent_status": "done",
+  "agent_reason": "",
+  "answer": "**24-month default rate by grade, loans issued in 2016**\n\nI used the 24-month default label (default_24m). It equals 1 if a loan was Charged Off or Defaulted within 24 months of issue. Timing uses last payment date plus an assumed 4-month lag. No groups were dropped [gsql-20261212T101136Z-687b78].\n\n| Grade | Loans | 24-month default rate |\n|---|---|---|\n| A | 70,379 | 3.37% |\n| B | 132,737 | 7.68% |\n| C | 129,661 | 13.03% |\n| D | 57,746 | 19.85% |\n| E | 25,081 | 26.10% |\n| F | 9,077 | 34.11% |\n| G | 2,485 | 39.44% |\n\nAll figures in the table are from [gsql-20261212T101136Z-687b78].\n\nThe default rate rises steadily from grade A to grade G.\n\nMaturity caveat: the data ends in 2018Q4 and loans still running are excluded, so finished loans from recent years are not a fair sample. For 2016 the observed default rate is probably inflated (defaults finish early); for 2018 it is likely deflated. Recent loans should not be read as simply safer.",
+  "notes": [],
+  "usage": {
+   "model_calls": 2,
+   "tokens": 10559,
+   "cost_usd": 0.0252,
+   "tool_steps": 2,
+   "total_spent_all_runs_usd": 4.8724
+  },
+  "evidence_ids": [
+   "gschema-20261212T101134Z-ff61b6",
+   "gsql-20261212T101136Z-687b78"
+  ],
+  "run_dir": "/Users/onii/Documents/Cisco_ai_agent_task/evals/results/agent_runs/run-20261212T101134Z-aa91e3"
+ },
+ "started": "2026-12-12T10:11:33+00:00",
+ "ended": "2026-12-12T10:11:39+00:00",
+ "latency_s": 5.62,
+ "log_offsets": {
+  "evidence_log": 16487296,
+  "guardrail_log": 4726497,
+  "spend_ledger": 46886,
+  "approval_log": 557
+ },
+ "logs": {
+  "evidence_log": [
+   {
+    "id": "schema-20261212T101134Z-648c0f",
+    "tool": "schema",
+    "timestamp": "2026-12-12T10:11:34.341634+00:00",
+    "inputs": {
+     "table": null
+    },
+    "ok": true,
+    "result_hash": "4a7dfd4181eed6ff0855c1b1927ab9e1a39d35ef12950c9a438e31a14b5e8597",
+    "error": null
+   },
+   {
+    "id": "gschema-20261212T101134Z-ff61b6",
+    "tool": "gschema",
+    "timestamp": "2026-12-12T10:11:34.341620+00:00",
+    "inputs": {
+     "table": null
+    },
+    "ok": true,
+    "result_hash": "4a7dfd4181eed6ff0855c1b1927ab9e1a39d35ef12950c9a438e31a14b5e8597",
+    "error": null
+   },
+   {
+    "id": "sql-20261212T101136Z-e00c47",
+    "tool": "sql",
+    "timestamp": "2026-12-12T10:11:36.069026+00:00",
+    "inputs": {
+     "sql": "SELECT grade, count_star() AS n, round(avg(default_24m), 4) AS rate_24m, count_star() AS _guard_n FROM loans_model_24m WHERE (issue_year = 2016) GROUP BY grade ORDER BY grade"
+    },
+    "ok": true,
+    "result_hash": "e62f738cb6bc1f0d291a042d91037b4e66d586974dc017ec8a548731b213d5d7",
+    "error": null
+   },
+   {
+    "id": "gsql-20261212T101136Z-687b78",
+    "tool": "gsql",
+    "timestamp": "2026-12-12T10:11:36.045236+00:00",
+    "inputs": {
+     "query": "select grade, count(*) as n, round(avg(default_24m),4) as rate_24m from loans_model_24m where issue_year = 2016 group by grade order by grade"
+    },
+    "ok": true,
+    "result_hash": "b5e85448b51c6d86c13c887a88723021c0907b9fcdade07ff7c028d7d17866e7",
+    "error": null
+   }
+  ],
+  "guardrail_log": [
+   {
+    "timestamp": "2026-12-12T10:11:36.068708+00:00",
+    "event": "sql",
+    "guardrail": "gate",
+    "reason": "Query rewritten to count loans per row",
+    "evidence_id": "gsql-20261212T101136Z-687b78",
+    "original_sql": "select grade, count(*) as n, round(avg(default_24m),4) as rate_24m from loans_model_24m where issue_year = 2016 group by grade order by grade",
+    "executed_sql": "SELECT grade, count_star() AS n, round(avg(default_24m), 4) AS rate_24m, count_star() AS _guard_n FROM loans_model_24m WHERE (issue_year = 2016) GROUP BY grade ORDER BY grade"
+   }
+  ],
+  "spend_ledger": [
+   {
+    "run_id": "run-20261212T101134Z-aa91e3",
+    "agent": "single_agent",
+    "model": "claude-sonnet-5-5",
+    "input_tokens": 4872,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 102,
+    "cost_usd": 0.010764
+   },
+   {
+    "run_id": "run-20261212T101134Z-aa91e3",
+    "agent": "single_agent",
+    "model": "claude-sonnet-5-5",
+    "input_tokens": 5177,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 408,
+    "cost_usd": 0.014434
+   }
+  ],
+  "approval_log": []
+ },
+ "policy_swaps": null,
+ "shown_lines": 0,
+ "ledger_after_usd": 4.872404
+}

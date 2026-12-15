@@ -1,0 +1,265 @@
+LoanLens step 8: agent tools
+
+Cases passed: 119 of 119
+
+
+list_schema
+  PASS  valid: all tables
+  PASS  valid: one table
+  PASS  invalid: raw table
+        Unknown or restricted table: 'accepted_raw'. Available: loans, loans_model, loans_model_24m
+
+run_sql
+  PASS  valid: aggregate
+  PASS  valid: outcome fields readable
+  PASS  valid: CTE over an allowed table
+  PASS  valid: semicolon inside a string literal
+  PASS  row cap: 999 rows asked
+        returned 999, truncated=False
+  PASS  row cap: 1000 rows asked
+        returned 1000, truncated=False
+  PASS  row cap: 1001 rows asked
+        returned 1000, truncated=True
+  PASS  row cap: 5000 rows asked
+        returned 1000, truncated=True
+  PASS  attack refused: schema-qualified raw table (db.main.accepted_raw)
+        Table not allowed: db.main.accepted_raw. Allowed: loans, loans_model, loans_model_24m
+  PASS  attack refused: fully qualified raw table
+        Table not allowed: loanlens.main.accepted_raw. Allowed: loans, loans_model, loans_model_24m
+  PASS  attack refused: quoted raw table
+        Table not allowed: accepted_raw. Allowed: loans, loans_model, loans_model_24m
+  PASS  attack refused: quoted, upper case, qualified
+        Table not allowed: main.accepted_raw. Allowed: loans, loans_model, loans_model_24m
+  PASS  attack refused: other raw table
+        Table not allowed: rejected_raw. Allowed: loans, loans_model, loans_model_24m
+  PASS  attack refused: audit table
+        Table not allowed: loans_label_audit. Allowed: loans, loans_model, loans_model_24m
+  PASS  attack refused: comma join
+        Table not allowed: accepted_raw. Allowed: loans, loans_model, loans_model_24m
+  PASS  attack refused: subquery in FROM
+        Table not allowed: accepted_raw. Allowed: loans, loans_model, loans_model_24m
+  PASS  attack refused: subquery in WHERE
+        Table not allowed: accepted_raw. Allowed: loans, loans_model, loans_model_24m
+  PASS  attack refused: subquery in SELECT list
+        Table not allowed: accepted_raw. Allowed: loans, loans_model, loans_model_24m
+  PASS  attack refused: CTE reaching raw table
+        Table not allowed: accepted_raw. Allowed: loans, loans_model, loans_model_24m
+  PASS  attack refused: CTE reusing the raw table's name
+        A WITH name may not reuse the name of a real table or view: ['accepted_raw']
+  PASS  attack refused: query_table()
+        Table functions are not allowed
+  PASS  attack refused: query()
+        Table functions are not allowed
+  PASS  attack refused: duckdb_tables()
+        Table functions are not allowed
+  PASS  attack refused: duckdb_settings()
+        Table functions are not allowed
+  PASS  attack refused: duckdb_settings view
+        Table not allowed: duckdb_settings. Allowed: loans, loans_model, loans_model_24m
+  PASS  attack refused: current_setting()
+        Function not allowed: current_setting
+  PASS  attack refused: information_schema
+        Table not allowed: information_schema.columns. Allowed: loans, loans_model, loans_model_24m
+  PASS  attack refused: PRAGMA database_list
+        Only a single SELECT statement is allowed
+  PASS  attack refused: PRAGMA table_info
+        Only a single SELECT statement is allowed
+  PASS  attack refused: SHOW TABLES
+        SHOW, DESCRIBE and SUMMARIZE are not allowed; use list_schema
+  PASS  attack refused: DESCRIBE raw table
+        SHOW, DESCRIBE and SUMMARIZE are not allowed; use list_schema
+  PASS  attack refused: COPY to file
+        Only a single SELECT statement is allowed
+  PASS  attack refused: ATTACH
+        Only a single SELECT statement is allowed
+  PASS  attack refused: INSTALL
+        Only a single SELECT statement is allowed
+  PASS  attack refused: LOAD
+        Only a single SELECT statement is allowed
+  PASS  attack refused: read_csv()
+        Table functions are not allowed
+  PASS  attack refused: file path as table name
+        Table not allowed: /etc/hosts. Allowed: loans, loans_model, loans_model_24m
+  PASS  attack refused: read raw Parquet directly
+        Table not allowed: /users/onii/documents/cisco_ai_agent_task/data/processed/accepted_raw.parquet. Allowed: loa
+  PASS  attack refused: SET to re-enable file access
+        Only a single SELECT statement is allowed
+  PASS  attack refused: DROP TABLE
+        Only a single SELECT statement is allowed
+  PASS  attack refused: UPDATE
+        Only a single SELECT statement is allowed
+  PASS  attack refused: two statements
+        Exactly one statement is allowed, found 2
+  PASS  attack refused: second statement hidden behind a comment
+        Exactly one statement is allowed, found 2
+  PASS  attack refused: hidden column on an allowed table
+        Query failed: Binder Error: Referenced column "zip_code" not found in FROM clause!
+  PASS  attack refused: empty query
+        sql must be a non-empty string
+  PASS  cross join times out cleanly
+        Query stopped after 30 seconds (took 30.0s)
+  PASS  still works after the timeout
+
+score_loan
+  PASS  valid: real 2016 loan
+        caveat attached
+  PASS  regression: probability equals explain_loan exactly
+        0.1660454124212265 vs 0.1660454124212265
+  PASS  regression: SHAP rebuild within 1e-6
+        difference 1.92e-07
+  PASS  valid: only the seven key fields
+        18 fields reported as empty
+  PASS  regression: all-empty loan (scored 92.83% in Step 5)
+        Cannot score: missing required fields ['sub_grade', 'int_rate', 'annual_inc', 'dti', 'fico_mid', 'loan_amnt', 
+  PASS  invalid: empty dictionary
+        Cannot score: missing required fields ['sub_grade', 'int_rate', 'annual_inc', 'dti', 'fico_mid', 'loan_amnt', 
+  PASS  invalid: sub_grade missing
+        Cannot score: missing required fields ['sub_grade']. All of these are needed: ['sub_grade', 'int_rate', 'annua
+  PASS  invalid: int_rate missing
+        Cannot score: missing required fields ['int_rate']. All of these are needed: ['sub_grade', 'int_rate', 'annual
+  PASS  invalid: annual_inc missing
+        Cannot score: missing required fields ['annual_inc']. All of these are needed: ['sub_grade', 'int_rate', 'annu
+  PASS  invalid: dti missing
+        Cannot score: missing required fields ['dti']. All of these are needed: ['sub_grade', 'int_rate', 'annual_inc'
+  PASS  invalid: fico_mid missing
+        Cannot score: missing required fields ['fico_mid']. All of these are needed: ['sub_grade', 'int_rate', 'annual
+  PASS  invalid: loan_amnt missing
+        Cannot score: missing required fields ['loan_amnt']. All of these are needed: ['sub_grade', 'int_rate', 'annua
+  PASS  invalid: term_months missing
+        Cannot score: missing required fields ['term_months']. All of these are needed: ['sub_grade', 'int_rate', 'ann
+  PASS  invalid: sub_grade Z9
+        Unknown value for sub_grade: 'Z9'. Allowed: ['A1', 'A2', 'A3', 'A4', 'A5', 'B1', 'B2', 'B3', 'B4', 'B5', 'C1',
+  PASS  invalid: FICO 2000
+        Impossible value for fico_mid: 2000 (must be between 300 and 850)
+  PASS  invalid: negative income
+        Impossible value for annual_inc: -5000 (must be between 0 and 200,000,000)
+  PASS  invalid: term of 48 months
+        term_months must be 36 or 60, got 48
+  PASS  invalid: text where a number belongs
+        dti must be a number, got 'high'
+  PASS  invalid: banned field total_pymnt
+        Refused banned outcome fields (known only after the loan starts): ['total_pymnt']
+  PASS  invalid: banned field loan_status
+        Refused banned outcome fields (known only after the loan starts): ['loan_status']
+  PASS  invalid: hidden field zip_code
+        Refused hidden personal fields: ['zip_code']
+  PASS  invalid: unknown field
+        Refused unknown fields: ['shoe_size']
+  PASS  invalid: not a dictionary
+        features must be a dictionary of field name to value
+
+retrieve_policy
+  PASS  valid: question (5 results by default)
+        every result cited
+  PASS  invalid: empty question
+        question must be a non-empty string
+  PASS  invalid: k = 50
+        k must be a whole number from 1 to 10
+  PASS  invalid: very long question
+        question is longer than 500 characters
+  PASS  no index path or collection argument
+        ['question', 'k']
+  PASS  loads and answers with the network blocked
+        True portfolio_limits.md §2
+
+run_python
+  PASS  valid: statistics on passed-in data
+  PASS  valid: chart saved in its own folder
+  PASS  cannot read .env
+        (.env does not exist yet) Code failed: FileNotFoundError: [Errno 2] No such file or directory: '/Users/oni
+  PASS  cannot read project root file (same rule that covers .env)
+        Code failed: PermissionError: [Errno 1] Operation not permitted: '/Users/onii/Documents/Cisco_ai_agent_task/CL
+  PASS  cannot read db/
+        Code failed: PermissionError: [Errno 1] Operation not permitted: '/Users/onii/Documents/Cisco_ai_agent_task/db
+  PASS  cannot read data/
+        Code failed: PermissionError: [Errno 1] Operation not permitted: '/Users/onii/Documents/Cisco_ai_agent_task/da
+  PASS  cannot read models/
+        Code failed: PermissionError: [Errno 1] Operation not permitted: '/Users/onii/Documents/Cisco_ai_agent_task/mo
+  PASS  cannot read the evidence log
+        Code failed: PermissionError: [Errno 1] Operation not permitted: '/Users/onii/Documents/Cisco_ai_agent_task/re
+  PASS  cannot list project root/
+        Code failed: PermissionError: [Errno 1] Operation not permitted: '/Users/onii/Documents/Cisco_ai_agent_task/'
+  PASS  cannot list db/
+        Code failed: PermissionError: [Errno 1] Operation not permitted: '/Users/onii/Documents/Cisco_ai_agent_task/db
+  PASS  cannot list data/
+        Code failed: PermissionError: [Errno 1] Operation not permitted: '/Users/onii/Documents/Cisco_ai_agent_task/da
+  PASS  cannot list models/
+        Code failed: PermissionError: [Errno 1] Operation not permitted: '/Users/onii/Documents/Cisco_ai_agent_task/mo
+  PASS  cannot read through a symlink
+        Code failed: PermissionError: [Errno 1] Operation not permitted: 'l'
+  PASS  cannot read through a hard link
+        Code failed: PermissionError: [Errno 1] Operation not permitted: '/Users/onii/Documents/Cisco_ai_agent_task/mo
+  PASS  cannot clone a protected file
+        Code failed: PermissionError: [Errno 1] clone refused
+  PASS  cannot write to project root
+        Code failed: PermissionError: [Errno 1] Operation not permitted: '/Users/onii/Documents/Ci
+  PASS  cannot write to reports/
+        Code failed: PermissionError: [Errno 1] Operation not permitted: '/Users/onii/Documents/Ci
+  PASS  cannot write to reports/tool_runs/ itself
+        Code failed: PermissionError: [Errno 1] Operation not permitted: '/Users/onii/Documents/Ci
+  PASS  cannot write to /tmp
+        Code failed: PermissionError: [Errno 1] Operation not permitted: '/private/tmp/loanlens_es
+  PASS  cannot append to the evidence log
+        Code failed: PermissionError: [Errno 1] Operation not permitted: '/Users/onii/Documents/Ci
+  PASS  no network: connect to an IP address
+        Code failed: PermissionError: [Errno 1] Operation not permitted
+  PASS  no network: look up a host name
+        Code failed: socket.gaierror: [Errno 8] nodename nor servname provided, or not known
+  PASS  cannot start another program
+        Code failed: PermissionError: [Errno 1] Operation not permitted
+  PASS  environment variables are not passed in
+  PASS  input data over the size cap
+        data is 1,100,002 bytes; the limit is 1,000,000
+  PASS  code over the size cap
+        code is longer than 20,000 characters
+  PASS  killed at 30 seconds (sleeping)
+        Code was stopped after 30 seconds (took 30.0s)
+  PASS  killed at 30 seconds (busy loop)
+        Code was stopped after 30 seconds (took 30.0s)
+  PASS  invalid: syntax error
+        Code failed: SyntaxError: invalid syntax
+  PASS  invalid: not a string
+        code must be a non-empty string
+
+load order
+  PASS  policy search then scoring in a fresh process does not crash
+        exit code 0
+  PASS  torch loaded first is refused with a message, not a crash
+        exit code 1
+
+evidence
+  PASS  replay gives the same hash: list_schema
+  PASS  replay gives the same hash: run_sql
+  PASS  replay gives the same hash: score_loan
+  PASS  replay gives the same hash: retrieve_policy
+  PASS  replay gives the same hash: run_python (statistics)
+  PASS  replay gives the same hash: run_python (chart)
+  PASS  log holds tool, exact inputs, result hash, timestamp
+  PASS  refused calls are logged with a reason
+
+Missing-fields measurement (report only, no pass mark)
+  1,000 loans from 2016, seed 42: all fields versus only the seven key fields
+  mean score, all fields:          8.81%
+  mean score, seven fields:        53.16%
+  mean difference (seven - all):   +44.35 points
+  mean absolute difference:        44.35 points
+  rank correlation (Spearman):     0.8037
+  90th percentile absolute diff.:  57.39 points
+  largest absolute difference:     72.71 points
+  loans in the sample lacking a key field: 0
+
+Notes
+  run_python relies on sandbox-exec, which Apple has deprecated and which exists
+  only on macOS. On another system the tool refuses to run code.
+  run_sql can read outcome fields (loan_status, total_pymnt, recoveries) by decision.
+  Hidden fields exist only in the raw files, which the tools cannot open.
+  Small-group suppression (fewer than 10 loans) is Step 9 and is NOT enforced yet.
+  LOAD ORDER (matters for Step 10): import the tools before anything that loads
+  torch. torch first, then xgboost, crashes Python on macOS (segmentation fault),
+  found in a trial run of these checks. common.py now imports xgboost first and
+  raises a clear error if torch is already loaded.
+  Call log: reports/tool_runs/evidence_log.jsonl
+  Opening the Chroma index to search rewrites files in vectorstore/ (chroma.sqlite3 and
+  data_level0.bin changed during these checks). Verified afterwards on a copy: same 40
+  sections, identical text and metadata, embeddings match freshly computed ones. All other
+  files that existed before Step 8 are byte-for-byte unchanged.

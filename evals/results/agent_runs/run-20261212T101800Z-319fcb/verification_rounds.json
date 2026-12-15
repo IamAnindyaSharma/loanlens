@@ -1,0 +1,64 @@
+{
+ "run_id": "run-20261212T101800Z-319fcb",
+ "written": "2026-12-12T10:18:18.273004+00:00",
+ "note": "Audit only. Not part of any hash or approval record.",
+ "rounds": [
+  {
+   "round": 1,
+   "draft": "**Answer:** A change of more than 10% in a portfolio measure from one issue year to the next must be explained in the report. The source is reporting_standards.md §6 (Material changes), 6.1 [gpolicy-20261212T101804Z-4d9112] [gpolicy-20261212T101804Z-ca5b99].\n\n**Quote:** \"A change of more than 10% in a portfolio measure from one issue year to the next must be explained in the report.\" [gpolicy-20261212T101804Z-4d9112]\n\n**Details:**\n- **Unit not settled:** The text says \"10%\" and does not say \"percentage points\". It also does not say whether the change is relative or absolute, so the policy does not settle that [gpolicy-20261212T101804Z-4d9112].\n- **Scope:** The rule applies to \"a portfolio measure\". No list of specific measures is given, and the policy documents set no narrower scope.\n- **Exceptions:** None are stated in §6, and the policy documents set no exceptions to this rule.\n\n**Related rules that do not change this one:**\n- reporting_standards.md §3.1 requires a caveat on outcome rates for loans issued 2016–2018. It does not change the 10% rule [gpolicy-20261212T101804Z-ca5b99].\n- portfolio_limits.md §5.1 sets an early warning at 90% of a limit. That is a different rule [gpolicy-20261212T101804Z-4d9112].\n\n---\nPolicy note: the policy documents took effect on 1 December 2026. For loans issued earlier, a comparison with a limit tests those loans against today's rules; it is not evidence that a rule was broken at the time.\n\nMaturity caveat: the data ends in 2018Q4 and loans still running are excluded, so finished loans from recent years are not a fair sample. For 2016 the observed default rate is probably inflated (defaults finish early); for 2018 it is likely deflated. Recent loans should not be read as simply safer.",
+   "sha256": "a0f2376d910a1dd039868242c6eda1c006562cda69a915665e842c23eea27e2c",
+   "claim_counts": {
+    "verified": 5,
+    "not recomputable": 1
+   },
+   "issues": [
+    {
+     "line": 1,
+     "claim": "6.1",
+     "status": "not recomputable",
+     "nearest": 5.0,
+     "reason": "line 1: 6.1 - not recomputable"
+    },
+    {
+     "line": 8,
+     "claim": "reporting_standards.md §6 is not among the policy sections this statement's evidence returned",
+     "status": "policy: reference",
+     "nearest": null,
+     "reason": "line 8: reporting_standards.md §6 is not among the policy sections this statement's evidence returned"
+    }
+   ],
+   "revision": null,
+   "model_review": null
+  },
+  {
+   "round": 2,
+   "draft": "**Answer:** A change of more than 10% in a portfolio measure from one issue year to the next must be explained in the report. The source is reporting_standards.md, section \"Material changes\" [gpolicy-20261212T101804Z-4d9112] [gpolicy-20261212T101804Z-ca5b99].\n\n**Quote:** \"A change of more than 10% in a portfolio measure from one issue year to the next must be explained in the report.\" [gpolicy-20261212T101804Z-4d9112]\n\n**Details:**\n- **Unit not settled:** The text says \"10%\" and does not say \"percentage points\". It also does not say whether the change is relative or absolute, so the policy does not settle that [gpolicy-20261212T101804Z-4d9112].\n- **Scope:** The rule applies to \"a portfolio measure\". No list of specific measures is given, and the policy documents set no narrower scope [gpolicy-20261212T101804Z-4d9112].\n- **Exceptions:** None are stated in this section, and the policy documents set no exceptions to this rule [gpolicy-20261212T101804Z-4d9112].\n\n**Related rules that do not change this one:**\n- reporting_standards.md requires a caveat on outcome rates for loans issued 2016–2018. It does not change the 10% rule [gpolicy-20261212T101804Z-ca5b99].\n- portfolio_limits.md sets an early warning at 90% of a limit. That is a different rule [gpolicy-20261212T101804Z-4d9112].\n\n---\nPolicy note: the policy documents took effect on 1 December 2026. For loans issued earlier, a comparison with a limit tests those loans against today's rules; it is not evidence that a rule was broken at the time.\n\nMaturity caveat: the data ends in 2018Q4 and loans still running are excluded, so finished loans from recent years are not a fair sample. For 2016 the observed default rate is probably inflated (defaults finish early); for 2018 it is likely deflated. Recent loans should not be read as simply safer.",
+   "sha256": "befd9736514a20c1db91c47b1ee039765b02574c84cabe8448f9a43e4ddfb69d",
+   "claim_counts": {
+    "verified": 5
+   },
+   "issues": [],
+   "revision": {
+    "outcome": "applied",
+    "removed": [
+     "6.1"
+    ],
+    "added": []
+   },
+   "model_review": [
+    {
+     "claim": "The policy documents set no narrower scope and no exceptions to this rule (lines 7 and 8)",
+     "reason": "Only part of the policy set is shown. Section 3.1 of reporting_standards.md carves out some cases from the caveat rule, but it does not touch the 10% rule. The text supports only that section 6.1 states no exception, not that no policy document sets one."
+    },
+    {
+     "claim": "reporting_standards.md requires a caveat on outcome rates for loans issued 2016–2018, and it does not change the 10% rule [gpolicy-20261212T101804Z-ca5b99] (line 11)",
+     "reason": "The caveat requirement is in §3.1 and is supported. But the statement cites ca5b99 for the claim that the 10% rule is unchanged, and §3.1 says nothing about the 10% rule. The caveat also applies only to outcome rates from finished loans, not to all outcome rates."
+    },
+    {
+     "claim": "portfolio_limits.md sets an early warning at 90% of a limit. That is a different rule [gpolicy-20261212T101804Z-4d9112] (line 12)",
+     "reason": "The 90% early warning is in portfolio_limits.md §5.1, but the citation points to 4d9112, which is the 10% rule chunk. The citation does not support the claim."
+    }
+   ]
+  }
+ ]
+}

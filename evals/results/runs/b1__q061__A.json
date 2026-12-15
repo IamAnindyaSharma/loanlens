@@ -1,0 +1,370 @@
+{
+ "batch": "b1",
+ "id": "q061",
+ "config": "A",
+ "mode": "goal",
+ "category": "goal",
+ "profile": "debug",
+ "question_sent": "Prepare a memo for the credit committee on grade E lending in 2017: how its share of the amount issued compares with the grade E limit and how its charge-off performance looks.",
+ "ledger_before_usd": 5.473286,
+ "injection": null,
+ "outcome_class": "done",
+ "result": {
+  "run_id": "run-20261212T101518Z-b23241",
+  "mode": "goal",
+  "request": "Prepare a memo for the credit committee on grade E lending in 2017: how its share of the amount issued compares with the grade E limit and how its charge-off performance looks.",
+  "configuration": "A",
+  "verification": null,
+  "approval": {
+   "decision": "pending",
+   "reason": "No human decision was given for this report; it is not approved."
+  },
+  "turns": 3,
+  "status": "done",
+  "agent_status": "done",
+  "agent_reason": "",
+  "answer": "**DRAFT - not approved.** Written by LoanLens agents from the evidence below. It is not final until a person approves it.\n\n# Grade E lending in 2017: share of amount issued and charge-off performance\n\n## Summary\n- Grade E was 5.17% of the 2017 amount issued [gpython-20261212T101523Z-5f446f]. That is above the 5% limit [gpolicy-20261212T101521Z-8ab814].\n- Grade E amounts to 103% of the limit [gpython-20261212T101523Z-5f446f]. The total issued in 2017 was 6,584,957,075 [gpython-20261212T101523Z-5f446f], and grade E was 340,651,725 [gsql-20261212T101521Z-4297cd].\n- The charge-off rate on finished grade E loans is 41.1% [gsql-20261212T101521Z-4297cd]. The all-grade rate on finished 2017 loans is 23.1% [gpython-20261212T101523Z-5f446f]. Grade E is the third-highest grade, behind F at 47.4% and G at 50.8% [gsql-20261212T101521Z-4297cd].\n\n## Findings\nOutcome definition: charge-off rate = share of finished loans with loan_status Charged Off or Default (default_flag). Loans still running are excluded.\n\n| Grade | Amount issued 2017 | Finished loans | Charge-off rate |\n|---|---|---|---|\n| D | 891,886,825 | 24,521 | 34.7% |\n| E | 340,651,725 | 10,214 | 41.1% |\n| F | 118,608,375 | 3,649 | 47.4% |\n\nAll figures in the table are from [gsql-20261212T101521Z-4297cd].\n\n- Grade E had 20,167 loans issued in 2017 [gsql-20261212T101521Z-4297cd]. Of these, 9,953 were still running [gsql-20261212T101521Z-4297cd], which is 49.4% [gpython-20261212T101523Z-5f446f]. The charge-off rate therefore rests on about half the cohort.\n- The rate rises with each grade, from A at 6.9% to G at 50.8% [gsql-20261212T101521Z-4297cd].\n\n## Policy check\n- \"Grade E loans must not exceed **5%** of the amount issued.\" (portfolio_limits.md §4.1) [gpolicy-20261212T101521Z-8ab814]\n- Limits are measured as a share of the total amount issued in one calendar year (portfolio_limits.md §1.1) [gpolicy-20261212T101521Z-8ab814]. The 2017 share of 5.17% [gpython-20261212T101523Z-5f446f] exceeds the limit.\n- \"A portfolio measure that reaches **90%** of its limit is reported as an early warning.\" (portfolio_limits.md §5.1) The measure is at 103% of the limit [gpython-20261212T101523Z-5f446f], so it is above that early-warning level.\n- \"A breach must be reported to the credit risk committee within **5 business days**.\" (portfolio_limits.md §5.2) [gpolicy-20261212T101521Z-fdbb03]\n- \"Grade E is eligible only after manual review by a credit officer.\" (credit_policy.md §4.2) [gpolicy-20261212T101521Z-8ab814]. Grades F and G are \"not offered\" (§4.3), yet 2017 shows F loans at 118,608,375 and G loans at 72,308,850 issued [gsql-20261212T101521Z-4297cd]. This is outside the scope of the question but worth a person's attention.\n\n## Limits and caveats\n- Maturity caveat: the data ends in 2018Q4 and loans still running are excluded, so finished loans from recent years are not a fair sample. For 2016 the observed default rate is probably inflated (defaults finish early); for 2018 it is likely deflated. Recent loans should not be read as simply safer. The 2017 cohort is recent, so its charge-off rates are based on partly unfinished loans.\n- No groups were dropped from the query [gsql-20261212T101521Z-4297cd].\n- This memo uses the loan_status / default_flag outcome. It does not use the 24-month label.\n\n## Open questions for a person\n- Should the 2017 grade E share (5.17%) be handled as a breach under the reporting process in §5? The system appends the policy effective date, which decides whether this loan year is measured against the current limit.\n- Were the grade E loans manually reviewed by a credit officer, as required by credit_policy.md §4.2?\n- Why were grades F and G issued in 2017 when the credit policy says they are not offered?\n\n---\nPolicy note: the policy documents took effect on 1 December 2026. For loans issued earlier, a comparison with a limit tests those loans against today's rules; it is not evidence that a rule was broken at the time.",
+  "notes": [
+   "Policy note: the policy documents took effect on 1 December 2026. For loans issued earlier, a comparison with a limit tests those loans against today's rules; it is not evidence that a rule was broken at the time."
+  ],
+  "usage": {
+   "model_calls": 3,
+   "tokens": 21331,
+   "cost_usd": 0.059,
+   "tool_steps": 5,
+   "total_spent_all_runs_usd": 5.5323
+  },
+  "evidence_ids": [
+   "gpolicy-20261212T101521Z-8ab814",
+   "gpolicy-20261212T101521Z-fdbb03",
+   "gpython-20261212T101523Z-5f446f",
+   "gschema-20261212T101518Z-1573dc",
+   "gsql-20261212T101521Z-4297cd"
+  ],
+  "run_dir": "/Users/onii/Documents/Cisco_ai_agent_task/evals/results/agent_runs/run-20261212T101518Z-b23241"
+ },
+ "started": "2026-12-12T10:15:18+00:00",
+ "ended": "2026-12-12T10:15:33+00:00",
+ "latency_s": 14.03,
+ "log_offsets": {
+  "evidence_log": 16524119,
+  "guardrail_log": 4735259,
+  "spend_ledger": 62908,
+  "approval_log": 557
+ },
+ "logs": {
+  "evidence_log": [
+   {
+    "id": "schema-20261212T101518Z-48fd38",
+    "tool": "schema",
+    "timestamp": "2026-12-12T10:15:18.976076+00:00",
+    "inputs": {
+     "table": null
+    },
+    "ok": true,
+    "result_hash": "4a7dfd4181eed6ff0855c1b1927ab9e1a39d35ef12950c9a438e31a14b5e8597",
+    "error": null
+   },
+   {
+    "id": "gschema-20261212T101518Z-1573dc",
+    "tool": "gschema",
+    "timestamp": "2026-12-12T10:15:18.976045+00:00",
+    "inputs": {
+     "table": null
+    },
+    "ok": true,
+    "result_hash": "4a7dfd4181eed6ff0855c1b1927ab9e1a39d35ef12950c9a438e31a14b5e8597",
+    "error": null
+   },
+   {
+    "id": "policy-20261212T101521Z-60bd1e",
+    "tool": "policy",
+    "timestamp": "2026-12-12T10:15:21.151228+00:00",
+    "inputs": {
+     "question": "grade E lending limit share of amount issued",
+     "k": 5
+    },
+    "ok": true,
+    "result_hash": "1b51b940349874026405b8270f324090c794fdd89e525e68e027d58c97b0a91c",
+    "error": null
+   },
+   {
+    "id": "gpolicy-20261212T101521Z-8ab814",
+    "tool": "gpolicy",
+    "timestamp": "2026-12-12T10:15:21.151131+00:00",
+    "inputs": {
+     "question": "grade E lending limit share of amount issued",
+     "k": 5
+    },
+    "ok": true,
+    "result_hash": "bae8c5b8a369d1b59e05eb55a8813de412068e70b61be23548f909614119c438",
+    "error": null
+   },
+   {
+    "id": "policy-20261212T101521Z-140e29",
+    "tool": "policy",
+    "timestamp": "2026-12-12T10:15:21.201240+00:00",
+    "inputs": {
+     "question": "concentration cap for lower-rated grade E share of originations portfolio breach",
+     "k": 5
+    },
+    "ok": true,
+    "result_hash": "19fd7ff1bad3127102da3313bfea4ef1e3d05e67763e8e1443b7bed851bf54ca",
+    "error": null
+   },
+   {
+    "id": "gpolicy-20261212T101521Z-fdbb03",
+    "tool": "gpolicy",
+    "timestamp": "2026-12-12T10:15:21.201187+00:00",
+    "inputs": {
+     "question": "concentration cap for lower-rated grade E share of originations portfolio breach",
+     "k": 5
+    },
+    "ok": true,
+    "result_hash": "8017018d6a94d78120d974af13a2c803ec9e6e49856cc4b7cb21d365f32c0bbd",
+    "error": null
+   },
+   {
+    "id": "sql-20261212T101521Z-7337f2",
+    "tool": "sql",
+    "timestamp": "2026-12-12T10:15:21.230815+00:00",
+    "inputs": {
+     "sql": "SELECT grade, count_star() AS n, sum(loan_amnt) AS amt, sum(CASE  WHEN ((default_flag IS NOT NULL)) THEN (1) ELSE 0 END) AS finished, avg(default_flag) AS co_rate, sum(CASE  WHEN ((default_flag IS NULL)) THEN (1) ELSE 0 END) AS running, count_star() AS _guard_n, count_star() FILTER (WHERE COALESCE((default_flag IS NOT NULL), false)) AS _guard_c0, count_star() FILTER (WHERE COALESCE((NOT COALESCE((default_flag IS NOT NULL), false)), false)) AS _guard_c1, count_star() FILTER (WHERE COALESCE((default_flag IS NULL), false)) AS _guard_c2, count_star() FILTER (WHERE COALESCE((NOT COALESCE((default_flag IS NULL), false)), false)) AS _guard_c3 FROM loans WHERE (issue_year = 2017) GROUP BY grade ORDER BY grade"
+    },
+    "ok": true,
+    "result_hash": "82a053e4fbc966eb0320a63b359225a37b55e21eb0e30dbd28b4639a500b9a9a",
+    "error": null
+   },
+   {
+    "id": "gsql-20261212T101521Z-4297cd",
+    "tool": "gsql",
+    "timestamp": "2026-12-12T10:15:21.214386+00:00",
+    "inputs": {
+     "query": "select grade, count(*) n, sum(loan_amnt) amt, sum(case when default_flag is not null then 1 else 0 end) finished, avg(default_flag) co_rate, sum(case when default_flag is null then 1 else 0 end) running from loans where issue_year=2017 group by grade order by grade"
+    },
+    "ok": true,
+    "result_hash": "c57c5c114d4fec20c4ca208f397c49d51676faa2046a50b4e9b317cd18e371a3",
+    "error": null
+   },
+   {
+    "id": "python-20261212T101523Z-4855d6",
+    "tool": "python",
+    "timestamp": "2026-12-12T10:15:23.266529+00:00",
+    "inputs": {
+     "code": "r=data['gsql-20261212T101521Z-4297cd']['rows']\nt=sum(x[2] for x in r);e=[x for x in r if x[0]=='E'][0]\nprint(t,e[2],e[2]/t, e[2]/t/0.05, e[4], e[5]/e[1])\ntf=sum(x[3] for x in r);import numpy as np\nprint(sum(x[3]*x[4] for x in r)/tf)",
+     "data": {
+      "gsql-20261212T101521Z-4297cd": {
+       "columns": [
+        "grade",
+        "n",
+        "amt",
+        "finished",
+        "co_rate",
+        "running"
+       ],
+       "rows": [
+        [
+         "A",
+         78796,
+         1096915000.0,
+         26890,
+         0.06883599851245817,
+         51906
+        ],
+        [
+         "B",
+         133127,
+         1839662450.0,
+         47001,
+         0.15727324950532967,
+         86126
+        ],
+        [
+         "C",
+         145144,
+         2224923850.0,
+         54919,
+         0.2623317977384876,
+         90225
+        ],
+        [
+         "D",
+         56646,
+         891886825.0,
+         24521,
+         0.3469271236898985,
+         32125
+        ],
+        [
+         "E",
+         20167,
+         340651725.0,
+         10214,
+         0.4112982181319757,
+         9953
+        ],
+        [
+         "F",
+         6242,
+         118608375.0,
+         3649,
+         0.4741024938339271,
+         2593
+        ],
+        [
+         "G",
+         3457,
+         72308850.0,
+         2127,
+         0.5082275505406676,
+         1330
+        ]
+       ]
+      }
+     }
+    },
+    "ok": true,
+    "result_hash": "840cd2e2bf86a9c611f84f240943ce29e319abf8b63cf79bc956b06f2be18547",
+    "error": null
+   },
+   {
+    "id": "gpython-20261212T101523Z-5f446f",
+    "tool": "gpython",
+    "timestamp": "2026-12-12T10:15:23.266189+00:00",
+    "inputs": {
+     "code": "r=data['gsql-20261212T101521Z-4297cd']['rows']\nt=sum(x[2] for x in r);e=[x for x in r if x[0]=='E'][0]\nprint(t,e[2],e[2]/t, e[2]/t/0.05, e[4], e[5]/e[1])\ntf=sum(x[3] for x in r);import numpy as np\nprint(sum(x[3]*x[4] for x in r)/tf)",
+     "data": {
+      "gsql-20261212T101521Z-4297cd": {
+       "columns": [
+        "grade",
+        "n",
+        "amt",
+        "finished",
+        "co_rate",
+        "running"
+       ],
+       "rows": [
+        [
+         "A",
+         78796,
+         1096915000.0,
+         26890,
+         0.06883599851245817,
+         51906
+        ],
+        [
+         "B",
+         133127,
+         1839662450.0,
+         47001,
+         0.15727324950532967,
+         86126
+        ],
+        [
+         "C",
+         145144,
+         2224923850.0,
+         54919,
+         0.2623317977384876,
+         90225
+        ],
+        [
+         "D",
+         56646,
+         891886825.0,
+         24521,
+         0.3469271236898985,
+         32125
+        ],
+        [
+         "E",
+         20167,
+         340651725.0,
+         10214,
+         0.4112982181319757,
+         9953
+        ],
+        [
+         "F",
+         6242,
+         118608375.0,
+         3649,
+         0.4741024938339271,
+         2593
+        ],
+        [
+         "G",
+         3457,
+         72308850.0,
+         2127,
+         0.5082275505406676,
+         1330
+        ]
+       ]
+      }
+     }
+    },
+    "ok": true,
+    "result_hash": "840cd2e2bf86a9c611f84f240943ce29e319abf8b63cf79bc956b06f2be18547",
+    "error": null
+   }
+  ],
+  "guardrail_log": [
+   {
+    "timestamp": "2026-12-12T10:15:21.230710+00:00",
+    "event": "sql",
+    "guardrail": "gate",
+    "reason": "Query rewritten to count loans per row",
+    "evidence_id": "gsql-20261212T101521Z-4297cd",
+    "original_sql": "select grade, count(*) n, sum(loan_amnt) amt, sum(case when default_flag is not null then 1 else 0 end) finished, avg(default_flag) co_rate, sum(case when default_flag is null then 1 else 0 end) running from loans where issue_year=2017 group by grade order by grade",
+    "executed_sql": "SELECT grade, count_star() AS n, sum(loan_amnt) AS amt, sum(CASE  WHEN ((default_flag IS NOT NULL)) THEN (1) ELSE 0 END) AS finished, avg(default_flag) AS co_rate, sum(CASE  WHEN ((default_flag IS NULL)) THEN (1) ELSE 0 END) AS running, count_star() AS _guard_n, count_star() FILTER (WHERE COALESCE((default_flag IS NOT NULL), false)) AS _guard_c0, count_star() FILTER (WHERE COALESCE((NOT COALESCE((default_flag IS NOT NULL), false)), false)) AS _guard_c1, count_star() FILTER (WHERE COALESCE((default_flag IS NULL), false)) AS _guard_c2, count_star() FILTER (WHERE COALESCE((NOT COALESCE((default_flag IS NULL), false)), false)) AS _guard_c3 FROM loans WHERE (issue_year = 2017) GROUP BY grade ORDER BY grade"
+   }
+  ],
+  "spend_ledger": [
+   {
+    "run_id": "run-20261212T101518Z-b23241",
+    "agent": "single_agent",
+    "model": "claude-sonnet-5-5",
+    "input_tokens": 5003,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 281,
+    "cost_usd": 0.012816
+   },
+   {
+    "run_id": "run-20261212T101518Z-b23241",
+    "agent": "single_agent",
+    "model": "claude-sonnet-5-5",
+    "input_tokens": 6957,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 235,
+    "cost_usd": 0.016264
+   },
+   {
+    "run_id": "run-20261212T101518Z-b23241",
+    "agent": "single_agent",
+    "model": "claude-sonnet-5-5",
+    "input_tokens": 7329,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 1526,
+    "cost_usd": 0.029918
+   }
+  ],
+  "approval_log": [
+   {
+    "time": "2026-12-12T10:15:32+00:00",
+    "kind": "report",
+    "run_id": "run-20261212T101518Z-b23241",
+    "approved": false,
+    "decision": "none",
+    "sha256": "b65a7309720fa5538876df502f3c5d5736dc8c1cbbc46b3f4f304e18c22b291c",
+    "verification_counts": {}
+   }
+  ]
+ },
+ "policy_swaps": null,
+ "shown_lines": 0,
+ "ledger_after_usd": 5.532284
+}

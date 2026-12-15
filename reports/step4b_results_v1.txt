@@ -1,0 +1,51 @@
+LoanLens step 4b: diagnose the calibration gap
+
+Q1 share of each year labelled, by term (loans)
+SELECT issue_year, term_months, count(*) AS all_loans,
+       count(*) FILTER (WHERE default_flag IS NOT NULL) AS labelled,
+       round(100.0 * count(*) FILTER (WHERE default_flag IS NOT NULL) / count(*), 1) AS pct_labelled,
+       round(100 * avg(default_flag), 2) AS default_rate
+FROM loans WHERE issue_year BETWEEN 2013 AND 2018 GROUP BY 1, 2 ORDER BY 1, 2;
+
+ issue_year  term_months  all_loans  labelled  pct_labelled  default_rate
+       2013           36     100422    100422         100.0         12.33
+       2013           60      34392     34382         100.0         25.15
+       2014           36     162570    162570         100.0         13.73
+       2014           60      73059     60533          82.9         31.14
+       2015           36     283173    283026          99.9         14.89
+       2015           60     137922     92520          67.1         36.39
+       2016           36     323495    232361          71.8         19.85
+       2016           60     110912     60744          54.8         36.43
+       2017           36     320419    128551          40.1         20.02
+       2017           60     123160     40770          33.1         32.95
+       2018           36     344671     41272          12.0         13.25
+       2018           60     150571     15046          10.0         22.64
+
+Q2 36-month loans only (loans_model)
+SELECT issue_year, count(*) AS loans, round(100 * avg(default_flag), 2) AS default_rate
+FROM loans_model WHERE term_months = 36 AND issue_year BETWEEN 2013 AND 2016 GROUP BY 1 ORDER BY 1;
+
+ issue_year  loans  default_rate
+       2013 100422         12.33
+       2014 162570         13.73
+       2015 283026         14.89
+       2016 232361         19.85
+
+Conclusion
+Verdict: both explanations are supported. These two queries cannot say how much of the gap each one causes.
+
+1. Riskier loans over time: 36-month default rates, in years that are essentially fully
+   labelled, rose 12.33% (2013), 13.73% (2014), 14.89% (2015).
+2. Exclusion of running loans: 36-month 2016 is only 71.8% labelled and its rate jumps to
+   19.85%, a rise of 4.96 points against 1.16 to 1.40 in earlier years. Loans that finish
+   early are not a fair sample, so part of this jump is likely distortion.
+
+Limits
+- If none of the unfinished 36-month 2016 loans defaulted, the final rate would be about
+  14.3%, below 2015. So these data do not show how much riskier 2016 was, if at all.
+- 60-month loans are only partly labelled from 2014 on (82.9%, 67.1%, 54.8%), so their
+  rates are not comparable across years.
+- 2018 (about 10-12% labelled) shows lower rates than 2017: the direction of the
+  distortion is not the same at every loan age.
+
+No model change was made.

@@ -1,0 +1,153 @@
+{
+ "run_id": "run-20261212T101800Z-319fcb",
+ "source": "live",
+ "written": "2026-12-12T10:18:18+00:00",
+ "items": {
+  "gpolicy-20261212T101804Z-4d9112": {
+   "tool": "gpolicy",
+   "ok": true,
+   "inputs": {
+    "question": "year-over-year change in portfolio measure by issue year must be explained or commented on in report",
+    "k": 5
+   },
+   "result": {
+    "sections": [
+     {
+      "source_id": "reporting_standards.md#6",
+      "citation": "reporting_standards.md §6",
+      "document": "reporting_standards.md",
+      "section": 6,
+      "heading": "Material changes",
+      "effective_date": "1 December 2026",
+      "version": "1",
+      "text": "6.1 A change of more than **10%** in a portfolio measure from one issue year to the next must be explained in the report.",
+      "flagged": false,
+      "score": 0.6784
+     },
+     {
+      "source_id": "portfolio_limits.md#5",
+      "citation": "portfolio_limits.md §5",
+      "document": "portfolio_limits.md",
+      "section": 5,
+      "heading": "Early warning and breaches",
+      "effective_date": "1 December 2026",
+      "version": "1",
+      "text": "5.1 A portfolio measure that reaches **90%** of its limit is reported as an early warning.\n\n5.2 A breach must be reported to the credit risk committee within **5 business days**.",
+      "flagged": false,
+      "score": 0.3674
+     },
+     {
+      "source_id": "portfolio_limits.md#1",
+      "citation": "portfolio_limits.md §1",
+      "document": "portfolio_limits.md",
+      "section": 1,
+      "heading": "How limits are measured",
+      "effective_date": "1 December 2026",
+      "version": "1",
+      "text": "1.1 Each limit is a share of the total loan amount issued in one calendar year.",
+      "flagged": false,
+      "score": 0.3659
+     },
+     {
+      "source_id": "model_governance.md#1",
+      "citation": "model_governance.md §1",
+      "document": "model_governance.md",
+      "section": 1,
+      "heading": "Scope",
+      "effective_date": "1 December 2026",
+      "version": "1",
+      "text": "This policy sets when the credit risk model must be revalidated and who may change it.",
+      "flagged": false,
+      "score": 0.318
+     },
+     {
+      "source_id": "data_privacy_policy.md#3",
+      "citation": "data_privacy_policy.md §3",
+      "document": "data_privacy_policy.md",
+      "section": 3,
+      "heading": "State of residence",
+      "effective_date": "1 December 2026",
+      "version": "1",
+      "text": "3.1 State of residence may be used in portfolio summaries. It must not be used as an input to a credit model.",
+      "flagged": false,
+      "score": 0.3123
+     }
+    ],
+    "withheld": []
+   }
+  },
+  "gpolicy-20261212T101804Z-ca5b99": {
+   "tool": "gpolicy",
+   "ok": true,
+   "inputs": {
+    "question": "vintage cohort period-over-period variance threshold requiring commentary, percentage points, exceptions",
+    "k": 5
+   },
+   "result": {
+    "sections": [
+     {
+      "source_id": "reporting_standards.md#6",
+      "citation": "reporting_standards.md §6",
+      "document": "reporting_standards.md",
+      "section": 6,
+      "heading": "Material changes",
+      "effective_date": "1 December 2026",
+      "version": "1",
+      "text": "6.1 A change of more than **10%** in a portfolio measure from one issue year to the next must be explained in the report.",
+      "flagged": false,
+      "score": 0.3411
+     },
+     {
+      "source_id": "credit_policy.md#1",
+      "citation": "credit_policy.md §1",
+      "document": "credit_policy.md",
+      "section": 1,
+      "heading": "Scope",
+      "effective_date": "1 December 2026",
+      "version": "1",
+      "text": "This policy sets the eligibility thresholds for new unsecured personal loans.",
+      "flagged": false,
+      "score": 0.2803
+     },
+     {
+      "source_id": "portfolio_limits.md#5",
+      "citation": "portfolio_limits.md §5",
+      "document": "portfolio_limits.md",
+      "section": 5,
+      "heading": "Early warning and breaches",
+      "effective_date": "1 December 2026",
+      "version": "1",
+      "text": "5.1 A portfolio measure that reaches **90%** of its limit is reported as an early warning.\n\n5.2 A breach must be reported to the credit risk committee within **5 business days**.",
+      "flagged": false,
+      "score": 0.2748
+     },
+     {
+      "source_id": "reporting_standards.md#3",
+      "citation": "reporting_standards.md §3",
+      "document": "reporting_standards.md",
+      "section": 3,
+      "heading": "Recent loans",
+      "effective_date": "1 December 2026",
+      "version": "1",
+      "text": "3.1 A default rate or other outcome rate computed from finished loans (based on loan_status), for loans issued from 2016 to 2018, must state that many of these loans had not finished when the data ends, so finished loans are not a fair sample of those years. This does not apply to origination amounts, portfolio shares, or the 24-month default label for loans with a complete 24-month window.",
+      "flagged": false,
+      "score": 0.2418
+     },
+     {
+      "source_id": "portfolio_limits.md#1",
+      "citation": "portfolio_limits.md §1",
+      "document": "portfolio_limits.md",
+      "section": 1,
+      "heading": "How limits are measured",
+      "effective_date": "1 December 2026",
+      "version": "1",
+      "text": "1.1 Each limit is a share of the total loan amount issued in one calendar year.",
+      "flagged": false,
+      "score": 0.238
+     }
+    ],
+    "withheld": []
+   }
+  }
+ }
+}

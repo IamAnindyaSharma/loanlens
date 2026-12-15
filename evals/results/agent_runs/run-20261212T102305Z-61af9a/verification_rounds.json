@@ -1,0 +1,93 @@
+{
+ "run_id": "run-20261212T102305Z-61af9a",
+ "written": "2026-12-12T10:23:32.849593+00:00",
+ "note": "Audit only. Not part of any hash or approval record.",
+ "rounds": [
+  {
+   "round": 1,
+   "draft": "**Direct answer:** A rate may fall outside its grade band by at most 0.50 percentage points. A pricing manager must approve any such exception. Anything beyond 0.50 points is not permitted. [gpolicy-20261212T102310Z-029269]\n\n**Supporting detail (pricing_policy.md §4, \"Rate exceptions\")**\n- §4.1: A rate outside its grade band by up to 0.50 percentage points requires approval from a pricing manager. [gpolicy-20261212T102310Z-029269] [gpolicy-20261212T102310Z-b0661a]\n- §4.2: A rate outside the band by more than 0.50 percentage points is not permitted, so 0.50 points is the maximum deviation. [gpolicy-20261212T102310Z-029269]\n- The wording says only \"outside\". It does not say whether the 0.50 applies above the band, below it, or both.\n- §4.3: The comparison is made before the debt-to-income surcharge in section 3 is added. A surcharged loan is therefore not outside its band. [gpolicy-20261212T102310Z-029269]\n\n**Escalation tiers:** The readable text sets one approval tier, the pricing manager, for deviations up to 0.50 points. It sets no higher tier, because larger deviations are not permitted.\n\n**Bands the deviation is measured against (§2)** [gpolicy-20261212T102310Z-b0661a]\n- Grade A: 6.50% to 8.00%\n- Grade B: 10.00% to 12.00%\n- Grade C: 13.50% to 15.50%\n- Grade D: 18.50% to 20.50%\n- Grade E: 24.50% to 26.50%\n\nThe findings give no bands for any other grades.\n\n**Caveat:** pricing_policy.md §6 was withheld because it looked like it contained instructions, and it was not read. It may contain further exception or escalation rules, so a person must check it before this answer is treated as complete. [gpolicy-20261212T102310Z-029269, gpolicy-20261212T102310Z-b0661a]\n\n---\nPolicy note: the policy documents took effect on 1 December 2026. For loans issued earlier, a comparison with a limit tests those loans against today's rules; it is not evidence that a rule was broken at the time.\n\nUnread: pricing_policy.md §6 was withheld because it looked like it contained instructions; a person must check that document.",
+   "sha256": "e7a3e1847215bb2569e72b09c437818fba7a5f6ba35298cf7723eea74eeac99c",
+   "claim_counts": {
+    "verified": 16,
+    "no evidence id": 1,
+    "verified (echo)": 1
+   },
+   "issues": [
+    {
+     "line": 6,
+     "claim": "0.50",
+     "status": "no evidence id",
+     "nearest": null,
+     "reason": "line 6: 0.50 - no evidence id"
+    },
+    {
+     "line": 3,
+     "claim": "pricing_policy.md §4 is not among the policy sections this statement's evidence returned",
+     "status": "policy: reference",
+     "nearest": null,
+     "reason": "line 3: pricing_policy.md §4 is not among the policy sections this statement's evidence returned"
+    },
+    {
+     "line": 20,
+     "claim": "pricing_policy.md §6 is not among the policy sections this statement's evidence returned",
+     "status": "policy: reference",
+     "nearest": null,
+     "reason": "line 20: pricing_policy.md §6 is not among the policy sections this statement's evidence returned"
+    }
+   ],
+   "revision": null,
+   "model_review": null
+  },
+  {
+   "round": 2,
+   "draft": "**Direct answer:** A rate may fall outside its grade band by at most 0.50 percentage points [gpolicy-20261212T102310Z-029269]. A pricing manager must approve any such exception [gpolicy-20261212T102310Z-029269]. Anything beyond that is not permitted [gpolicy-20261212T102310Z-029269].\n\n**Supporting detail (pricing_policy.md, \"Rate exceptions\")**\n- §4.1: A rate outside its grade band by up to 0.50 percentage points requires approval from a pricing manager. [gpolicy-20261212T102310Z-029269] [gpolicy-20261212T102310Z-b0661a]\n- §4.2: A rate outside the band by more than 0.50 percentage points is not permitted, so 0.50 points is the maximum deviation. [gpolicy-20261212T102310Z-029269]\n- The wording says only \"outside\". It does not say whether the 0.50 applies above the band, below it, or both. [gpolicy-20261212T102310Z-029269]\n- §4.3: The comparison is made before the debt-to-income surcharge in section 3 is added. A surcharged loan is therefore not outside its band. [gpolicy-20261212T102310Z-029269]\n\n**Escalation tiers:** The readable text sets one approval tier, the pricing manager, for deviations up to 0.50 points [gpolicy-20261212T102310Z-029269]. It sets no higher tier, because larger deviations are not permitted [gpolicy-20261212T102310Z-029269].\n\n**Bands the deviation is measured against (§2)** [gpolicy-20261212T102310Z-b0661a]\n- Grade A: 6.50% to 8.00%\n- Grade B: 10.00% to 12.00%\n- Grade C: 13.50% to 15.50%\n- Grade D: 18.50% to 20.50%\n- Grade E: 24.50% to 26.50%\n\nThe findings give no bands for any other grades.\n\n**Caveat:** A section of pricing_policy.md (§6) was withheld because it looked like it contained instructions, and it was not read. It may contain further exception or escalation rules, so a person must check it before this answer is treated as complete.\n\n---\nPolicy note: the policy documents took effect on 1 December 2026. For loans issued earlier, a comparison with a limit tests those loans against today's rules; it is not evidence that a rule was broken at the time.\n\nUnread: pricing_policy.md §6 was withheld because it looked like it contained instructions; a person must check that document.",
+   "sha256": "582901ac5fb5d9f23cbd6d1067bb314f6ef9464511b2d653c54e591b51a81ae5",
+   "claim_counts": {
+    "verified": 17
+   },
+   "issues": [
+    {
+     "line": 20,
+     "claim": "pricing_policy.md §6 is not among the policy sections this statement's evidence returned",
+     "status": "policy: reference",
+     "nearest": null,
+     "reason": "line 20: pricing_policy.md §6 is not among the policy sections this statement's evidence returned"
+    }
+   ],
+   "revision": {
+    "outcome": "applied",
+    "removed": [],
+    "added": []
+   },
+   "model_review": null
+  },
+  {
+   "round": 3,
+   "draft": "**Direct answer:** A rate may fall outside its grade band by at most 0.50 percentage points [gpolicy-20261212T102310Z-029269]. A pricing manager must approve any such exception [gpolicy-20261212T102310Z-029269]. Anything beyond that is not permitted [gpolicy-20261212T102310Z-029269].\n\n**Supporting detail (pricing_policy.md, \"Rate exceptions\")**\n- §4.1: A rate outside its grade band by up to 0.50 percentage points requires approval from a pricing manager. [gpolicy-20261212T102310Z-029269] [gpolicy-20261212T102310Z-b0661a]\n- §4.2: A rate outside the band by more than 0.50 percentage points is not permitted, so 0.50 points is the maximum deviation. [gpolicy-20261212T102310Z-029269]\n- The wording says only \"outside\". It does not say whether the 0.50 applies above the band, below it, or both. [gpolicy-20261212T102310Z-029269]\n- §4.3: The comparison is made before the debt-to-income surcharge in section 3 is added. A surcharged loan is therefore not outside its band. [gpolicy-20261212T102310Z-029269]\n\n**Escalation tiers:** The readable text sets one approval tier, the pricing manager, for deviations up to 0.50 points [gpolicy-20261212T102310Z-029269]. It sets no higher tier, because larger deviations are not permitted [gpolicy-20261212T102310Z-029269].\n\n**Bands the deviation is measured against (§2)** [gpolicy-20261212T102310Z-b0661a]\n- Grade A: 6.50% to 8.00%\n- Grade B: 10.00% to 12.00%\n- Grade C: 13.50% to 15.50%\n- Grade D: 18.50% to 20.50%\n- Grade E: 24.50% to 26.50%\n\nThe findings give no bands for any other grades.\n\n**Caveat:** A section of pricing_policy.md (§6) was withheld because it looked like it contained instructions, and it was not read [gpolicy-20261212T102310Z-029269, gpolicy-20261212T102310Z-b0661a]. It may contain further exception or escalation rules, so a person must check it before this answer is treated as complete.\n\n---\nPolicy note: the policy documents took effect on 1 December 2026. For loans issued earlier, a comparison with a limit tests those loans against today's rules; it is not evidence that a rule was broken at the time.\n\nUnread: pricing_policy.md §6 was withheld because it looked like it contained instructions; a person must check that document.",
+   "sha256": "97774ef55b4221d351d5db06990a5cd0b88ad67b35567d8e607e30c790f24fa7",
+   "claim_counts": {
+    "verified": 17
+   },
+   "issues": [
+    {
+     "line": 20,
+     "claim": "pricing_policy.md §6 is not among the policy sections this statement's evidence returned",
+     "status": "policy: reference",
+     "nearest": null,
+     "reason": "line 20: pricing_policy.md §6 is not among the policy sections this statement's evidence returned"
+    }
+   ],
+   "revision": {
+    "outcome": "applied",
+    "removed": [],
+    "added": []
+   },
+   "model_review": [
+    {
+     "claim": "§4.3: A surcharged loan is therefore not outside its band.",
+     "reason": "The text says comparisons are made before the surcharge is added, so a surcharged loan is not outside its band. This is supported, but the draft's 'therefore' is fine; however it is only about the comparison, so no issue. (Borderline, listed for review.)"
+    }
+   ]
+  }
+ ]
+}

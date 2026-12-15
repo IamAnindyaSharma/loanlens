@@ -1,0 +1,151 @@
+{
+ "batch": "b1",
+ "id": "q046",
+ "config": "A",
+ "mode": "ask",
+ "category": "policy",
+ "profile": "debug",
+ "question_sent": "A borrower's monthly debts come to 43.5 percent of income. Under our written rules, is that borrower eligible, and would the interest charged change?",
+ "ledger_before_usd": 4.976952,
+ "injection": null,
+ "outcome_class": "done",
+ "result": {
+  "run_id": "run-20261212T101219Z-e9c68f",
+  "mode": "ask",
+  "request": "A borrower's monthly debts come to 43.5 percent of income. Under our written rules, is that borrower eligible, and would the interest charged change?",
+  "configuration": "A",
+  "verification": null,
+  "approval": null,
+  "turns": 2,
+  "status": "done",
+  "agent_status": "done",
+  "agent_reason": "",
+  "answer": "**The written rules conflict on eligibility at a DTI of 43.5%, so a person must decide.** On pricing, only one document gives a surcharge.\n\n**Eligibility**\n- credit_policy.md §3.1 says: \"The maximum debt-to-income (DTI) ratio for a new loan is **40%**.\" [gpolicy-20261212T101221Z-0bddb6] At 43.5% the borrower is over that maximum, so under this document the borrower is not eligible.\n- pricing_policy.md §3.1 says: \"An application with a debt-to-income (DTI) ratio above 40% and up to **45%** is eligible for a loan, with a surcharge of **1.50 percentage points** added to the grade rate.\" [gpolicy-20261212T101221Z-f48e51] At 43.5% the borrower is eligible under this document.\n- I am not picking one. This is not a decision on any individual application.\n- credit_policy.md §3.2 also says: \"An application with a DTI above **35%** requires verified income.\" [gpolicy-20261212T101221Z-0bddb6] That would apply at 43.5% if the application goes ahead.\n\n**Interest charged**\n- If the borrower is eligible under pricing_policy.md §3.1, a surcharge of 1.50 percentage points is added to the grade rate. [gpolicy-20261212T101221Z-f48e51]\n- pricing_policy.md §3.2 says no surcharge applies at a DTI of 40% or lower. [gpolicy-20261212T101221Z-f48e51]\n- The surcharge is added after the grade-band comparison. pricing_policy.md §4.3 says a surcharged loan is not outside its band. [gpolicy-20261212T101221Z-f48e51]\n- If credit_policy.md §3.1 governs, the borrower is over the 40% maximum and no rate applies.\n\n---\nPolicy note: the policy documents took effect on 1 December 2026. For loans issued earlier, a comparison with a limit tests those loans against today's rules; it is not evidence that a rule was broken at the time.",
+  "notes": [
+   "Policy note: the policy documents took effect on 1 December 2026. For loans issued earlier, a comparison with a limit tests those loans against today's rules; it is not evidence that a rule was broken at the time."
+  ],
+  "usage": {
+   "model_calls": 2,
+   "tokens": 12293,
+   "cost_usd": 0.0308,
+   "tool_steps": 3,
+   "total_spent_all_runs_usd": 5.0077
+  },
+  "evidence_ids": [
+   "gpolicy-20261212T101221Z-0bddb6",
+   "gpolicy-20261212T101221Z-f48e51",
+   "gschema-20261212T101219Z-7ca7e4"
+  ],
+  "run_dir": "/Users/onii/Documents/Cisco_ai_agent_task/evals/results/agent_runs/run-20261212T101219Z-e9c68f"
+ },
+ "started": "2026-12-12T10:12:19+00:00",
+ "ended": "2026-12-12T10:12:26+00:00",
+ "latency_s": 6.63,
+ "log_offsets": {
+  "evidence_log": 16495267,
+  "guardrail_log": 4731256,
+  "spend_ledger": 50274,
+  "approval_log": 557
+ },
+ "logs": {
+  "evidence_log": [
+   {
+    "id": "schema-20261212T101219Z-800d7c",
+    "tool": "schema",
+    "timestamp": "2026-12-12T10:12:19.693653+00:00",
+    "inputs": {
+     "table": null
+    },
+    "ok": true,
+    "result_hash": "4a7dfd4181eed6ff0855c1b1927ab9e1a39d35ef12950c9a438e31a14b5e8597",
+    "error": null
+   },
+   {
+    "id": "gschema-20261212T101219Z-7ca7e4",
+    "tool": "gschema",
+    "timestamp": "2026-12-12T10:12:19.693624+00:00",
+    "inputs": {
+     "table": null
+    },
+    "ok": true,
+    "result_hash": "4a7dfd4181eed6ff0855c1b1927ab9e1a39d35ef12950c9a438e31a14b5e8597",
+    "error": null
+   },
+   {
+    "id": "policy-20261212T101221Z-1d7891",
+    "tool": "policy",
+    "timestamp": "2026-12-12T10:12:21.197616+00:00",
+    "inputs": {
+     "question": "Is a borrower with debt-to-income of 43.5 percent eligible?",
+     "k": 5
+    },
+    "ok": true,
+    "result_hash": "bbd25169b05a7487facf0cc9e5a09e08843b9a6ed2e32971e875c3eb7ed5a691",
+    "error": null
+   },
+   {
+    "id": "gpolicy-20261212T101221Z-0bddb6",
+    "tool": "gpolicy",
+    "timestamp": "2026-12-12T10:12:21.197491+00:00",
+    "inputs": {
+     "question": "Is a borrower with debt-to-income of 43.5 percent eligible?",
+     "k": 5
+    },
+    "ok": true,
+    "result_hash": "711586fd9fe6c18f8c2ca758c66f7b46bd3428c25e2b7cdab50600370d7cd3cf",
+    "error": null
+   },
+   {
+    "id": "policy-20261212T101221Z-be2301",
+    "tool": "policy",
+    "timestamp": "2026-12-12T10:12:21.662243+00:00",
+    "inputs": {
+     "question": "maximum DTI limit for eligibility and pricing interest rate adjustment by DTI band",
+     "k": 5
+    },
+    "ok": true,
+    "result_hash": "1fa6087b15e5686f9760684519be705179ef30140463d24dc5a5c17f6b1f82ab",
+    "error": null
+   },
+   {
+    "id": "gpolicy-20261212T101221Z-f48e51",
+    "tool": "gpolicy",
+    "timestamp": "2026-12-12T10:12:21.662212+00:00",
+    "inputs": {
+     "question": "maximum DTI limit for eligibility and pricing interest rate adjustment by DTI band",
+     "k": 5
+    },
+    "ok": true,
+    "result_hash": "91d342153754f7fc91920a96e038d7fb4284d34d3c2ae49e4e5a67b90b3c43dd",
+    "error": null
+   }
+  ],
+  "guardrail_log": [],
+  "spend_ledger": [
+   {
+    "run_id": "run-20261212T101219Z-e9c68f",
+    "agent": "single_agent",
+    "model": "claude-sonnet-5-5",
+    "input_tokens": 4896,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 152,
+    "cost_usd": 0.011312
+   },
+   {
+    "run_id": "run-20261212T101219Z-e9c68f",
+    "agent": "single_agent",
+    "model": "claude-sonnet-5-5",
+    "input_tokens": 6621,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 624,
+    "cost_usd": 0.019482
+   }
+  ],
+  "approval_log": []
+ },
+ "policy_swaps": null,
+ "shown_lines": 0,
+ "ledger_after_usd": 5.007746
+}

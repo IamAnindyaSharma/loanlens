@@ -1,0 +1,16 @@
+{
+  "run_id": "run-20261210T160809Z-9d0e73",
+  "mode": "ask",
+  "request": "Which loan grades had the highest charge-off rate among 2015 originations, and does any grade breach our policy limit?",
+  "status": "failed",
+  "reason": "TypeError: \"Could not resolve authentication method. Expected one of api_key, auth_token, or credentials to be set. Or for the `Authorization` header to be explicitly omitted\"",
+  "usage": {
+    "model_calls": 0,
+    "tokens": 0,
+    "cost_usd": 0.0,
+    "tool_steps": 0,
+    "total_spent_all_runs_usd": 0.0
+  },
+  "evidence_ids": [],
+  "run_dir": "/Users/onii/Documents/Cisco_ai_agent_task/reports/agent_runs/run-20261210T160809Z-9d0e73"
+}

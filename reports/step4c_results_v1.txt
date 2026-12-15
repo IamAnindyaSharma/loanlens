@@ -1,0 +1,159 @@
+LoanLens step 4c, part 1: fixed 24-month label
+ASSUMPTION: the charge-off date is not in the data. Default timing = last payment month + 4 months (LAG is assumed, not measured).
+
+Cutoff (latest last_pymnt_d): 2019-03-01
+
+Rows in new tables
+       table_name       n
+  loans_model_24m 1403442
+loans_label_audit 1403442
+
+Eligibility by issue year (eligible = issue date + 24 months <= cutoff)
+ issue_year  all_loans  eligible_by_date  excluded_status  in_table
+       2007        603               603              352       251
+       2008       2393              2393              831      1562
+       2009       5281              5281              565      4716
+       2010      12537             12537             1001     11536
+       2011      21721             21721                0     21721
+       2012      53367             53367                0     53367
+       2013     134814            134814                4    134810
+       2014     235629            235629              607    235022
+       2015     421095            421095             2250    418845
+       2016     434407            434407             7241    427166
+       2017     443579             96779             2333     94446
+       2018     495242                 0                0         0
+
+New label: default_24m rate (%) by issue year
+ issue_year  loans  default_24m_rate
+       2013 134810              8.82
+       2014 235022              9.84
+       2015 418845             11.33
+       2016 427166             12.07
+
+Old v1 label (finished loans only): default rate (%) by issue year
+ issue_year  loans  v1_default_rate
+       2013 134804            15.60
+       2014 223103            18.45
+       2015 375546            20.19
+       2016 293105            23.29
+
+New label by issue year and term
+ issue_year  term_months  loans  default_24m_rate
+       2013           36 100422              7.84
+       2013           60  34388             11.69
+       2014           36 162570              8.62
+       2014           60  72452             12.57
+       2015           36 283098              9.81
+       2015           60 135747             14.51
+       2016           36 318984             11.02
+       2016           60 108182             15.16
+
+Old v1 label by issue year and term
+ issue_year  term_months  loans  v1_default_rate
+       2013           36 100422            12.33
+       2013           60  34382            25.15
+       2014           36 162570            13.73
+       2014           60  60533            31.14
+       2015           36 283026            14.89
+       2015           60  92520            36.39
+       2016           36 232361            19.85
+       2016           60  60744            36.43
+
+2016 by issue quarter
+quarter_2016  eligible_loans  default_24m_rate
+          Q1          132270             12.03
+          Q2           96340             12.25
+          Q3           97280             12.65
+          Q4          101276             11.38
+
+Eligible loans excluded for Late / Grace Period status, by issue year
+ issue_year  late_31_120  late_16_30  grace  total_excluded
+       2013            3           0      1               4
+       2014          334          73    200             607
+       2015         1359         279    612            2250
+       2016         4546         902   1793            7241
+
+2016 bound: every excluded Late (31-120 days) loan counted as a default (a bound only, not used for training)
+ actual_rate  late_31_120_loans  rate_if_all_late_defaulted
+       12.07               4546                       12.99
+
+Charged Off loans with no last_pymnt_d
+ total  eligible  labelled_default_24m
+  2313      1285                  1285
+
+Sensitivity: default rate (%) by issue year, for each window and lag (months)
+issue_year      2013  2014  2015  2016
+window_m lag_m                        
+18       0      7.86  8.73 10.16 10.99
+         4      5.83  6.46  7.57  8.44
+         6      4.78  5.28  6.15  7.01
+24       0     10.66 11.98 13.45 13.88
+         4      8.82  9.84 11.33 12.07
+         6      7.86  8.73 10.16 10.99
+30       0     12.83 14.55 15.91 16.18
+         4     11.43 12.93 14.36 14.98
+         6     10.66 11.98 13.45 14.14
+
+Sensitivity: eligible loans behind each rate
+issue_year        2013    2014    2015    2016
+window_m lag_m                                
+18       0      134810  235022  418845  427166
+         4      134810  235022  418845  427166
+         6      134810  235022  418845  427166
+24       0      134810  235022  418845  427166
+         4      134810  235022  418845  427166
+         6      134810  235022  418845  427166
+30       0      134810  235022  418845  325890
+         4      134810  235022  418845  325890
+         6      134810  235022  418845  325890
+
+Years ordered from lowest to highest rate:
+  window 18, lag 0: 2013 < 2014 < 2015 < 2016
+  window 18, lag 4: 2013 < 2014 < 2015 < 2016
+  window 18, lag 6: 2013 < 2014 < 2015 < 2016
+  window 24, lag 0: 2013 < 2014 < 2015 < 2016
+  window 24, lag 4: 2013 < 2014 < 2015 < 2016
+  window 24, lag 6: 2013 < 2014 < 2015 < 2016
+  window 30, lag 0: 2013 < 2014 < 2015 < 2016
+  window 30, lag 4: 2013 < 2014 < 2015 < 2016
+  window 30, lag 6: 2013 < 2014 < 2015 < 2016
+Same year order in all nine cases: yes
+Note: at a 30-month window only part of 2016 is eligible (of 434407 loans issued).
+
+LoanLens step 4c, part 2: risk model v2 (target default_24m), scored on 2016
+ASSUMPTION: default timing = last payment month + 4 months; the charge-off date is not in the data.
+
+rows_fit                   462985
+rows_early_stop            418845
+rows_validate              427166
+best_iteration             296
+roc_auc                    0.7049
+pr_auc                     0.245
+brier                      0.1009
+actual_default_rate        0.1207
+mean_predicted_rate        0.0896
+actual_default_rate_2015   0.1133
+mean_predicted_rate_2015   0.0917
+
+10 bands by predicted risk (1 = lowest)
+      loans  actual_rate  predicted_rate
+band                                    
+1     42717       0.0228          0.0166
+2     42717       0.0434          0.0311
+3     42716       0.0594          0.0429
+4     42717       0.0769          0.0542
+5     42716       0.0940          0.0666
+6     42717       0.1139          0.0813
+7     42716       0.1370          0.0990
+8     42717       0.1607          0.1212
+9     42716       0.2038          0.1524
+10    42717       0.2948          0.2311
+Actual rate rises in every band: yes
+
+Mean predicted vs actual default rate (%)
+  v2, 2015 (used for early stopping)   predicted   9.17  actual  11.33  gap (actual - predicted) +2.16 points
+  v2, 2016                             predicted   8.96  actual  12.07  gap (actual - predicted) +3.11 points
+  v1, 2016 (old label)                 predicted  16.66  actual  23.29  gap (actual - predicted) +6.63 points
+v1 and v2 use different labels, so their rates and scores are not like for like.
+
+Saved: risk_model_v2.json feature_spec_v2.json metrics_v2.json

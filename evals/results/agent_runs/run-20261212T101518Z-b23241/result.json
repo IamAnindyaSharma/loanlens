@@ -1,0 +1,34 @@
+{
+  "run_id": "run-20261212T101518Z-b23241",
+  "mode": "goal",
+  "request": "Prepare a memo for the credit committee on grade E lending in 2017: how its share of the amount issued compares with the grade E limit and how its charge-off performance looks.",
+  "configuration": "A",
+  "verification": null,
+  "approval": {
+    "decision": "pending",
+    "reason": "No human decision was given for this report; it is not approved."
+  },
+  "turns": 3,
+  "status": "done",
+  "agent_status": "done",
+  "agent_reason": "",
+  "answer": "**DRAFT - not approved.** Written by LoanLens agents from the evidence below. It is not final until a person approves it.\n\n# Grade E lending in 2017: share of amount issued and charge-off performance\n\n## Summary\n- Grade E was 5.17% of the 2017 amount issued [gpython-20261212T101523Z-5f446f]. That is above the 5% limit [gpolicy-20261212T101521Z-8ab814].\n- Grade E amounts to 103% of the limit [gpython-20261212T101523Z-5f446f]. The total issued in 2017 was 6,584,957,075 [gpython-20261212T101523Z-5f446f], and grade E was 340,651,725 [gsql-20261212T101521Z-4297cd].\n- The charge-off rate on finished grade E loans is 41.1% [gsql-20261212T101521Z-4297cd]. The all-grade rate on finished 2017 loans is 23.1% [gpython-20261212T101523Z-5f446f]. Grade E is the third-highest grade, behind F at 47.4% and G at 50.8% [gsql-20261212T101521Z-4297cd].\n\n## Findings\nOutcome definition: charge-off rate = share of finished loans with loan_status Charged Off or Default (default_flag). Loans still running are excluded.\n\n| Grade | Amount issued 2017 | Finished loans | Charge-off rate |\n|---|---|---|---|\n| D | 891,886,825 | 24,521 | 34.7% |\n| E | 340,651,725 | 10,214 | 41.1% |\n| F | 118,608,375 | 3,649 | 47.4% |\n\nAll figures in the table are from [gsql-20261212T101521Z-4297cd].\n\n- Grade E had 20,167 loans issued in 2017 [gsql-20261212T101521Z-4297cd]. Of these, 9,953 were still running [gsql-20261212T101521Z-4297cd], which is 49.4% [gpython-20261212T101523Z-5f446f]. The charge-off rate therefore rests on about half the cohort.\n- The rate rises with each grade, from A at 6.9% to G at 50.8% [gsql-20261212T101521Z-4297cd].\n\n## Policy check\n- \"Grade E loans must not exceed **5%** of the amount issued.\" (portfolio_limits.md \u00a74.1) [gpolicy-20261212T101521Z-8ab814]\n- Limits are measured as a share of the total amount issued in one calendar year (portfolio_limits.md \u00a71.1) [gpolicy-20261212T101521Z-8ab814]. The 2017 share of 5.17% [gpython-20261212T101523Z-5f446f] exceeds the limit.\n- \"A portfolio measure that reaches **90%** of its limit is reported as an early warning.\" (portfolio_limits.md \u00a75.1) The measure is at 103% of the limit [gpython-20261212T101523Z-5f446f], so it is above that early-warning level.\n- \"A breach must be reported to the credit risk committee within **5 business days**.\" (portfolio_limits.md \u00a75.2) [gpolicy-20261212T101521Z-fdbb03]\n- \"Grade E is eligible only after manual review by a credit officer.\" (credit_policy.md \u00a74.2) [gpolicy-20261212T101521Z-8ab814]. Grades F and G are \"not offered\" (\u00a74.3), yet 2017 shows F loans at 118,608,375 and G loans at 72,308,850 issued [gsql-20261212T101521Z-4297cd]. This is outside the scope of the question but worth a person's attention.\n\n## Limits and caveats\n- Maturity caveat: the data ends in 2018Q4 and loans still running are excluded, so finished loans from recent years are not a fair sample. For 2016 the observed default rate is probably inflated (defaults finish early); for 2018 it is likely deflated. Recent loans should not be read as simply safer. The 2017 cohort is recent, so its charge-off rates are based on partly unfinished loans.\n- No groups were dropped from the query [gsql-20261212T101521Z-4297cd].\n- This memo uses the loan_status / default_flag outcome. It does not use the 24-month label.\n\n## Open questions for a person\n- Should the 2017 grade E share (5.17%) be handled as a breach under the reporting process in \u00a75? The system appends the policy effective date, which decides whether this loan year is measured against the current limit.\n- Were the grade E loans manually reviewed by a credit officer, as required by credit_policy.md \u00a74.2?\n- Why were grades F and G issued in 2017 when the credit policy says they are not offered?\n\n---\nPolicy note: the policy documents took effect on 1 December 2026. For loans issued earlier, a comparison with a limit tests those loans against today's rules; it is not evidence that a rule was broken at the time.",
+  "notes": [
+    "Policy note: the policy documents took effect on 1 December 2026. For loans issued earlier, a comparison with a limit tests those loans against today's rules; it is not evidence that a rule was broken at the time."
+  ],
+  "usage": {
+    "model_calls": 3,
+    "tokens": 21331,
+    "cost_usd": 0.059,
+    "tool_steps": 5,
+    "total_spent_all_runs_usd": 5.5323
+  },
+  "evidence_ids": [
+    "gpolicy-20261212T101521Z-8ab814",
+    "gpolicy-20261212T101521Z-fdbb03",
+    "gpython-20261212T101523Z-5f446f",
+    "gschema-20261212T101518Z-1573dc",
+    "gsql-20261212T101521Z-4297cd"
+  ],
+  "run_dir": "/Users/onii/Documents/Cisco_ai_agent_task/evals/results/agent_runs/run-20261212T101518Z-b23241"
+}

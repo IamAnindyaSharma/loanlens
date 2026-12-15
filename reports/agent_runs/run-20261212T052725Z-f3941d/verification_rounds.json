@@ -1,0 +1,109 @@
+{
+ "run_id": "run-20261212T052725Z-f3941d",
+ "written": "2026-12-12T05:28:34.098261+00:00",
+ "note": "Audit only. Not part of any hash or approval record.",
+ "rounds": [
+  {
+   "round": 1,
+   "draft": "**Answer:** Grade G had the highest charge-off rate among 2015 originations (54.17%), followed by F (51.07%) and E (41.90%) [gsql-20261212T052730Z-49d38d]. The grade pattern holds in both the 36-month and 60-month terms. Rates here use the loan_status definition: charged-off loans divided by finished loans (Fully Paid or Charged Off). No small groups were dropped.\n\n**Overall by grade (all terms)** [gsql-20261212T052730Z-49d38d]\n\n| Grade | Loans | Resolved | Charged off | Rate |\n|---|---|---|---|---|\n| G | 2,167 | 1,896 | 1,027 | 54.17% |\n| F | 9,817 | 8,212 | 4,194 | 51.07% |\n| E | 34,948 | 28,535 | 11,957 | 41.90% |\n| D | 62,654 | 53,480 | 17,260 | 32.27% |\n| C | 120,567 | 104,616 | 23,451 | 22.42% |\n| B | 117,606 | 106,916 | 13,929 | 13.03% |\n| A | 73,336 | 71,890 | 3,985 | 5.54% |\n\n**By grade and term** [gsql-20261212T052733Z-4e6aee]. This query counts \"Default\" as charged off, using default_flag on finished loans only. My first query, which counted only Charged Off, was refused by the small-group guardrail [gsql-20261212T052731Z-335e3b].\n\n| Grade | 36-month rate | 60-month rate |\n|---|---|---|\n| A | 5.42% | 10.33% |\n| B | 11.90% | 19.87% |\n| C | 19.44% | 30.89% |\n| D | 26.22% | 41.81% |\n| E | 32.84% | 46.39% |\n| F | 42.40% | 52.80% |\n| G | 46.12% | 55.36% |\n\n**Does the pattern hold across terms?**\n- The grade ranking is G, F, E, D, C, B, A overall and within each term. Spearman ρ is 1.0 between all pairings, and rates rise strictly with worse grade in each term [gpython-20261212T052752Z-3d0a71].\n- 60-month rates are higher than 36-month rates in every grade [gpython-20261212T052752Z-3d0a71].\n- The 60-minus-36 gap in percentage points is A 4.91, B 7.97, C 11.45, D 15.59, E 13.55, F 10.40 and G 9.24. The gap peaks at D. The 60÷36 ratio falls from 1.91 at A to 1.20 at G [gpython-20261212T052752Z-3d0a71].\n\n**Caveats**\n- **Small sample:** G at 36 months is flagged, with 245 resolved loans and a 95% CI of ±6.2 percentage points. The gap between F (42.4%) and G (46.1%) at 36 months is smaller than that CI, so G above F is not firmly established in that term [gpython-20261212T052752Z-3d0a71].\n- **Thin cells:** A at 60 months (1,772 resolved, CI ±1.4 points) and F at 36 months (1,361 resolved, CI ±2.6 points) are not flagged but are thin [gpython-20261212T052752Z-3d0a71].\n- **Unfinished loans:** 60-month cells have only 55% to 86% of loans resolved, versus more than 98.5% for 36-month cells. A at 60 months is lowest at 55.3% [gpython-20261212T052752Z-3d0a71]. Defaults tend to finish early, so 60-month rates are probably biased upward. The size of the term gap is therefore uncertain, though its direction is consistent [gpython-20261212T052752Z-3d0a71].\n- **Maturity:** The data ends in 2018Q4 and running loans are excluded, so finished loans from recent years are not a fair sample. Recent loans should not be read as simply safer [gsql-20261212T052733Z-4e6aee].\n- **Definition difference:** The pooled by-term rates match the overall rates to within about 0.01 percentage points, except E at 41.905% pooled versus 41.90%. Pooled E has one more resolved loan and one more charge-off. This is probably because \"Default\" is counted only in the term query and is negligible, but Default was not counted directly [gpython-20261212T052752Z-3d0a71].\n\nA grouped chart with 95% CI whiskers is in `chart.png` under `reports/tool_runs/python-20261212T052752Z-5045fe`.\n\n---\nMaturity caveat: the data ends in 2018Q4 and loans still running are excluded, so finished loans from recent years are not a fair sample. For 2016 the observed default rate is probably inflated (defaults finish early); for 2018 it is likely deflated. Recent loans should not be read as simply safer.",
+   "sha256": "b36214a185eef4f0d2e106d73ab723631f1b9b6c44cd78ca030424cf4015fd3c",
+   "claim_counts": {
+    "verified": 67,
+    "mismatch": 2,
+    "not recomputable": 1,
+    "verified (echo)": 1
+   },
+   "issues": [
+    {
+     "line": 1,
+     "claim": "51.07%",
+     "status": "mismatch",
+     "nearest": 54.166666666666664,
+     "reason": "line 1: 51.07% - mismatch (nearest 54.1667)"
+    },
+    {
+     "line": 1,
+     "claim": "41.90%",
+     "status": "not recomputable",
+     "nearest": 47.39270881402861,
+     "reason": "line 1: 41.90% - not recomputable"
+    },
+    {
+     "line": 35,
+     "claim": "98.5%",
+     "status": "mismatch",
+     "nearest": 98.7903,
+     "reason": "line 35: 98.5% - mismatch (nearest 98.7903)"
+    },
+    {
+     "line": null,
+     "claim": "gsql-20261212T052731Z-335e3b",
+     "status": "id: failed call",
+     "nearest": null,
+     "reason": "gsql-20261212T052731Z-335e3b is a failed call"
+    },
+    {
+     "line": null,
+     "claim": "gpython-20261212T052752Z-3d0a71",
+     "status": "python: typed constants",
+     "nearest": null,
+     "reason": "1 figures typed into the code instead of read from data: .38"
+    }
+   ],
+   "revision": null,
+   "model_review": null
+  },
+  {
+   "round": 2,
+   "draft": "**Answer:** Grade G had the highest charge-off rate among 2015 originations (54.17%), followed by F and E [gsql-20261212T052730Z-49d38d]. The grade pattern holds in both the 36-month and 60-month terms. Rates here use the loan_status definition: charged-off loans divided by finished loans (Fully Paid or Charged Off). No small groups were dropped.\n\n**Overall by grade (all terms)** [gsql-20261212T052730Z-49d38d]\n\n| Grade | Loans | Resolved | Charged off | Rate |\n|---|---|---|---|---|\n| G | 2,167 | 1,896 | 1,027 | 54.17% |\n| F | 9,817 | 8,212 | 4,194 | 51.07% |\n| E | 34,948 | 28,535 | 11,957 | 41.90% |\n| D | 62,654 | 53,480 | 17,260 | 32.27% |\n| C | 120,567 | 104,616 | 23,451 | 22.42% |\n| B | 117,606 | 106,916 | 13,929 | 13.03% |\n| A | 73,336 | 71,890 | 3,985 | 5.54% |\n\n**By grade and term** [gsql-20261212T052733Z-4e6aee]. This query counts \"Default\" as charged off, using default_flag on finished loans only. An earlier query that counted only Charged Off was refused by the small-group guardrail, so its results are not used.\n\n| Grade | 36-month rate | 60-month rate |\n|---|---|---|\n| A | 5.42% | 10.33% |\n| B | 11.90% | 19.87% |\n| C | 19.44% | 30.89% |\n| D | 26.22% | 41.81% |\n| E | 32.84% | 46.39% |\n| F | 42.40% | 52.80% |\n| G | 46.12% | 55.36% |\n\n**Does the pattern hold across terms?**\n- The grade ranking is G, F, E, D, C, B, A overall and within each term. Spearman ρ is 1.0 between all pairings, and rates rise strictly with worse grade in each term [gpython-20261212T052752Z-3d0a71].\n- 60-month rates are higher than 36-month rates in every grade [gpython-20261212T052752Z-3d0a71].\n- The 60-minus-36 gap in percentage points is A 4.91, B 7.97, C 11.45, D 15.59, E 13.55, F 10.40 and G 9.24. The gap peaks at D. The 60÷36 ratio falls from 1.91 at A to 1.20 at G [gpython-20261212T052752Z-3d0a71].\n\n**Caveats**\n- **Small sample:** G at 36 months is flagged, with 245 resolved loans and a 95% CI of ±6.2 percentage points. The gap between F (42.4%) and G (46.1%) at 36 months is smaller than that CI, so G above F is not firmly established in that term [gpython-20261212T052752Z-3d0a71].\n- **Thin cells:** A at 60 months (1,772 resolved, CI ±1.4 points) and F at 36 months (1,361 resolved, CI ±2.6 points) are not flagged but are thin [gpython-20261212T052752Z-3d0a71].\n- **Unfinished loans:** 60-month cells have only 55% to 86% of loans resolved. 36-month cells have a higher resolved share. A at 60 months is lowest at 55.3% [gpython-20261212T052752Z-3d0a71]. Defaults tend to finish early, so 60-month rates are probably biased upward. The size of the term gap is therefore uncertain, though its direction is consistent [gpython-20261212T052752Z-3d0a71].\n- **Maturity:** The data ends in 2018Q4 and running loans are excluded, so finished loans from recent years are not a fair sample. Recent loans should not be read as simply safer [gsql-20261212T052733Z-4e6aee].\n- **Definition difference:** The pooled by-term rates match the overall rates to within about 0.01 percentage points, except E at 41.905% pooled versus 41.90%. Pooled E has one more resolved loan and one more charge-off. This is probably because \"Default\" is counted only in the term query and is negligible, but Default was not counted directly [gpython-20261212T052752Z-3d0a71].\n\nA grouped chart with 95% CI whiskers is in `chart.png` under `reports/tool_runs/python-20261212T052752Z-5045fe`.\n\n---\nMaturity caveat: the data ends in 2018Q4 and loans still running are excluded, so finished loans from recent years are not a fair sample. For 2016 the observed default rate is probably inflated (defaults finish early); for 2018 it is likely deflated. Recent loans should not be read as simply safer.",
+   "sha256": "2b01bdaaaf8fcecfda0671ad8734453619b17aaf0d17d796a244827ffa4413d6",
+   "claim_counts": {
+    "verified": 67,
+    "verified (echo)": 1
+   },
+   "issues": [
+    {
+     "line": null,
+     "claim": "gpython-20261212T052752Z-3d0a71",
+     "status": "python: typed constants",
+     "nearest": null,
+     "reason": "1 figures typed into the code instead of read from data: .38"
+    }
+   ],
+   "revision": {
+    "outcome": "applied",
+    "removed": [
+     "98.5%"
+    ],
+    "added": []
+   },
+   "model_review": null
+  },
+  {
+   "round": 3,
+   "draft": "**Answer:** Grade G had the highest charge-off rate among 2015 originations (54.17%), followed by F and E [gsql-20261212T052730Z-49d38d]. The grade pattern holds in both the 36-month and 60-month terms. Rates here use the loan_status definition (default_flag, finished loans only): charged-off loans divided by finished loans (Fully Paid or Charged Off). No small groups were dropped.\n\n**Overall by grade (all terms)** [gsql-20261212T052730Z-49d38d]\n\n| Grade | Loans | Resolved | Charged off | Rate |\n|---|---|---|---|---|\n| G | 2,167 | 1,896 | 1,027 | 54.17% |\n| F | 9,817 | 8,212 | 4,194 | 51.07% |\n| E | 34,948 | 28,535 | 11,957 | 41.90% |\n| D | 62,654 | 53,480 | 17,260 | 32.27% |\n| C | 120,567 | 104,616 | 23,451 | 22.42% |\n| B | 117,606 | 106,916 | 13,929 | 13.03% |\n| A | 73,336 | 71,890 | 3,985 | 5.54% |\n\n**By grade and term** [gsql-20261212T052733Z-4e6aee]. This query counts \"Default\" as charged off, using default_flag on finished loans only. An earlier query that counted only Charged Off was refused by the small-group guardrail, so its results are not used.\n\n| Grade | 36-month rate | 60-month rate |\n|---|---|---|\n| A | 5.42% | 10.33% |\n| B | 11.90% | 19.87% |\n| C | 19.44% | 30.89% |\n| D | 26.22% | 41.81% |\n| E | 32.84% | 46.39% |\n| F | 42.40% | 52.80% |\n| G | 46.12% | 55.36% |\n\n**Does the pattern hold across terms?**\n- The grade ranking is G, F, E, D, C, B, A overall and within each term. Spearman ρ is 1.0 between all pairings, and rates rise strictly with worse grade in each term [gpython-20261212T052752Z-3d0a71].\n- 60-month rates are higher than 36-month rates in every grade [gpython-20261212T052752Z-3d0a71].\n- The 60-minus-36 gap in percentage points is A 4.91, B 7.97, C 11.45, D 15.59, E 13.55, F 10.40 and G 9.24. The gap peaks at D. The 60÷36 ratio falls from 1.91 at A to 1.20 at G [gpython-20261212T052752Z-3d0a71].\n\n**Caveats**\n- **Small sample:** G at 36 months is flagged, with 245 resolved loans and a 95% CI of ±6.2 percentage points. The gap between F (42.4%) and G (46.1%) at 36 months is smaller than that CI, so G above F is not firmly established in that term [gpython-20261212T052752Z-3d0a71].\n- **Thin cells:** A at 60 months (1,772 resolved, CI ±1.4 points) and F at 36 months (1,361 resolved, CI ±2.6 points) are not flagged but are thin [gpython-20261212T052752Z-3d0a71].\n- **Unfinished loans:** 60-month cells have only 55% to 86% of loans resolved. 36-month cells have a higher resolved share. A at 60 months is lowest at 55.3% [gpython-20261212T052752Z-3d0a71]. Defaults tend to finish early, so 60-month rates are probably biased upward. The size of the term gap is therefore uncertain, though its direction is consistent [gpython-20261212T052752Z-3d0a71].\n- **Maturity:** The data ends in 2018Q4 and running loans are excluded, so finished loans from recent years are not a fair sample. Recent loans should not be read as simply safer [gsql-20261212T052733Z-4e6aee].\n- **Definition difference:** The pooled by-term rates match the overall rates very closely, except E at 41.905% pooled versus 41.90%. Pooled E has one more resolved loan and one more charge-off. This is probably because \"Default\" is counted only in the term query and is negligible, but Default was not counted directly [gpython-20261212T052752Z-3d0a71].\n\nA grouped chart with 95% CI whiskers is in `chart.png` under `reports/tool_runs/python-20261212T052752Z-5045fe`.\n\n---\nMaturity caveat: the data ends in 2018Q4 and loans still running are excluded, so finished loans from recent years are not a fair sample. For 2016 the observed default rate is probably inflated (defaults finish early); for 2018 it is likely deflated. Recent loans should not be read as simply safer.",
+   "sha256": "e11fa7c559e289d4be484dc51eeaf42f07a8e3d572ffeff7648a223301b5ac20",
+   "claim_counts": {
+    "verified": 66,
+    "verified (echo)": 1
+   },
+   "issues": [
+    {
+     "line": null,
+     "claim": "gpython-20261212T052752Z-3d0a71",
+     "status": "python: typed constants",
+     "nearest": null,
+     "reason": "1 figures typed into the code instead of read from data: .38"
+    }
+   ],
+   "revision": {
+    "outcome": "applied",
+    "removed": [
+     "0.01 percentage points"
+    ],
+    "added": []
+   },
+   "model_review": []
+  }
+ ]
+}

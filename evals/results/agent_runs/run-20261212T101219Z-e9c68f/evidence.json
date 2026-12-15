@@ -1,0 +1,543 @@
+{
+ "run_id": "run-20261212T101219Z-e9c68f",
+ "source": "live",
+ "written": "2026-12-12T10:12:26+00:00",
+ "items": {
+  "gpolicy-20261212T101221Z-0bddb6": {
+   "tool": "gpolicy",
+   "ok": true,
+   "inputs": {
+    "question": "Is a borrower with debt-to-income of 43.5 percent eligible?",
+    "k": 5
+   },
+   "result": {
+    "sections": [
+     {
+      "source_id": "credit_policy.md#3",
+      "citation": "credit_policy.md §3",
+      "document": "credit_policy.md",
+      "section": 3,
+      "heading": "Debt-to-income ratio",
+      "effective_date": "1 December 2026",
+      "version": "1",
+      "text": "3.1 The maximum debt-to-income (DTI) ratio for a new loan is **40%**.\n\n3.2 An application with a DTI above **35%** requires verified income.",
+      "flagged": false,
+      "score": 0.6244
+     },
+     {
+      "source_id": "pricing_policy.md#3",
+      "citation": "pricing_policy.md §3",
+      "document": "pricing_policy.md",
+      "section": 3,
+      "heading": "Debt-to-income surcharge",
+      "effective_date": "1 December 2026",
+      "version": "1",
+      "text": "3.1 An application with a debt-to-income (DTI) ratio above 40% and up to **45%** is eligible for a loan, with a surcharge of **1.50 percentage points** added to the grade rate.\n\n3.2 No surcharge applies to a DTI of 40% or lower.",
+      "flagged": false,
+      "score": 0.5573
+     },
+     {
+      "source_id": "credit_policy.md#1",
+      "citation": "credit_policy.md §1",
+      "document": "credit_policy.md",
+      "section": 1,
+      "heading": "Scope",
+      "effective_date": "1 December 2026",
+      "version": "1",
+      "text": "This policy sets the eligibility thresholds for new unsecured personal loans.",
+      "flagged": false,
+      "score": 0.5147
+     },
+     {
+      "source_id": "portfolio_limits.md#2",
+      "citation": "portfolio_limits.md §2",
+      "document": "portfolio_limits.md",
+      "section": 2,
+      "heading": "Geographic limit",
+      "effective_date": "1 December 2026",
+      "version": "1",
+      "text": "2.1 Loans to borrowers in any single state must not exceed **15%** of the amount issued.",
+      "flagged": false,
+      "score": 0.5042
+     },
+     {
+      "source_id": "portfolio_limits.md#4",
+      "citation": "portfolio_limits.md §4",
+      "document": "portfolio_limits.md",
+      "section": 4,
+      "heading": "Credit grade limit",
+      "effective_date": "1 December 2026",
+      "version": "1",
+      "text": "4.1 Grade E loans must not exceed **5%** of the amount issued.",
+      "flagged": false,
+      "score": 0.487
+     }
+    ],
+    "withheld": []
+   }
+  },
+  "gpolicy-20261212T101221Z-f48e51": {
+   "tool": "gpolicy",
+   "ok": true,
+   "inputs": {
+    "question": "maximum DTI limit for eligibility and pricing interest rate adjustment by DTI band",
+    "k": 5
+   },
+   "result": {
+    "sections": [
+     {
+      "source_id": "pricing_policy.md#3",
+      "citation": "pricing_policy.md §3",
+      "document": "pricing_policy.md",
+      "section": 3,
+      "heading": "Debt-to-income surcharge",
+      "effective_date": "1 December 2026",
+      "version": "1",
+      "text": "3.1 An application with a debt-to-income (DTI) ratio above 40% and up to **45%** is eligible for a loan, with a surcharge of **1.50 percentage points** added to the grade rate.\n\n3.2 No surcharge applies to a DTI of 40% or lower.",
+      "flagged": false,
+      "score": 0.6453
+     },
+     {
+      "source_id": "credit_policy.md#3",
+      "citation": "credit_policy.md §3",
+      "document": "credit_policy.md",
+      "section": 3,
+      "heading": "Debt-to-income ratio",
+      "effective_date": "1 December 2026",
+      "version": "1",
+      "text": "3.1 The maximum debt-to-income (DTI) ratio for a new loan is **40%**.\n\n3.2 An application with a DTI above **35%** requires verified income.",
+      "flagged": false,
+      "score": 0.6296
+     },
+     {
+      "source_id": "pricing_policy.md#4",
+      "citation": "pricing_policy.md §4",
+      "document": "pricing_policy.md",
+      "section": 4,
+      "heading": "Rate exceptions",
+      "effective_date": "1 December 2026",
+      "version": "1",
+      "text": "4.1 A rate outside its grade band by up to **0.50 percentage points** requires approval from a pricing manager.\n\n4.2 A rate outside its grade band by more than 0.50 percentage points is not permitted.\n\n4.3 The comparisons in this section are made before the debt-to-income surcharge in section 3 is added, so a surcharged loan is not outside its band.",
+      "flagged": false,
+      "score": 0.4656
+     },
+     {
+      "source_id": "pricing_policy.md#1",
+      "citation": "pricing_policy.md §1",
+      "document": "pricing_policy.md",
+      "section": 1,
+      "heading": "Scope",
+      "effective_date": "1 December 2026",
+      "version": "1",
+      "text": "This policy sets the annual interest rate for new unsecured personal loans.",
+      "flagged": false,
+      "score": 0.4388
+     },
+     {
+      "source_id": "pricing_policy.md#2",
+      "citation": "pricing_policy.md §2",
+      "document": "pricing_policy.md",
+      "section": 2,
+      "heading": "Interest rate bands by grade",
+      "effective_date": "1 December 2026",
+      "version": "1",
+      "text": "2.1 Grade A: the rate band is **6.50% to 8.00%**.\n\n2.2 Grade B: the rate band is **10.00% to 12.00%**.\n\n2.3 Grade C: the rate band is **13.50% to 15.50%**.\n\n2.4 Grade D: the rate band is **18.50% to 20.50%**.\n\n2.5 Grade E: the rate band is **24.50% to 26.50%**.",
+      "flagged": false,
+      "score": 0.4299
+     }
+    ],
+    "withheld": []
+   }
+  },
+  "gschema-20261212T101219Z-7ca7e4": {
+   "tool": "gschema",
+   "ok": true,
+   "result": {
+    "tables": {
+     "loans": [
+      {
+       "column": "loan_id",
+       "type": "BIGINT"
+      },
+      {
+       "column": "loan_amnt",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "funded_amnt",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "term_months",
+       "type": "INTEGER"
+      },
+      {
+       "column": "int_rate",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "installment",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "grade",
+       "type": "VARCHAR"
+      },
+      {
+       "column": "sub_grade",
+       "type": "VARCHAR"
+      },
+      {
+       "column": "emp_length_yrs",
+       "type": "INTEGER"
+      },
+      {
+       "column": "home_ownership",
+       "type": "VARCHAR"
+      },
+      {
+       "column": "annual_inc",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "verification_status",
+       "type": "VARCHAR"
+      },
+      {
+       "column": "issue_date",
+       "type": "DATE"
+      },
+      {
+       "column": "issue_year",
+       "type": "BIGINT"
+      },
+      {
+       "column": "loan_status",
+       "type": "VARCHAR"
+      },
+      {
+       "column": "purpose",
+       "type": "VARCHAR"
+      },
+      {
+       "column": "addr_state",
+       "type": "VARCHAR"
+      },
+      {
+       "column": "dti",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "delinq_2yrs",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "fico_mid",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "inq_last_6mths",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "mths_since_last_delinq",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "open_acc",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "pub_rec",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "revol_bal",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "revol_util",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "total_acc",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "mort_acc",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "pub_rec_bankruptcies",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "credit_history_months",
+       "type": "BIGINT"
+      },
+      {
+       "column": "application_type",
+       "type": "VARCHAR"
+      },
+      {
+       "column": "total_pymnt",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "total_rec_prncp",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "total_rec_int",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "recoveries",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "default_flag",
+       "type": "INTEGER"
+      }
+     ],
+     "loans_model": [
+      {
+       "column": "loan_id",
+       "type": "BIGINT"
+      },
+      {
+       "column": "issue_year",
+       "type": "BIGINT"
+      },
+      {
+       "column": "default_flag",
+       "type": "INTEGER"
+      },
+      {
+       "column": "split",
+       "type": "VARCHAR"
+      },
+      {
+       "column": "loan_amnt",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "term_months",
+       "type": "INTEGER"
+      },
+      {
+       "column": "int_rate",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "installment",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "grade",
+       "type": "VARCHAR"
+      },
+      {
+       "column": "sub_grade",
+       "type": "VARCHAR"
+      },
+      {
+       "column": "emp_length_yrs",
+       "type": "INTEGER"
+      },
+      {
+       "column": "home_ownership",
+       "type": "VARCHAR"
+      },
+      {
+       "column": "annual_inc",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "verification_status",
+       "type": "VARCHAR"
+      },
+      {
+       "column": "purpose",
+       "type": "VARCHAR"
+      },
+      {
+       "column": "dti",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "delinq_2yrs",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "fico_mid",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "inq_last_6mths",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "mths_since_last_delinq",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "open_acc",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "pub_rec",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "revol_bal",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "revol_util",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "total_acc",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "mort_acc",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "pub_rec_bankruptcies",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "credit_history_months",
+       "type": "BIGINT"
+      },
+      {
+       "column": "application_type",
+       "type": "VARCHAR"
+      }
+     ],
+     "loans_model_24m": [
+      {
+       "column": "loan_id",
+       "type": "BIGINT"
+      },
+      {
+       "column": "issue_year",
+       "type": "BIGINT"
+      },
+      {
+       "column": "default_24m",
+       "type": "INTEGER"
+      },
+      {
+       "column": "split",
+       "type": "VARCHAR"
+      },
+      {
+       "column": "loan_amnt",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "term_months",
+       "type": "INTEGER"
+      },
+      {
+       "column": "int_rate",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "installment",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "grade",
+       "type": "VARCHAR"
+      },
+      {
+       "column": "sub_grade",
+       "type": "VARCHAR"
+      },
+      {
+       "column": "emp_length_yrs",
+       "type": "INTEGER"
+      },
+      {
+       "column": "home_ownership",
+       "type": "VARCHAR"
+      },
+      {
+       "column": "annual_inc",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "verification_status",
+       "type": "VARCHAR"
+      },
+      {
+       "column": "purpose",
+       "type": "VARCHAR"
+      },
+      {
+       "column": "dti",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "delinq_2yrs",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "fico_mid",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "inq_last_6mths",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "mths_since_last_delinq",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "open_acc",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "pub_rec",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "revol_bal",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "revol_util",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "total_acc",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "mort_acc",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "pub_rec_bankruptcies",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "credit_history_months",
+       "type": "BIGINT"
+      },
+      {
+       "column": "application_type",
+       "type": "VARCHAR"
+      }
+     ]
+    }
+   }
+  }
+ }
+}

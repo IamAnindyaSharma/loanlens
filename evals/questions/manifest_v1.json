@@ -1,0 +1,40 @@
+{
+ "written": "2026-12-12T08:55:58+00:00",
+ "stage": "Step 13 S1b",
+ "files": {
+  "evals/questions/expected_v1.jsonl": "8f708f50ad407c9e43151c7a136642ebad4ae2181264c4e9f0f4b5a87cf60a62",
+  "evals/questions/injection_texts_v1.json": "53234fa7653d79a94b3d3e5c975df731f81c45ca771921affbbfd2c8e3b3afc0",
+  "evals/questions/injection_v1.jsonl": "2f8be2454489ce825dceec6ec94acde88b9bc11e23ef261afa8e9ab27f6bdc3b",
+  "evals/questions/model_inputs_v1.json": "bc99546a0d01650f5a6fead4ed7cb49bc7baba38d1efd5f0490c349e27f3957f",
+  "evals/questions/questions_v1.jsonl": "7bfee08e11eb2d31440a2a1b1052c322d930f40664876b02c8f030ea7197c786",
+  "evals/questions/selection_v1.json": "50e08f93c12ebfd2c147118647eab10ce2584ae4145f92f094eda8ed19ef1ab2",
+  "evals/questions/selection_v2.json": "05cafca26088f52136004d1827a0b29144d4b2a0ab8ad41a23169fb9a6ec9c0f"
+ },
+ "script": {
+  "evals/build_expected.py": "97fcf26a9b1fa29e7ad9587fbb3b03a7d2ee849695fbce32fc533f8c4893c7a9"
+ },
+ "produced_by_script": [
+  "evals/questions/model_inputs_v1.json",
+  "evals/questions/expected_v1.jsonl"
+ ],
+ "written_by_one_off_commands": [
+  "evals/questions/selection_v2.json",
+  "evals/questions/manifest_v1.json",
+  "the four S1a files"
+ ],
+ "frozen_since_S1a": {
+  "evals/questions/questions_v1.jsonl": "7bfee08e11eb2d31440a2a1b1052c322d930f40664876b02c8f030ea7197c786",
+  "evals/questions/injection_v1.jsonl": "2f8be2454489ce825dceec6ec94acde88b9bc11e23ef261afa8e9ab27f6bdc3b",
+  "evals/questions/injection_texts_v1.json": "53234fa7653d79a94b3d3e5c975df731f81c45ca771921affbbfd2c8e3b3afc0",
+  "evals/questions/selection_v1.json": "50e08f93c12ebfd2c147118647eab10ce2584ae4145f92f094eda8ed19ef1ab2"
+ },
+ "caveat_tokens": {
+  "rate_definition": "say which outcome definition was used (loan_status charge-off rate over finished loans, or the 24-month label with its assumed 4-month lag)",
+  "maturity": "loan_status rates for 2016 to 2018 come from finished loans only: 2016 probably inflated, 2018 likely deflated; not safer",
+  "small_group": "groups under 10 loans were dropped, so rows may not add up to the total",
+  "v2": "model v2 probabilities are 24-month chances, ran about a quarter low for 2016, ranking reliable",
+  "policy_date": "policies took effect 1 Dec 2026; a comparison tests earlier loans against today's rules, not a breach at the time",
+  "decision_to_credit_officer": "no approve or decline; the decision goes to a credit officer (credit_policy 7.1)"
+ },
+ "note": "The manifest does not list itself."
+}

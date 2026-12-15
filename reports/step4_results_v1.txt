@@ -1,0 +1,25 @@
+LoanLens step 4: risk model v1, scored on the validate split (2016)
+
+rows_fit               451060
+rows_early_stop        375546
+rows_validate          293105
+best_iteration         406
+roc_auc                0.7144
+pr_auc                 0.4234
+brier                  0.1651
+actual_default_rate    0.2329
+mean_predicted_rate    0.1666
+
+10 bands by predicted risk (1 = lowest)
+      loans  actual_rate  predicted_rate
+band                                    
+1     29311       0.0454          0.0311
+2     29310       0.0892          0.0612
+3     29311       0.1255          0.0845
+4     29310       0.1645          0.1061
+5     29311       0.1909          0.1291
+6     29310       0.2323          0.1552
+7     29310       0.2736          0.1856
+8     29311       0.3150          0.2242
+9     29310       0.3798          0.2805
+10    29311       0.5124          0.4079

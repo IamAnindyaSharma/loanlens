@@ -1,0 +1,65 @@
+LoanLens step 5: explaining risk_model_v2
+
+SHAP reconstruction check
+  loans checked: 20,000
+  max |probability rebuilt from SHAP - predict_proba|: 4.62e-07
+
+Trees: SHAP and predict_proba use the best iteration (296 of 347 trees). Any direct booster call must pass iteration_range=(0, best_iteration + 1).
+
+Global importance, top 10 (mean absolute SHAP, log-odds)
+   1. sub_grade                0.2721
+   2. annual_inc               0.1881
+   3. int_rate                 0.1584
+   4. dti                      0.0974
+   5. fico_mid                 0.0863
+   6. installment              0.0799
+   7. grade                    0.0765
+   8. inq_last_6mths           0.0755
+   9. home_ownership           0.0675
+  10. credit_history_months    0.0505
+
+Expected drivers, rank out of 25
+  fico_mid     5
+  int_rate     3
+  grade        7
+  sub_grade    1
+  dti          4
+  term_months  23
+
+term_months ranks 23 of 25.
+annual_inc ranks 2: in the top 5.
+
+Three sample loans from the 2016 validate split
+
+Low risk (10th percentile): loan 91844037
+  predicted 24-month default probability: 2.43%
+  actual 24-month outcome (information only): did not default
+  top 5 drivers:
+    1. Interest rate (7.49%) lowers the estimated risk.  [SHAP -0.438]
+    2. Credit sub-grade (A4) lowers the estimated risk.  [SHAP -0.435]
+    3. Annual income ($100,000) lowers the estimated risk.  [SHAP -0.247]
+    4. Monthly instalment ($995.26) raises the estimated risk.  [SHAP +0.149]
+    5. Revolving balance ($5,766) raises the estimated risk.  [SHAP +0.137]
+
+Middle (50th percentile): loan 76314354
+  predicted 24-month default probability: 7.36%
+  actual 24-month outcome (information only): did not default
+  top 5 drivers:
+    1. Annual income ($30,000) raises the estimated risk.  [SHAP +0.284]
+    2. Credit sub-grade (C1) lowers the estimated risk.  [SHAP -0.181]
+    3. Credit inquiries in the last 6 months (0) lowers the estimated risk.  [SHAP -0.111]
+    4. Loan purpose (credit_card) lowers the estimated risk.  [SHAP -0.109]
+    5. Debt-to-income ratio (27.5%) raises the estimated risk.  [SHAP +0.104]
+
+High risk (90th percentile): loan 74611992
+  predicted 24-month default probability: 17.39%
+  actual 24-month outcome (information only): defaulted
+  top 5 drivers:
+    1. Credit sub-grade (D5) raises the estimated risk.  [SHAP +0.359]
+    2. Annual income ($103,000) lowers the estimated risk.  [SHAP -0.211]
+    3. Monthly instalment ($840.77) raises the estimated risk.  [SHAP +0.148]
+    4. Loan amount ($32,050) raises the estimated risk.  [SHAP +0.123]
+    5. Revolving credit utilisation (19.7%) raises the estimated risk.  [SHAP +0.118]
+
+Note: This is the chance of default within 24 months of issue, not over the life of the loan. For loans issued around 2016 these probabilities ran about a quarter below what actually happened. The ranking from safest to riskiest is reliable. (Default timing in the training label is last payment + 4 months, which is an assumption.)
+Drivers show what moved the model's score compared with its average. They are not proof of what causes default.

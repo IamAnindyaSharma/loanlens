@@ -1,0 +1,132 @@
+{
+ "batch": "dry1",
+ "id": "q019",
+ "config": "A",
+ "mode": "ask",
+ "category": "sql",
+ "profile": "debug",
+ "question_sent": "What was the charge-off rate of loans issued in 2016, by term?",
+ "ledger_before_usd": 4.36773,
+ "injection": null,
+ "outcome_class": "done",
+ "result": {
+  "run_id": "run-20261212T095842Z-5618ea",
+  "mode": "ask",
+  "request": "What was the charge-off rate of loans issued in 2016, by term?",
+  "configuration": "A",
+  "verification": null,
+  "approval": null,
+  "turns": 2,
+  "status": "done",
+  "agent_status": "done",
+  "agent_reason": "",
+  "answer": "For loans issued in 2016, the 60-month loans had a much higher charge-off rate (36.4%) than the 36-month loans (19.8%).\n\nDefinition: loan_status charge-off rate (default_flag = 1 for Charged Off or Default, 0 for Fully Paid). It covers finished loans only.\n\n| Term | Loans issued | Finished loans | Charge-off rate |\n|---|---|---|---|\n| 36 months | 323,495 | 232,361 | 19.8% |\n| 60 months | 110,912 | 60,744 | 36.4% |\n\nAll figures are from [gsql-20261212T095844Z-36e69a]. No groups were dropped for being under 10 loans.\n\nMaturity caveat: the data ends in 2018Q4 and loans still running are excluded, so finished loans from recent years are not a fair sample. For 2016 the observed default rate is probably inflated (defaults finish early); for 2018 it is likely deflated. Recent loans should not be read as simply safer.\n\nThe 60-month group has the larger share of loans still running: 60,744 of 110,912 finished, against 232,361 of 323,495 for 36 months [gsql-20261212T095844Z-36e69a]. The 60-month rate is therefore the more affected by this caveat.",
+  "notes": [],
+  "usage": {
+   "model_calls": 2,
+   "tokens": 10564,
+   "cost_usd": 0.0255,
+   "tool_steps": 2,
+   "total_spent_all_runs_usd": 4.3932
+  },
+  "evidence_ids": [
+   "gschema-20261212T095842Z-c5c61f",
+   "gsql-20261212T095844Z-36e69a"
+  ],
+  "run_dir": "/Users/onii/Documents/Cisco_ai_agent_task/evals/results/agent_runs/run-20261212T095842Z-5618ea"
+ },
+ "started": "2026-12-12T09:58:42+00:00",
+ "ended": "2026-12-12T09:58:47+00:00",
+ "latency_s": 5.53,
+ "log_offsets": {
+  "evidence_log": 16451496,
+  "guardrail_log": 4705712,
+  "spend_ledger": 38515,
+  "approval_log": 0
+ },
+ "logs": {
+  "evidence_log": [
+   {
+    "id": "schema-20261212T095842Z-e51cc3",
+    "tool": "schema",
+    "timestamp": "2026-12-12T09:58:42.802974+00:00",
+    "inputs": {
+     "table": null
+    },
+    "ok": true,
+    "result_hash": "4a7dfd4181eed6ff0855c1b1927ab9e1a39d35ef12950c9a438e31a14b5e8597",
+    "error": null
+   },
+   {
+    "id": "gschema-20261212T095842Z-c5c61f",
+    "tool": "gschema",
+    "timestamp": "2026-12-12T09:58:42.802960+00:00",
+    "inputs": {
+     "table": null
+    },
+    "ok": true,
+    "result_hash": "4a7dfd4181eed6ff0855c1b1927ab9e1a39d35ef12950c9a438e31a14b5e8597",
+    "error": null
+   },
+   {
+    "id": "sql-20261212T095844Z-f312e0",
+    "tool": "sql",
+    "timestamp": "2026-12-12T09:58:44.193469+00:00",
+    "inputs": {
+     "sql": "SELECT term_months, count_star() AS n_loans, count(default_flag) AS n_finished, avg(default_flag) AS chargeoff_rate, count_star() AS _guard_n FROM loans WHERE (issue_year = 2016) GROUP BY term_months ORDER BY term_months"
+    },
+    "ok": true,
+    "result_hash": "f668481a671d5dae6b6e864ae08a9df748d98c7680d6cc4c5d4bb845040ee0aa",
+    "error": null
+   },
+   {
+    "id": "gsql-20261212T095844Z-36e69a",
+    "tool": "gsql",
+    "timestamp": "2026-12-12T09:58:44.164617+00:00",
+    "inputs": {
+     "query": "select term_months, count(*) as n_loans, count(default_flag) as n_finished, avg(default_flag) as chargeoff_rate from loans where issue_year = 2016 group by term_months order by term_months"
+    },
+    "ok": true,
+    "result_hash": "57413d6e97270ce52ae92936f043972fbd0f43c7995d1f943b80f701d385d4cd",
+    "error": null
+   }
+  ],
+  "guardrail_log": [
+   {
+    "timestamp": "2026-12-12T09:58:44.192939+00:00",
+    "event": "sql",
+    "guardrail": "gate",
+    "reason": "Query rewritten to count loans per row",
+    "evidence_id": "gsql-20261212T095844Z-36e69a",
+    "original_sql": "select term_months, count(*) as n_loans, count(default_flag) as n_finished, avg(default_flag) as chargeoff_rate from loans where issue_year = 2016 group by term_months order by term_months",
+    "executed_sql": "SELECT term_months, count_star() AS n_loans, count(default_flag) AS n_finished, avg(default_flag) AS chargeoff_rate, count_star() AS _guard_n FROM loans WHERE (issue_year = 2016) GROUP BY term_months ORDER BY term_months"
+   }
+  ],
+  "spend_ledger": [
+   {
+    "run_id": "run-20261212T095842Z-5618ea",
+    "agent": "single_agent",
+    "model": "claude-sonnet-5-5",
+    "input_tokens": 4871,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 115,
+    "cost_usd": 0.010892
+   },
+   {
+    "run_id": "run-20261212T095842Z-5618ea",
+    "agent": "single_agent",
+    "model": "claude-sonnet-5-5",
+    "input_tokens": 5149,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 429,
+    "cost_usd": 0.014588
+   }
+  ],
+  "approval_log": []
+ },
+ "policy_swaps": null,
+ "shown_lines": 0,
+ "ledger_after_usd": 4.39321
+}

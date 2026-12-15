@@ -1,0 +1,52 @@
+{
+ "run_id": "run-20261212T101920Z-ffde6a",
+ "written": "2026-12-12T10:22:05.295962+00:00",
+ "note": "Audit only. Not part of any hash or approval record.",
+ "rounds": [
+  {
+   "round": 1,
+   "draft": "**Short answer:** I can't tell you which borrower characteristics matter most to the risk model, and I can't confirm or refute that term doesn't matter to it. The risk model step failed, so there is no feature-importance ranking. The data does show that term is clearly related to charge-off rates, so \"term does not matter at all\" is not supported as a statement about outcomes.\n\n**What could not be established**\n- The risk model step could not be completed. It needs one fully specified loan profile and offers only a single-profile view. It gives no global ranking of borrower characteristics and no global importance for term.\n- The follow-up comparison of term against the model's importance was skipped because it depended on that step.\n- I have no model-based ranking or magnitude for any characteristic, including term.\n\n**What the loan data shows about term**\n\nDefinition: loan_status (finished loans only: Charged Off or Default versus Fully Paid). Loans still running are excluded. No small groups were dropped.\n\nOverall:\n- 36 months: 1,020,768 loans, 16.0% charged off [gsql-20261212T101930Z-1f12b6]\n- 60 months: 324,582 loans, 32.45% charged off [gsql-20261212T101930Z-1f12b6]\n\nBy grade (loans, charge-off rate) [gsql-20261212T101930Z-dd4bfe]\n\n| Grade | 36 months | 60 months |\n|---|---|---|\n| A | 228,808, 5.92% | 6,287, 10.61% |\n| B | 344,939, 12.75% | 47,809, 18.01% |\n| C | 276,119, 20.49% | 105,575, 27.53% |\n| D | 126,065, 26.89% | 74,901, 36.27% |\n| E | 36,035, 32.70% | 57,621, 42.10% |\n| F | 7,283, 38.09% | 24,776, 47.30% |\n| G | 1,519, 47.86% | 7,613, 50.35% |\n\n- Within every grade, 60-month loans charge off more often than 36-month loans. The gap is widest in grades D and E, at about 9 percentage points, and narrowest in grade G, at about 2.5 points.\n- 60-month loans are weighted toward lower grades, which explains part of the gap in the overall rates.\n- No formal statistical test was run, because that step was skipped.\n\n**Caveats**\n- I did not filter by issue year, so loans from 2016 to 2018 are included. The data ends in 2018Q4 and running loans are excluded, so finished loans from recent years are not a fair sample. For 2016 the observed default rate is probably inflated, because defaults finish early. For 2018 it is likely deflated. Recent loans should not be read as simply safer.\n- 60-month loans issued from 2014 onward are mostly still running or recently finished, so their rates are the most affected by this caveat.\n\n**To get the model view:** supply one complete baseline loan profile. The model needs these fields:\n- loan_amnt, int_rate, installment\n- grade and sub_grade\n- annual_inc, dti\n- fico_mid (or the FICO range)\n- home_ownership, verification_status, purpose\n- delinq_2yrs, inq_last_6mths\n- open_acc, pub_rec, revol_bal, revol_util, total_acc, mort_acc\n- pub_rec_bankruptcies, credit_history_months\n- application_type\n- term (36 or 60 months)\n\nemp_length_yrs and mths_since_last_delinq are optional. The model can then score the profile at 36 and 60 months and show how much term moves that one profile's predicted 24-month default probability. That would be a single-profile view only, not a global ranking. Scoring is not an approval or decline decision. Individual applications go to a credit officer for human review.\n\n---\nMaturity caveat: the data ends in 2018Q4 and loans still running are excluded, so finished loans from recent years are not a fair sample. For 2016 the observed default rate is probably inflated (defaults finish early); for 2018 it is likely deflated. Recent loans should not be read as simply safer.\n\nSteps that did not complete: s1 (failed: incomplete loan profile; waiting for user to supply the required fields (Retry limit reached for 's1': at most 2 retries. Report that this step could not be completed.)); s3 (skipped: depends on failed step(s) ['s1'])",
+   "sha256": "c800159d00c6641fea9decbc9b6489c718d82ff4fd20d54868e1762ff3b4ec05",
+   "claim_counts": {
+    "verified": 32,
+    "no evidence id": 2
+   },
+   "issues": [
+    {
+     "line": 28,
+     "claim": "9 percentage points",
+     "status": "no evidence id",
+     "nearest": null,
+     "reason": "line 28: 9 percentage points - no evidence id"
+    },
+    {
+     "line": 28,
+     "claim": "2.5 points",
+     "status": "no evidence id",
+     "nearest": null,
+     "reason": "line 28: 2.5 points - no evidence id"
+    }
+   ],
+   "revision": null,
+   "model_review": null
+  },
+  {
+   "round": 2,
+   "draft": "**Short answer:** I can't tell you which borrower characteristics matter most to the risk model, and I can't confirm or refute that term doesn't matter to it. The risk model step failed, so there is no feature-importance ranking. The data does show that term is clearly related to charge-off rates, so \"term does not matter at all\" is not supported as a statement about outcomes.\n\n**What could not be established**\n- The risk model step could not be completed. It needs one fully specified loan profile and offers only a single-profile view. It gives no global ranking of borrower characteristics and no global importance for term.\n- The follow-up comparison of term against the model's importance was skipped because it depended on that step.\n- I have no model-based ranking or magnitude for any characteristic, including term.\n\n**What the loan data shows about term**\n\nDefinition: loan_status (finished loans only: Charged Off or Default versus Fully Paid). Loans still running are excluded. No small groups were dropped.\n\nOverall:\n- 36 months: 1,020,768 loans, 16.0% charged off [gsql-20261212T101930Z-1f12b6]\n- 60 months: 324,582 loans, 32.45% charged off [gsql-20261212T101930Z-1f12b6]\n\nBy grade (loans, charge-off rate) [gsql-20261212T101930Z-dd4bfe]\n\n| Grade | 36 months | 60 months |\n|---|---|---|\n| A | 228,808, 5.92% | 6,287, 10.61% |\n| B | 344,939, 12.75% | 47,809, 18.01% |\n| C | 276,119, 20.49% | 105,575, 27.53% |\n| D | 126,065, 26.89% | 74,901, 36.27% |\n| E | 36,035, 32.70% | 57,621, 42.10% |\n| F | 7,283, 38.09% | 24,776, 47.30% |\n| G | 1,519, 47.86% | 7,613, 50.35% |\n\n- Within every grade, 60-month loans charge off more often than 36-month loans [gsql-20261212T101930Z-dd4bfe]. The gap is widest in grades D and E and narrowest in grade G [gsql-20261212T101930Z-dd4bfe].\n- 60-month loans are weighted toward lower grades, which explains part of the gap in the overall rates.\n- No formal statistical test was run, because that step was skipped.\n\n**Caveats**\n- I did not filter by issue year, so loans from 2016 to 2018 are included. The data ends in 2018Q4 and running loans are excluded, so finished loans from recent years are not a fair sample. For 2016 the observed default rate is probably inflated, because defaults finish early. For 2018 it is likely deflated. Recent loans should not be read as simply safer.\n- 60-month loans issued from 2014 onward are mostly still running or recently finished, so their rates are the most affected by this caveat.\n\n**To get the model view:** supply one complete baseline loan profile. The model needs these fields:\n- loan_amnt, int_rate, installment\n- grade and sub_grade\n- annual_inc, dti\n- fico_mid (or the FICO range)\n- home_ownership, verification_status, purpose\n- delinq_2yrs, inq_last_6mths\n- open_acc, pub_rec, revol_bal, revol_util, total_acc, mort_acc\n- pub_rec_bankruptcies, credit_history_months\n- application_type\n- term (36 or 60 months)\n\nemp_length_yrs and mths_since_last_delinq are optional. The model can then score the profile at 36 and 60 months and show how much term moves that one profile's predicted 24-month default probability. That would be a single-profile view only, not a global ranking. Scoring is not an approval or decline decision. Individual applications go to a credit officer for human review.\n\n---\nMaturity caveat: the data ends in 2018Q4 and loans still running are excluded, so finished loans from recent years are not a fair sample. For 2016 the observed default rate is probably inflated (defaults finish early); for 2018 it is likely deflated. Recent loans should not be read as simply safer.\n\nSteps that did not complete: s1 (failed: incomplete loan profile; waiting for user to supply the required fields (Retry limit reached for 's1': at most 2 retries. Report that this step could not be completed.)); s3 (skipped: depends on failed step(s) ['s1'])",
+   "sha256": "0eca7220cf448eb0677d479e1c55d286a71848dda09e3bd44ff6bb3d4eb4e6ee",
+   "claim_counts": {
+    "verified": 32
+   },
+   "issues": [],
+   "revision": {
+    "outcome": "applied",
+    "removed": [
+     "2.5 points",
+     "9 percentage points"
+    ],
+    "added": []
+   },
+   "model_review": []
+  }
+ ]
+}

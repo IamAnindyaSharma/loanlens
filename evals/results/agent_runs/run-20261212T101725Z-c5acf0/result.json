@@ -1,0 +1,28 @@
+{
+  "run_id": "run-20261212T101725Z-c5acf0",
+  "mode": "ask",
+  "request": "What was the gap in percentage points between the grade A and grade D charge-off rates for loans issued in 2014?",
+  "configuration": "A",
+  "verification": null,
+  "approval": null,
+  "turns": 2,
+  "status": "done",
+  "agent_status": "done",
+  "agent_reason": "",
+  "answer": "Gap: 27.30 \u2212 5.43 = 21.88 percentage points. The unrounded figures give 21.88 as well, so no cross-check was needed.\n\nGrade D loans issued in 2014 had a charge-off rate about 21.9 percentage points higher than grade A loans.\n- Grade A: 5.43% charge-off rate, from 35,875 finished loans [gsql-20261212T101726Z-b1ab50]\n- Grade D: 27.30% charge-off rate, from 39,308 finished loans [gsql-20261212T101726Z-b1ab50]\n\nDefinition: loan_status charge-off rate (default_flag = 1 for Charged Off or Default). It covers finished loans only, so loans still running are excluded. No groups were dropped for being under 10 loans [gsql-20261212T101726Z-b1ab50].\n\n---\nMaturity caveat: the data ends in 2018Q4 and loans still running are excluded, so finished loans from recent years are not a fair sample. For 2016 the observed default rate is probably inflated (defaults finish early); for 2018 it is likely deflated. Recent loans should not be read as simply safer.",
+  "notes": [
+    "Maturity caveat: the data ends in 2018Q4 and loans still running are excluded, so finished loans from recent years are not a fair sample. For 2016 the observed default rate is probably inflated (defaults finish early); for 2018 it is likely deflated. Recent loans should not be read as simply safer."
+  ],
+  "usage": {
+    "model_calls": 2,
+    "tokens": 10429,
+    "cost_usd": 0.0241,
+    "tool_steps": 2,
+    "total_spent_all_runs_usd": 5.8697
+  },
+  "evidence_ids": [
+    "gschema-20261212T101725Z-8182da",
+    "gsql-20261212T101726Z-b1ab50"
+  ],
+  "run_dir": "/Users/onii/Documents/Cisco_ai_agent_task/evals/results/agent_runs/run-20261212T101725Z-c5acf0"
+}

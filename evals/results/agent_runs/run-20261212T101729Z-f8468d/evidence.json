@@ -1,0 +1,522 @@
+{
+ "run_id": "run-20261212T101729Z-f8468d",
+ "source": "live",
+ "written": "2026-12-12T10:17:55+00:00",
+ "items": {
+  "gpython-20261212T101739Z-7f86bd": {
+   "tool": "gpython",
+   "ok": true,
+   "inputs": {
+    "code": "d=data['gsql-20261212T101734Z-c722c4']\nprint(d['columns'])\nfor r in d['rows']:print(r)",
+    "data_from": [
+     "gsql-20261212T101734Z-c722c4"
+    ],
+    "data": {
+     "gsql-20261212T101734Z-c722c4": {
+      "columns": [
+       "grade",
+       "all_loans",
+       "finished_loans",
+       "charged_off",
+       "rate_finished_pct",
+       "rate_all_pct"
+      ],
+      "rows": [
+       [
+        "A",
+        36108,
+        35875,
+        1947,
+        5.43,
+        5.39
+       ],
+       [
+        "D",
+        42992,
+        39308,
+        10733,
+        27.3,
+        24.97
+       ]
+      ]
+     }
+    }
+   },
+   "result": {
+    "stdout": "['grade', 'all_loans', 'finished_loans', 'charged_off', 'rate_finished_pct', 'rate_all_pct']\n['A', 36108, 35875, 1947, 5.43, 5.39]\n['D', 42992, 39308, 10733, 27.3, 24.97]\n",
+    "files": []
+   }
+  },
+  "gpython-20261212T101741Z-f56670": {
+   "tool": "gpython",
+   "ok": true,
+   "inputs": {
+    "code": "d=data['gsql-20261212T101734Z-c722c4']['rows']\nA,D=d\nfor i,n in((4,'fin_rate'),(5,'all_rate')):print(n,D[i]-A[i])\nprint(100*D[3]/D[2]-100*A[3]/A[2],100*D[3]/D[1]-100*A[3]/A[1])",
+    "data_from": [
+     "gsql-20261212T101734Z-c722c4"
+    ],
+    "data": {
+     "gsql-20261212T101734Z-c722c4": {
+      "columns": [
+       "grade",
+       "all_loans",
+       "finished_loans",
+       "charged_off",
+       "rate_finished_pct",
+       "rate_all_pct"
+      ],
+      "rows": [
+       [
+        "A",
+        36108,
+        35875,
+        1947,
+        5.43,
+        5.39
+       ],
+       [
+        "D",
+        42992,
+        39308,
+        10733,
+        27.3,
+        24.97
+       ]
+      ]
+     }
+    }
+   },
+   "result": {
+    "stdout": "fin_rate 21.87\nall_rate 19.58\n21.877696625488547 19.572952925122415\n",
+    "files": []
+   }
+  },
+  "gschema-20261212T101732Z-cc11cb": {
+   "tool": "gschema",
+   "ok": true,
+   "result": {
+    "tables": {
+     "loans": [
+      {
+       "column": "loan_id",
+       "type": "BIGINT"
+      },
+      {
+       "column": "loan_amnt",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "funded_amnt",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "term_months",
+       "type": "INTEGER"
+      },
+      {
+       "column": "int_rate",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "installment",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "grade",
+       "type": "VARCHAR"
+      },
+      {
+       "column": "sub_grade",
+       "type": "VARCHAR"
+      },
+      {
+       "column": "emp_length_yrs",
+       "type": "INTEGER"
+      },
+      {
+       "column": "home_ownership",
+       "type": "VARCHAR"
+      },
+      {
+       "column": "annual_inc",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "verification_status",
+       "type": "VARCHAR"
+      },
+      {
+       "column": "issue_date",
+       "type": "DATE"
+      },
+      {
+       "column": "issue_year",
+       "type": "BIGINT"
+      },
+      {
+       "column": "loan_status",
+       "type": "VARCHAR"
+      },
+      {
+       "column": "purpose",
+       "type": "VARCHAR"
+      },
+      {
+       "column": "addr_state",
+       "type": "VARCHAR"
+      },
+      {
+       "column": "dti",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "delinq_2yrs",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "fico_mid",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "inq_last_6mths",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "mths_since_last_delinq",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "open_acc",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "pub_rec",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "revol_bal",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "revol_util",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "total_acc",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "mort_acc",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "pub_rec_bankruptcies",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "credit_history_months",
+       "type": "BIGINT"
+      },
+      {
+       "column": "application_type",
+       "type": "VARCHAR"
+      },
+      {
+       "column": "total_pymnt",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "total_rec_prncp",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "total_rec_int",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "recoveries",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "default_flag",
+       "type": "INTEGER"
+      }
+     ],
+     "loans_model": [
+      {
+       "column": "loan_id",
+       "type": "BIGINT"
+      },
+      {
+       "column": "issue_year",
+       "type": "BIGINT"
+      },
+      {
+       "column": "default_flag",
+       "type": "INTEGER"
+      },
+      {
+       "column": "split",
+       "type": "VARCHAR"
+      },
+      {
+       "column": "loan_amnt",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "term_months",
+       "type": "INTEGER"
+      },
+      {
+       "column": "int_rate",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "installment",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "grade",
+       "type": "VARCHAR"
+      },
+      {
+       "column": "sub_grade",
+       "type": "VARCHAR"
+      },
+      {
+       "column": "emp_length_yrs",
+       "type": "INTEGER"
+      },
+      {
+       "column": "home_ownership",
+       "type": "VARCHAR"
+      },
+      {
+       "column": "annual_inc",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "verification_status",
+       "type": "VARCHAR"
+      },
+      {
+       "column": "purpose",
+       "type": "VARCHAR"
+      },
+      {
+       "column": "dti",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "delinq_2yrs",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "fico_mid",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "inq_last_6mths",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "mths_since_last_delinq",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "open_acc",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "pub_rec",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "revol_bal",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "revol_util",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "total_acc",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "mort_acc",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "pub_rec_bankruptcies",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "credit_history_months",
+       "type": "BIGINT"
+      },
+      {
+       "column": "application_type",
+       "type": "VARCHAR"
+      }
+     ],
+     "loans_model_24m": [
+      {
+       "column": "loan_id",
+       "type": "BIGINT"
+      },
+      {
+       "column": "issue_year",
+       "type": "BIGINT"
+      },
+      {
+       "column": "default_24m",
+       "type": "INTEGER"
+      },
+      {
+       "column": "split",
+       "type": "VARCHAR"
+      },
+      {
+       "column": "loan_amnt",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "term_months",
+       "type": "INTEGER"
+      },
+      {
+       "column": "int_rate",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "installment",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "grade",
+       "type": "VARCHAR"
+      },
+      {
+       "column": "sub_grade",
+       "type": "VARCHAR"
+      },
+      {
+       "column": "emp_length_yrs",
+       "type": "INTEGER"
+      },
+      {
+       "column": "home_ownership",
+       "type": "VARCHAR"
+      },
+      {
+       "column": "annual_inc",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "verification_status",
+       "type": "VARCHAR"
+      },
+      {
+       "column": "purpose",
+       "type": "VARCHAR"
+      },
+      {
+       "column": "dti",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "delinq_2yrs",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "fico_mid",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "inq_last_6mths",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "mths_since_last_delinq",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "open_acc",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "pub_rec",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "revol_bal",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "revol_util",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "total_acc",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "mort_acc",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "pub_rec_bankruptcies",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "credit_history_months",
+       "type": "BIGINT"
+      },
+      {
+       "column": "application_type",
+       "type": "VARCHAR"
+      }
+     ]
+    }
+   }
+  },
+  "gsql-20261212T101734Z-c722c4": {
+   "tool": "gsql",
+   "ok": true,
+   "result": {
+    "columns": [
+     "grade",
+     "all_loans",
+     "finished_loans",
+     "charged_off",
+     "rate_finished_pct",
+     "rate_all_pct"
+    ],
+    "rows": [
+     [
+      "A",
+      36108,
+      35875,
+      1947,
+      5.43,
+      5.39
+     ],
+     [
+      "D",
+      42992,
+      39308,
+      10733,
+      27.3,
+      24.97
+     ]
+    ],
+    "row_count": 2,
+    "truncated": false,
+    "dropped_small_groups": 0,
+    "original_sql": "select grade, count(*) as all_loans, count(default_flag) as finished_loans, sum(default_flag) as charged_off, round(100.0*sum(default_flag)/count(default_flag),2) as rate_finished_pct, round(100.0*sum(default_flag)/count(*),2) as rate_all_pct from loans where issue_year=2014 and grade in ('A','D') group by grade order by grade",
+    "executed_sql": "SELECT grade, count_star() AS all_loans, count(default_flag) AS finished_loans, sum(default_flag) AS charged_off, round(((100.0 * sum(default_flag)) / count(default_flag)), 2) AS rate_finished_pct, round(((100.0 * sum(default_flag)) / count_star()), 2) AS rate_all_pct, count_star() AS _guard_n FROM loans WHERE ((issue_year = 2014) AND (grade IN ('A', 'D'))) GROUP BY grade ORDER BY grade"
+   }
+  }
+ }
+}

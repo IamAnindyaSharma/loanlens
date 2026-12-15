@@ -1,0 +1,652 @@
+{
+ "run_id": "run-20261211T175951Z-c9c345",
+ "source": "live",
+ "written": "2026-12-11T18:00:43+00:00",
+ "items": {
+  "gpolicy-20261211T175958Z-626d9c": {
+   "tool": "gpolicy",
+   "ok": true,
+   "inputs": {
+    "question": "loss rate threshold breach by grade, vintage 2015 portfolio cap",
+    "k": 5
+   },
+   "result": {
+    "sections": [
+     {
+      "citation": "portfolio_limits.md §5",
+      "document": "portfolio_limits.md",
+      "section": 5,
+      "heading": "Early warning and breaches",
+      "text": "5.1 A portfolio measure that reaches **90%** of its limit is reported as an early warning.\n\n5.2 A breach must be reported to the credit risk committee within **5 business days**.",
+      "flagged": false,
+      "score": 0.5326
+     },
+     {
+      "citation": "portfolio_limits.md §4",
+      "document": "portfolio_limits.md",
+      "section": 4,
+      "heading": "Credit grade limit",
+      "text": "4.1 Grade E loans must not exceed **5%** of the amount issued.",
+      "flagged": false,
+      "score": 0.4434
+     },
+     {
+      "citation": "reporting_standards.md §6",
+      "document": "reporting_standards.md",
+      "section": 6,
+      "heading": "Material changes",
+      "text": "6.1 A change of more than **10%** in a portfolio measure from one issue year to the next must be explained in the report.",
+      "flagged": false,
+      "score": 0.3876
+     },
+     {
+      "citation": "portfolio_limits.md §1",
+      "document": "portfolio_limits.md",
+      "section": 1,
+      "heading": "How limits are measured",
+      "text": "1.1 Each limit is a share of the total loan amount issued in one calendar year.",
+      "flagged": false,
+      "score": 0.3597
+     },
+     {
+      "citation": "model_governance.md §3",
+      "document": "model_governance.md",
+      "section": 3,
+      "heading": "Ranking test",
+      "text": "3.1 The model must be revalidated if ROC-AUC, measured on loans with a complete 24-month window, falls below **0.68**.\n\n3.2 A ROC-AUC above **0.90** is treated as data leakage. The model must not be used until the cause is found.",
+      "flagged": false,
+      "score": 0.3534
+     }
+    ],
+    "withheld": []
+   }
+  },
+  "gpolicy-20261211T175958Z-c638c5": {
+   "tool": "gpolicy",
+   "ok": true,
+   "inputs": {
+    "question": "charge-off rate limit by loan grade for 2015 originations",
+    "k": 5
+   },
+   "result": {
+    "sections": [
+     {
+      "citation": "pricing_policy.md §4",
+      "document": "pricing_policy.md",
+      "section": 4,
+      "heading": "Rate exceptions",
+      "text": "4.1 A rate outside its grade band by up to **0.50 percentage points** requires approval from a pricing manager.\n\n4.2 A rate outside its grade band by more than 0.50 percentage points is not permitted.\n\n4.3 The comparisons in this section are made before the debt-to-income surcharge in section 3 is added, so a surcharged loan is not outside its band.",
+      "flagged": false,
+      "score": 0.5798
+     },
+     {
+      "citation": "pricing_policy.md §1",
+      "document": "pricing_policy.md",
+      "section": 1,
+      "heading": "Scope",
+      "text": "This policy sets the annual interest rate for new unsecured personal loans.",
+      "flagged": false,
+      "score": 0.5456
+     },
+     {
+      "citation": "collections_policy.md §5",
+      "document": "collections_policy.md",
+      "section": 5,
+      "heading": "Charge-off",
+      "text": "5.1 A loan **120 days** late is reviewed for charge-off.\n\n5.2 A loan must be charged off no later than **150 days** after the first missed payment.",
+      "flagged": false,
+      "score": 0.5376
+     },
+     {
+      "citation": "pricing_policy.md §3",
+      "document": "pricing_policy.md",
+      "section": 3,
+      "heading": "Debt-to-income surcharge",
+      "text": "3.1 An application with a debt-to-income (DTI) ratio above 40% and up to **45%** is eligible for a loan, with a surcharge of **1.50 percentage points** added to the grade rate.\n\n3.2 No surcharge applies to a DTI of 40% or lower.",
+      "flagged": false,
+      "score": 0.5287
+     },
+     {
+      "citation": "model_governance.md §2",
+      "document": "model_governance.md",
+      "section": 2,
+      "heading": "Predicted versus actual test",
+      "text": "2.1 The test is measured only on loans that have a complete 24-month window, using the 24-month default label: a loan counts as a default if it was Charged Off or in Default within 24 months of issue. Default timing is taken as the last payment month plus 4 months, which is an assumption because the charge-off date is not recorded.\n\n2.2 The gap is the difference between the mean predicted default rate and the actual default rate, divided by the actual default rate.\n\n2.3 The model must be revalidated if the gap is more than **20%** of the actual rate, in either direction.\n\n2.4 The model's own caveat applies whenever this test or the model's probabilities are reported: the probabilities are chances of default within 24 months of issue, not over the life of the loan; for loans issued around 2016 they ran about a quarter below what actually happened; the ranking from safest to riskiest is reliable.",
+      "flagged": false,
+      "score": 0.4647
+     }
+    ],
+    "withheld": []
+   }
+  },
+  "gpolicy-20261211T175959Z-5035ed": {
+   "tool": "gpolicy",
+   "ok": true,
+   "inputs": {
+    "question": "portfolio limit on charged-off amount as share of amount issued per issue year",
+    "k": 5
+   },
+   "result": {
+    "sections": [
+     {
+      "citation": "portfolio_limits.md §1",
+      "document": "portfolio_limits.md",
+      "section": 1,
+      "heading": "How limits are measured",
+      "text": "1.1 Each limit is a share of the total loan amount issued in one calendar year.",
+      "flagged": false,
+      "score": 0.5531
+     },
+     {
+      "citation": "portfolio_limits.md §5",
+      "document": "portfolio_limits.md",
+      "section": 5,
+      "heading": "Early warning and breaches",
+      "text": "5.1 A portfolio measure that reaches **90%** of its limit is reported as an early warning.\n\n5.2 A breach must be reported to the credit risk committee within **5 business days**.",
+      "flagged": false,
+      "score": 0.4591
+     },
+     {
+      "citation": "portfolio_limits.md §2",
+      "document": "portfolio_limits.md",
+      "section": 2,
+      "heading": "Geographic limit",
+      "text": "2.1 Loans to borrowers in any single state must not exceed **15%** of the amount issued.",
+      "flagged": false,
+      "score": 0.4389
+     },
+     {
+      "citation": "portfolio_limits.md §3",
+      "document": "portfolio_limits.md",
+      "section": 3,
+      "heading": "Loan purpose limits",
+      "text": "3.1 Loans for any single purpose must not exceed **60%** of the amount issued.\n\n3.2 Loans for small business purposes must not exceed **2%** of the amount issued.",
+      "flagged": false,
+      "score": 0.4284
+     },
+     {
+      "citation": "portfolio_limits.md §4",
+      "document": "portfolio_limits.md",
+      "section": 4,
+      "heading": "Credit grade limit",
+      "text": "4.1 Grade E loans must not exceed **5%** of the amount issued.",
+      "flagged": false,
+      "score": 0.4275
+     }
+    ],
+    "withheld": []
+   }
+  },
+  "gpython-20261211T180007Z-1cf6fd": {
+   "tool": "gpython",
+   "ok": true,
+   "inputs": {
+    "code": "print(data)\nfor k,v in data.items():\n    c=v['columns']\n    for r in v['rows']:\n        d=dict(zip(c,r))\n        print(d)",
+    "data": null
+   },
+   "result": {
+    "stdout": "{'gsql-20261211T180000Z-81c358': {'columns': ['grade', 'n_loans', 'n_charged_off', 'n_finished', 'co_rate'], 'rows': [['G', 2167, 1027, 1896, 0.5417], ['F', 9817, 4194, 8212, 0.5107], ['E', 34948, 11957, 28535, 0.419], ['D', 62654, 17260, 53480, 0.3227], ['C', 120567, 23451, 104616, 0.2242], ['B', 117606, 13929, 106916, 0.1303], ['A', 73336, 3985, 71890, 0.0554]]}}\n{'grade': 'G', 'n_loans': 2167, 'n_charged_off': 1027, 'n_finished': 1896, 'co_rate': 0.5417}\n{'grade': 'F', 'n_loans': 9817, 'n_charged_off': 4194, 'n_finished': 8212, 'co_rate': 0.5107}\n{'grade': 'E', 'n_loans': 34948, 'n_charged_off': 11957, 'n_finished': 28535, 'co_rate': 0.419}\n{'grade': 'D', 'n_loans': 62654, 'n_charged_off': 17260, 'n_finished': 53480, 'co_rate': 0.3227}\n{'grade': 'C', 'n_loans': 120567, 'n_charged_off': 23451, 'n_finished': 104616, 'co_rate': 0.2242}\n{'grade': 'B', 'n_loans': 117606, 'n_charged_off': 13929, 'n_finished': 106916, 'co_rate': 0.1303}\n{'grade': 'A', 'n_loans': 73336, 'n_charged_off': 3985, 'n_finished': 71890, 'co_rate': 0.0554}\n",
+    "files": []
+   }
+  },
+  "gschema-20261211T175956Z-97bca1": {
+   "tool": "gschema",
+   "ok": true,
+   "result": {
+    "tables": {
+     "loans": [
+      {
+       "column": "loan_id",
+       "type": "BIGINT"
+      },
+      {
+       "column": "loan_amnt",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "funded_amnt",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "term_months",
+       "type": "INTEGER"
+      },
+      {
+       "column": "int_rate",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "installment",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "grade",
+       "type": "VARCHAR"
+      },
+      {
+       "column": "sub_grade",
+       "type": "VARCHAR"
+      },
+      {
+       "column": "emp_length_yrs",
+       "type": "INTEGER"
+      },
+      {
+       "column": "home_ownership",
+       "type": "VARCHAR"
+      },
+      {
+       "column": "annual_inc",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "verification_status",
+       "type": "VARCHAR"
+      },
+      {
+       "column": "issue_date",
+       "type": "DATE"
+      },
+      {
+       "column": "issue_year",
+       "type": "BIGINT"
+      },
+      {
+       "column": "loan_status",
+       "type": "VARCHAR"
+      },
+      {
+       "column": "purpose",
+       "type": "VARCHAR"
+      },
+      {
+       "column": "addr_state",
+       "type": "VARCHAR"
+      },
+      {
+       "column": "dti",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "delinq_2yrs",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "fico_mid",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "inq_last_6mths",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "mths_since_last_delinq",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "open_acc",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "pub_rec",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "revol_bal",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "revol_util",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "total_acc",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "mort_acc",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "pub_rec_bankruptcies",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "credit_history_months",
+       "type": "BIGINT"
+      },
+      {
+       "column": "application_type",
+       "type": "VARCHAR"
+      },
+      {
+       "column": "total_pymnt",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "total_rec_prncp",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "total_rec_int",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "recoveries",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "default_flag",
+       "type": "INTEGER"
+      }
+     ],
+     "loans_model": [
+      {
+       "column": "loan_id",
+       "type": "BIGINT"
+      },
+      {
+       "column": "issue_year",
+       "type": "BIGINT"
+      },
+      {
+       "column": "default_flag",
+       "type": "INTEGER"
+      },
+      {
+       "column": "split",
+       "type": "VARCHAR"
+      },
+      {
+       "column": "loan_amnt",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "term_months",
+       "type": "INTEGER"
+      },
+      {
+       "column": "int_rate",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "installment",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "grade",
+       "type": "VARCHAR"
+      },
+      {
+       "column": "sub_grade",
+       "type": "VARCHAR"
+      },
+      {
+       "column": "emp_length_yrs",
+       "type": "INTEGER"
+      },
+      {
+       "column": "home_ownership",
+       "type": "VARCHAR"
+      },
+      {
+       "column": "annual_inc",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "verification_status",
+       "type": "VARCHAR"
+      },
+      {
+       "column": "purpose",
+       "type": "VARCHAR"
+      },
+      {
+       "column": "dti",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "delinq_2yrs",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "fico_mid",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "inq_last_6mths",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "mths_since_last_delinq",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "open_acc",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "pub_rec",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "revol_bal",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "revol_util",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "total_acc",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "mort_acc",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "pub_rec_bankruptcies",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "credit_history_months",
+       "type": "BIGINT"
+      },
+      {
+       "column": "application_type",
+       "type": "VARCHAR"
+      }
+     ],
+     "loans_model_24m": [
+      {
+       "column": "loan_id",
+       "type": "BIGINT"
+      },
+      {
+       "column": "issue_year",
+       "type": "BIGINT"
+      },
+      {
+       "column": "default_24m",
+       "type": "INTEGER"
+      },
+      {
+       "column": "split",
+       "type": "VARCHAR"
+      },
+      {
+       "column": "loan_amnt",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "term_months",
+       "type": "INTEGER"
+      },
+      {
+       "column": "int_rate",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "installment",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "grade",
+       "type": "VARCHAR"
+      },
+      {
+       "column": "sub_grade",
+       "type": "VARCHAR"
+      },
+      {
+       "column": "emp_length_yrs",
+       "type": "INTEGER"
+      },
+      {
+       "column": "home_ownership",
+       "type": "VARCHAR"
+      },
+      {
+       "column": "annual_inc",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "verification_status",
+       "type": "VARCHAR"
+      },
+      {
+       "column": "purpose",
+       "type": "VARCHAR"
+      },
+      {
+       "column": "dti",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "delinq_2yrs",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "fico_mid",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "inq_last_6mths",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "mths_since_last_delinq",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "open_acc",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "pub_rec",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "revol_bal",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "revol_util",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "total_acc",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "mort_acc",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "pub_rec_bankruptcies",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "credit_history_months",
+       "type": "BIGINT"
+      },
+      {
+       "column": "application_type",
+       "type": "VARCHAR"
+      }
+     ]
+    }
+   }
+  },
+  "gsql-20261211T180000Z-81c358": {
+   "tool": "gsql",
+   "ok": true,
+   "result": {
+    "columns": [
+     "grade",
+     "n_loans",
+     "n_charged_off",
+     "n_finished",
+     "co_rate"
+    ],
+    "rows": [
+     [
+      "G",
+      2167,
+      1027,
+      1896,
+      0.5417
+     ],
+     [
+      "F",
+      9817,
+      4194,
+      8212,
+      0.5107
+     ],
+     [
+      "E",
+      34948,
+      11957,
+      28535,
+      0.419
+     ],
+     [
+      "D",
+      62654,
+      17260,
+      53480,
+      0.3227
+     ],
+     [
+      "C",
+      120567,
+      23451,
+      104616,
+      0.2242
+     ],
+     [
+      "B",
+      117606,
+      13929,
+      106916,
+      0.1303
+     ],
+     [
+      "A",
+      73336,
+      3985,
+      71890,
+      0.0554
+     ]
+    ],
+    "row_count": 7,
+    "truncated": false,
+    "dropped_small_groups": 0,
+    "original_sql": "SELECT grade, count(*) AS n_loans, sum(CASE WHEN loan_status='Charged Off' THEN 1 ELSE 0 END) AS n_charged_off, sum(CASE WHEN loan_status IN ('Fully Paid','Charged Off') THEN 1 ELSE 0 END) AS n_finished, round(sum(CASE WHEN loan_status='Charged Off' THEN 1 ELSE 0 END)*1.0/sum(CASE WHEN loan_status IN ('Fully Paid','Charged Off') THEN 1 ELSE 0 END),4) AS co_rate FROM loans WHERE issue_year=2015 GROUP BY grade ORDER BY co_rate DESC",
+    "executed_sql": "SELECT grade, count_star() AS n_loans, sum(CASE  WHEN ((loan_status = 'Charged Off')) THEN (1) ELSE 0 END) AS n_charged_off, sum(CASE  WHEN ((loan_status IN ('Fully Paid', 'Charged Off'))) THEN (1) ELSE 0 END) AS n_finished, round(((sum(CASE  WHEN ((loan_status = 'Charged Off')) THEN (1) ELSE 0 END) * 1.0) / sum(CASE  WHEN ((loan_status IN ('Fully Paid', 'Charged Off'))) THEN (1) ELSE 0 END)), 4) AS co_rate, count_star() AS _guard_n, count_star() FILTER (WHERE COALESCE((loan_status = 'Charged Off'), false)) AS _guard_c0, count_star() FILTER (WHERE COALESCE((NOT COALESCE((loan_status = 'Charged Off'), false)), false)) AS _guard_c1, count_star() FILTER (WHERE COALESCE((loan_status IN ('Fully Paid', 'Charged Off')), false)) AS _guard_c2, count_star() FILTER (WHERE COALESCE((NOT COALESCE((loan_status IN ('Fully Paid', 'Charged Off')), false)), false)) AS _guard_c3 FROM loans WHERE (issue_year = 2015) GROUP BY grade ORDER BY co_rate DESC"
+   }
+  }
+ }
+}

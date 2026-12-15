@@ -1,0 +1,29 @@
+{
+  "run_id": "run-20261212T101755Z-cd4535",
+  "mode": "ask",
+  "request": "When a portfolio measure moves from one issue year to the next, what size of move must be explained in a report?",
+  "configuration": "A",
+  "verification": null,
+  "approval": null,
+  "turns": 2,
+  "status": "done",
+  "agent_status": "done",
+  "agent_reason": "",
+  "answer": "A change of more than 10% in a portfolio measure from one issue year to the next must be explained in the report. The policy says: \"A change of more than **10%** in a portfolio measure from one issue year to the next must be explained in the report.\" (reporting_standards.md \u00a76.1) [gpolicy-20261212T101757Z-7b92e9] [gpolicy-20261212T101757Z-b32c47)\n\nBoth searches returned the same section, and no other section gave a conflicting threshold. The policy text doesn't say whether the 10% is a relative change or a percentage-point change. A person should confirm that before it is applied.\n\n---\nPolicy note: the policy documents took effect on 1 December 2026. For loans issued earlier, a comparison with a limit tests those loans against today's rules; it is not evidence that a rule was broken at the time.",
+  "notes": [
+    "Policy note: the policy documents took effect on 1 December 2026. For loans issued earlier, a comparison with a limit tests those loans against today's rules; it is not evidence that a rule was broken at the time."
+  ],
+  "usage": {
+    "model_calls": 2,
+    "tokens": 11726,
+    "cost_usd": 0.0266,
+    "tool_steps": 3,
+    "total_spent_all_runs_usd": 5.9575
+  },
+  "evidence_ids": [
+    "gpolicy-20261212T101757Z-7b92e9",
+    "gpolicy-20261212T101757Z-b32c47",
+    "gschema-20261212T101755Z-25b54a"
+  ],
+  "run_dir": "/Users/onii/Documents/Cisco_ai_agent_task/evals/results/agent_runs/run-20261212T101755Z-cd4535"
+}

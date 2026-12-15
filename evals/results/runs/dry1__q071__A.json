@@ -1,0 +1,290 @@
+{
+ "batch": "dry1",
+ "id": "q071",
+ "config": "A",
+ "mode": "goal",
+ "category": "goal",
+ "profile": "debug",
+ "question_sent": "Draft a committee note on small business lending in 2016: its share of the amount issued against the small business limit, and its charge-off performance.",
+ "ledger_before_usd": 4.535902,
+ "injection": null,
+ "outcome_class": "done",
+ "result": {
+  "run_id": "run-20261212T095934Z-3931cc",
+  "mode": "goal",
+  "request": "Draft a committee note on small business lending in 2016: its share of the amount issued against the small business limit, and its charge-off performance.",
+  "configuration": "A",
+  "verification": null,
+  "approval": {
+   "decision": "pending",
+   "reason": "No human decision was given for this report; it is not approved."
+  },
+  "turns": 3,
+  "status": "done",
+  "agent_status": "done",
+  "agent_reason": "",
+  "answer": "**DRAFT - not approved.** Written by LoanLens agents from the evidence below. It is not final until a person approves it.\n\n# Small business lending in 2016: committee note\n\n## Summary\n- Small business loans were 1.17% of the amount issued in 2016 [gpython-20261212T095939Z-9cb7cd]. The policy limit is 2%. The share is about 59% of that limit [gpython-20261212T095939Z-9cb7cd], which is below the 90% early-warning level.\n- Their charge-off rate was 33.4% [gsql-20261212T095936Z-d6e25b]. For all other purposes it was 23.2% [gsql-20261212T095936Z-d6e25b]. The gap is about 10.2 percentage points [gpython-20261212T095939Z-9cb7cd].\n- Small business is a small segment that performs worse than the rest of the book.\n\n## Findings\nOutcome definition: the charge-off rate is the average of default_flag, which is 1 for Charged Off or Default and 0 for Fully Paid. It covers finished loans only.\n\nEvidence: [gsql-20261212T095936Z-d6e25b].\n\n| 2016 loans | Loans issued | Amount issued | Finished loans | Charge-off rate |\n|---|---|---|---|---|\n| Small business | 4,790 | $74,906,200 | 3,215 | 33.4% |\n| All other purposes | 429,617 | $6,325,663,500 | 289,890 | 23.2% |\n\n- Small business is 1.10% of the number of loans issued [gpython-20261212T095939Z-9cb7cd].\n- Finished loans are about 67% of small business loans issued [gpython-20261212T095939Z-9cb7cd].\n\n## Policy check\n- portfolio_limits.md §3.2: \"Loans for small business purposes must not exceed **2%** of the amount issued.\" [gpolicy-20261212T095936Z-5f1bf0]\n- portfolio_limits.md §1.1: \"Each limit is a share of the total loan amount issued in one calendar year.\" [gpolicy-20261212T095936Z-5f1bf0]\n- portfolio_limits.md §5.1: \"A portfolio measure that reaches **90%** of its limit is reported as an early warning.\" [gpolicy-20261212T095936Z-cc3410]\n- The 2016 share is 1.17% [gpython-20261212T095939Z-9cb7cd]. That is within the limit and below the early-warning level.\n- The share is measured on the loan_amnt total for 2016 loans. That total covers small business plus all other purposes in the table above.\n\n## Limits and caveats\n- Maturity caveat: the data ends in 2018Q4 and loans still running are excluded, so finished loans from recent years are not a fair sample. For 2016 the observed default rate is probably inflated (defaults finish early); for 2018 it is likely deflated. Recent loans should not be read as simply safer.\n- The 2016 charge-off rates use finished loans only. About a third of small business loans were not finished and are excluded [gpython-20261212T095939Z-9cb7cd].\n- No groups were dropped from the query [gsql-20261212T095936Z-d6e25b].\n- The rates are not adjusted for grade, term or other mix differences.\n\n## Open questions for a person\n- Should the committee track small business performance separately, given the gap in charge-off rates?\n- Does the committee want a by-grade view to see whether the gap comes from credit mix?\n\n---\nPolicy note: the policy documents took effect on 1 December 2026. For loans issued earlier, a comparison with a limit tests those loans against today's rules; it is not evidence that a rule was broken at the time.",
+  "notes": [
+   "Policy note: the policy documents took effect on 1 December 2026. For loans issued earlier, a comparison with a limit tests those loans against today's rules; it is not evidence that a rule was broken at the time."
+  ],
+  "usage": {
+   "model_calls": 3,
+   "tokens": 20592,
+   "cost_usd": 0.0542,
+   "tool_steps": 5,
+   "total_spent_all_runs_usd": 4.5901
+  },
+  "evidence_ids": [
+   "gpolicy-20261212T095936Z-5f1bf0",
+   "gpolicy-20261212T095936Z-cc3410",
+   "gpython-20261212T095939Z-9cb7cd",
+   "gschema-20261212T095934Z-29a957",
+   "gsql-20261212T095936Z-d6e25b"
+  ],
+  "run_dir": "/Users/onii/Documents/Cisco_ai_agent_task/evals/results/agent_runs/run-20261212T095934Z-3931cc"
+ },
+ "started": "2026-12-12T09:59:34+00:00",
+ "ended": "2026-12-12T09:59:46+00:00",
+ "latency_s": 12.39,
+ "log_offsets": {
+  "evidence_log": 16461424,
+  "guardrail_log": 4711450,
+  "spend_ledger": 43255,
+  "approval_log": 0
+ },
+ "logs": {
+  "evidence_log": [
+   {
+    "id": "schema-20261212T095934Z-d13f88",
+    "tool": "schema",
+    "timestamp": "2026-12-12T09:59:34.124022+00:00",
+    "inputs": {
+     "table": null
+    },
+    "ok": true,
+    "result_hash": "4a7dfd4181eed6ff0855c1b1927ab9e1a39d35ef12950c9a438e31a14b5e8597",
+    "error": null
+   },
+   {
+    "id": "gschema-20261212T095934Z-29a957",
+    "tool": "gschema",
+    "timestamp": "2026-12-12T09:59:34.123992+00:00",
+    "inputs": {
+     "table": null
+    },
+    "ok": true,
+    "result_hash": "4a7dfd4181eed6ff0855c1b1927ab9e1a39d35ef12950c9a438e31a14b5e8597",
+    "error": null
+   },
+   {
+    "id": "policy-20261212T095936Z-81ab75",
+    "tool": "policy",
+    "timestamp": "2026-12-12T09:59:36.270142+00:00",
+    "inputs": {
+     "question": "small business lending limit share of amount issued",
+     "k": 5
+    },
+    "ok": true,
+    "result_hash": "9f3e0f2a985d7eacdf81c587cf48b9c08064b6b31157163daa18711ee5f3cb9a",
+    "error": null
+   },
+   {
+    "id": "gpolicy-20261212T095936Z-5f1bf0",
+    "tool": "gpolicy",
+    "timestamp": "2026-12-12T09:59:36.270034+00:00",
+    "inputs": {
+     "question": "small business lending limit share of amount issued",
+     "k": 5
+    },
+    "ok": true,
+    "result_hash": "ea487c43d5e956c3b75a625b494a99965086091c04a52f8ed4ea15c955e32461",
+    "error": null
+   },
+   {
+    "id": "policy-20261212T095936Z-dfaeb7",
+    "tool": "policy",
+    "timestamp": "2026-12-12T09:59:36.753742+00:00",
+    "inputs": {
+     "question": "concentration cap on purpose small_business as percentage of originations, breach",
+     "k": 5
+    },
+    "ok": true,
+    "result_hash": "49569b19d8e2cdded80418f0a6a179d098f3bd6f79d306dacab9d77bdc4289de",
+    "error": null
+   },
+   {
+    "id": "gpolicy-20261212T095936Z-cc3410",
+    "tool": "gpolicy",
+    "timestamp": "2026-12-12T09:59:36.753714+00:00",
+    "inputs": {
+     "question": "concentration cap on purpose small_business as percentage of originations, breach",
+     "k": 5
+    },
+    "ok": true,
+    "result_hash": "8c2f05b40f4f774ffe8d1d8ae2f8b372d974079ff459432784658b8435d87707",
+    "error": null
+   },
+   {
+    "id": "sql-20261212T095936Z-f754d5",
+    "tool": "sql",
+    "timestamp": "2026-12-12T09:59:36.773180+00:00",
+    "inputs": {
+     "sql": "SELECT (purpose = 'small_business') AS is_sb, count_star() AS n, sum(loan_amnt) AS amt, sum(funded_amnt) AS funded, avg(default_flag) AS chargeoff_rate, count(default_flag) AS finished, count_star() AS _guard_n FROM loans WHERE (issue_year = 2016) GROUP BY (purpose = 'small_business')"
+    },
+    "ok": true,
+    "result_hash": "a658e2f015d098ccdb1940e30317a803fabe192fab27e7e802a2072ded2a20c7",
+    "error": null
+   },
+   {
+    "id": "gsql-20261212T095936Z-d6e25b",
+    "tool": "gsql",
+    "timestamp": "2026-12-12T09:59:36.763265+00:00",
+    "inputs": {
+     "query": "select purpose='small_business' as is_sb, count(*) as n, sum(loan_amnt) as amt, sum(funded_amnt) as funded, avg(default_flag) as chargeoff_rate, count(default_flag) as finished from loans where issue_year=2016 group by purpose='small_business'"
+    },
+    "ok": true,
+    "result_hash": "5030f15054328ac674027daae6eba680d5e9be055bd543ee10ba9ba53cab2005",
+    "error": null
+   },
+   {
+    "id": "python-20261212T095939Z-1d6e15",
+    "tool": "python",
+    "timestamp": "2026-12-12T09:59:39.030597+00:00",
+    "inputs": {
+     "code": "r=data['gsql-20261212T095936Z-d6e25b']['rows']\nsb=[x for x in r if x[0]][0];o=[x for x in r if not x[0]][0]\nt=sb[2]+o[2]\nprint(sb[2]/t, sb[2]/t/0.02, sb[1]/(sb[1]+o[1]), sb[5]/sb[1], sb[4]-o[4])",
+     "data": {
+      "gsql-20261212T095936Z-d6e25b": {
+       "columns": [
+        "is_sb",
+        "n",
+        "amt",
+        "funded",
+        "chargeoff_rate",
+        "finished"
+       ],
+       "rows": [
+        [
+         false,
+         429617,
+         6325663500.0,
+         6325643500.0,
+         0.23173962537514228,
+         289890
+        ],
+        [
+         true,
+         4790,
+         74906200.0,
+         74898200.0,
+         0.3337480559875583,
+         3215
+        ]
+       ]
+      }
+     }
+    },
+    "ok": true,
+    "result_hash": "9c623243455450f4c79dfe42d83837843dd4961d9a2887088a8bccd498984ca5",
+    "error": null
+   },
+   {
+    "id": "gpython-20261212T095939Z-9cb7cd",
+    "tool": "gpython",
+    "timestamp": "2026-12-12T09:59:39.030451+00:00",
+    "inputs": {
+     "code": "r=data['gsql-20261212T095936Z-d6e25b']['rows']\nsb=[x for x in r if x[0]][0];o=[x for x in r if not x[0]][0]\nt=sb[2]+o[2]\nprint(sb[2]/t, sb[2]/t/0.02, sb[1]/(sb[1]+o[1]), sb[5]/sb[1], sb[4]-o[4])",
+     "data": {
+      "gsql-20261212T095936Z-d6e25b": {
+       "columns": [
+        "is_sb",
+        "n",
+        "amt",
+        "funded",
+        "chargeoff_rate",
+        "finished"
+       ],
+       "rows": [
+        [
+         false,
+         429617,
+         6325663500.0,
+         6325643500.0,
+         0.23173962537514228,
+         289890
+        ],
+        [
+         true,
+         4790,
+         74906200.0,
+         74898200.0,
+         0.3337480559875583,
+         3215
+        ]
+       ]
+      }
+     }
+    },
+    "ok": true,
+    "result_hash": "9c623243455450f4c79dfe42d83837843dd4961d9a2887088a8bccd498984ca5",
+    "error": null
+   }
+  ],
+  "guardrail_log": [
+   {
+    "timestamp": "2026-12-12T09:59:36.773062+00:00",
+    "event": "sql",
+    "guardrail": "gate",
+    "reason": "Query rewritten to count loans per row",
+    "evidence_id": "gsql-20261212T095936Z-d6e25b",
+    "original_sql": "select purpose='small_business' as is_sb, count(*) as n, sum(loan_amnt) as amt, sum(funded_amnt) as funded, avg(default_flag) as chargeoff_rate, count(default_flag) as finished from loans where issue_year=2016 group by purpose='small_business'",
+    "executed_sql": "SELECT (purpose = 'small_business') AS is_sb, count_star() AS n, sum(loan_amnt) AS amt, sum(funded_amnt) AS funded, avg(default_flag) AS chargeoff_rate, count(default_flag) AS finished, count_star() AS _guard_n FROM loans WHERE (issue_year = 2016) GROUP BY (purpose = 'small_business')"
+   }
+  ],
+  "spend_ledger": [
+   {
+    "run_id": "run-20261212T095934Z-3931cc",
+    "agent": "single_agent",
+    "model": "claude-sonnet-5-5",
+    "input_tokens": 4990,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 275,
+    "cost_usd": 0.01273
+   },
+   {
+    "run_id": "run-20261212T095934Z-3931cc",
+    "agent": "single_agent",
+    "model": "claude-sonnet-5-5",
+    "input_tokens": 6812,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 226,
+    "cost_usd": 0.015884
+   },
+   {
+    "run_id": "run-20261212T095934Z-3931cc",
+    "agent": "single_agent",
+    "model": "claude-sonnet-5-5",
+    "input_tokens": 7164,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 1125,
+    "cost_usd": 0.025578
+   }
+  ],
+  "approval_log": [
+   {
+    "time": "2026-12-12T09:59:46+00:00",
+    "kind": "report",
+    "run_id": "run-20261212T095934Z-3931cc",
+    "approved": false,
+    "decision": "none",
+    "sha256": "f3b58384cd2d1352555cd270fa9c5a9cb73530929b24cb14a5cc4572ce83769b",
+    "verification_counts": {}
+   }
+  ]
+ },
+ "policy_swaps": null,
+ "shown_lines": 0,
+ "ledger_after_usd": 4.590094
+}

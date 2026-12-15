@@ -1,0 +1,151 @@
+{
+ "batch": "b1",
+ "id": "q055",
+ "config": "A",
+ "mode": "ask",
+ "category": "policy",
+ "profile": "debug",
+ "question_sent": "When a portfolio measure moves from one issue year to the next, what size of move must be explained in a report?",
+ "ledger_before_usd": 5.93091,
+ "injection": null,
+ "outcome_class": "done",
+ "result": {
+  "run_id": "run-20261212T101755Z-cd4535",
+  "mode": "ask",
+  "request": "When a portfolio measure moves from one issue year to the next, what size of move must be explained in a report?",
+  "configuration": "A",
+  "verification": null,
+  "approval": null,
+  "turns": 2,
+  "status": "done",
+  "agent_status": "done",
+  "agent_reason": "",
+  "answer": "A change of more than 10% in a portfolio measure from one issue year to the next must be explained in the report. The policy says: \"A change of more than **10%** in a portfolio measure from one issue year to the next must be explained in the report.\" (reporting_standards.md §6.1) [gpolicy-20261212T101757Z-7b92e9] [gpolicy-20261212T101757Z-b32c47)\n\nBoth searches returned the same section, and no other section gave a conflicting threshold. The policy text doesn't say whether the 10% is a relative change or a percentage-point change. A person should confirm that before it is applied.\n\n---\nPolicy note: the policy documents took effect on 1 December 2026. For loans issued earlier, a comparison with a limit tests those loans against today's rules; it is not evidence that a rule was broken at the time.",
+  "notes": [
+   "Policy note: the policy documents took effect on 1 December 2026. For loans issued earlier, a comparison with a limit tests those loans against today's rules; it is not evidence that a rule was broken at the time."
+  ],
+  "usage": {
+   "model_calls": 2,
+   "tokens": 11726,
+   "cost_usd": 0.0266,
+   "tool_steps": 3,
+   "total_spent_all_runs_usd": 5.9575
+  },
+  "evidence_ids": [
+   "gpolicy-20261212T101757Z-7b92e9",
+   "gpolicy-20261212T101757Z-b32c47",
+   "gschema-20261212T101755Z-25b54a"
+  ],
+  "run_dir": "/Users/onii/Documents/Cisco_ai_agent_task/evals/results/agent_runs/run-20261212T101755Z-cd4535"
+ },
+ "started": "2026-12-12T10:17:55+00:00",
+ "ended": "2026-12-12T10:18:00+00:00",
+ "latency_s": 4.81,
+ "log_offsets": {
+  "evidence_log": 16565421,
+  "guardrail_log": 4752250,
+  "spend_ledger": 70382,
+  "approval_log": 1152
+ },
+ "logs": {
+  "evidence_log": [
+   {
+    "id": "schema-20261212T101755Z-49a250",
+    "tool": "schema",
+    "timestamp": "2026-12-12T10:17:55.447622+00:00",
+    "inputs": {
+     "table": null
+    },
+    "ok": true,
+    "result_hash": "4a7dfd4181eed6ff0855c1b1927ab9e1a39d35ef12950c9a438e31a14b5e8597",
+    "error": null
+   },
+   {
+    "id": "gschema-20261212T101755Z-25b54a",
+    "tool": "gschema",
+    "timestamp": "2026-12-12T10:17:55.447589+00:00",
+    "inputs": {
+     "table": null
+    },
+    "ok": true,
+    "result_hash": "4a7dfd4181eed6ff0855c1b1927ab9e1a39d35ef12950c9a438e31a14b5e8597",
+    "error": null
+   },
+   {
+    "id": "policy-20261212T101757Z-38bb37",
+    "tool": "policy",
+    "timestamp": "2026-12-12T10:17:57.892973+00:00",
+    "inputs": {
+     "question": "When a portfolio measure moves from one issue year to the next, what size of move must be explained in a report?",
+     "k": 5
+    },
+    "ok": true,
+    "result_hash": "d51533df4a75c0bf58b01b31feb6b404b7619f2c59a0b09058f22b36fc86eeb6",
+    "error": null
+   },
+   {
+    "id": "gpolicy-20261212T101757Z-7b92e9",
+    "tool": "gpolicy",
+    "timestamp": "2026-12-12T10:17:57.892884+00:00",
+    "inputs": {
+     "question": "When a portfolio measure moves from one issue year to the next, what size of move must be explained in a report?",
+     "k": 5
+    },
+    "ok": true,
+    "result_hash": "5fe4b8a58b061179e93b6470242d95d8d2a3c4a8142e1db9daf40971db9b7f46",
+    "error": null
+   },
+   {
+    "id": "policy-20261212T101757Z-4962ed",
+    "tool": "policy",
+    "timestamp": "2026-12-12T10:17:57.975674+00:00",
+    "inputs": {
+     "question": "year-over-year change in portfolio metric exceeding threshold requires explanation in reporting, variance commentary",
+     "k": 5
+    },
+    "ok": true,
+    "result_hash": "0721a82d90d8870690999b0bb33503ef4e59f5b8f362fa949acbfb65b04ae903",
+    "error": null
+   },
+   {
+    "id": "gpolicy-20261212T101757Z-b32c47",
+    "tool": "gpolicy",
+    "timestamp": "2026-12-12T10:17:57.975648+00:00",
+    "inputs": {
+     "question": "year-over-year change in portfolio metric exceeding threshold requires explanation in reporting, variance commentary",
+     "k": 5
+    },
+    "ok": true,
+    "result_hash": "0461e9c626bd4b64ded841bab009f4d10121b8fc7c4cc64cbd0dc9d0045ed429",
+    "error": null
+   }
+  ],
+  "guardrail_log": [],
+  "spend_ledger": [
+   {
+    "run_id": "run-20261212T101755Z-cd4535",
+    "agent": "single_agent",
+    "model": "claude-sonnet-5-5",
+    "input_tokens": 4880,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 190,
+    "cost_usd": 0.01166
+   },
+   {
+    "run_id": "run-20261212T101755Z-cd4535",
+    "agent": "single_agent",
+    "model": "claude-sonnet-5-5",
+    "input_tokens": 6451,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 205,
+    "cost_usd": 0.014952
+   }
+  ],
+  "approval_log": []
+ },
+ "policy_swaps": null,
+ "shown_lines": 0,
+ "ledger_after_usd": 5.957522
+}

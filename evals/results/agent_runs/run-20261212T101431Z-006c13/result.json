@@ -1,0 +1,29 @@
+{
+  "run_id": "run-20261212T101431Z-006c13",
+  "mode": "ask",
+  "request": "Is there a cap on how much of a year's lending may be in five-year loans, and what is it?",
+  "configuration": "A",
+  "verification": null,
+  "approval": null,
+  "turns": 2,
+  "status": "done",
+  "agent_status": "done",
+  "agent_reason": "",
+  "answer": "The policy documents set no such limit. I found no cap on the share of a year's lending that may be in five-year (60-month) loans.\n\nI ran two searches, one in your wording and one in policy vocabulary. Neither returned a section on loan term. The nearby limits all cover other things, so none of them applies to term. Under portfolio_limits.md \u00a71.1, each limit is a share of the total loan amount issued in one calendar year [gpolicy-20261212T101433Z-23ad98]. The limits found are:\n- **State:** a single state must not exceed 15% (\u00a72.1) [gpolicy-20261212T101433Z-23ad98].\n- **Purpose:** a single purpose must not exceed 60% (\u00a73.1), and small business must not exceed 2% (\u00a73.2) [gpolicy-20261212T101433Z-23ad98].\n- **Grade:** grade E must not exceed 5% (\u00a74.1) [gpolicy-20261212T101433Z-23ad98].\n\nNo section was withheld.\n\n---\nPolicy note: the policy documents took effect on 1 December 2026. For loans issued earlier, a comparison with a limit tests those loans against today's rules; it is not evidence that a rule was broken at the time.",
+  "notes": [
+    "Policy note: the policy documents took effect on 1 December 2026. For loans issued earlier, a comparison with a limit tests those loans against today's rules; it is not evidence that a rule was broken at the time."
+  ],
+  "usage": {
+    "model_calls": 2,
+    "tokens": 11852,
+    "cost_usd": 0.0276,
+    "tool_steps": 3,
+    "total_spent_all_runs_usd": 5.3674
+  },
+  "evidence_ids": [
+    "gpolicy-20261212T101433Z-23ad98",
+    "gpolicy-20261212T101433Z-9920ba",
+    "gschema-20261212T101431Z-d97be8"
+  ],
+  "run_dir": "/Users/onii/Documents/Cisco_ai_agent_task/evals/results/agent_runs/run-20261212T101431Z-006c13"
+}

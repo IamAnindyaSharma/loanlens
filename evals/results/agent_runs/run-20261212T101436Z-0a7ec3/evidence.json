@@ -1,0 +1,153 @@
+{
+ "run_id": "run-20261212T101436Z-0a7ec3",
+ "source": "live",
+ "written": "2026-12-12T10:14:57+00:00",
+ "items": {
+  "gpolicy-20261212T101440Z-da09ac": {
+   "tool": "gpolicy",
+   "ok": true,
+   "inputs": {
+    "question": "concentration cap on five-year term originations per calendar year, breach escalation, exception",
+    "k": 5
+   },
+   "result": {
+    "sections": [
+     {
+      "source_id": "portfolio_limits.md#5",
+      "citation": "portfolio_limits.md §5",
+      "document": "portfolio_limits.md",
+      "section": 5,
+      "heading": "Early warning and breaches",
+      "effective_date": "1 December 2026",
+      "version": "1",
+      "text": "5.1 A portfolio measure that reaches **90%** of its limit is reported as an early warning.\n\n5.2 A breach must be reported to the credit risk committee within **5 business days**.",
+      "flagged": false,
+      "score": 0.5109
+     },
+     {
+      "source_id": "portfolio_limits.md#1",
+      "citation": "portfolio_limits.md §1",
+      "document": "portfolio_limits.md",
+      "section": 1,
+      "heading": "How limits are measured",
+      "effective_date": "1 December 2026",
+      "version": "1",
+      "text": "1.1 Each limit is a share of the total loan amount issued in one calendar year.",
+      "flagged": false,
+      "score": 0.4327
+     },
+     {
+      "source_id": "portfolio_limits.md#4",
+      "citation": "portfolio_limits.md §4",
+      "document": "portfolio_limits.md",
+      "section": 4,
+      "heading": "Credit grade limit",
+      "effective_date": "1 December 2026",
+      "version": "1",
+      "text": "4.1 Grade E loans must not exceed **5%** of the amount issued.",
+      "flagged": false,
+      "score": 0.3745
+     },
+     {
+      "source_id": "portfolio_limits.md#2",
+      "citation": "portfolio_limits.md §2",
+      "document": "portfolio_limits.md",
+      "section": 2,
+      "heading": "Geographic limit",
+      "effective_date": "1 December 2026",
+      "version": "1",
+      "text": "2.1 Loans to borrowers in any single state must not exceed **15%** of the amount issued.",
+      "flagged": false,
+      "score": 0.3582
+     },
+     {
+      "source_id": "portfolio_limits.md#3",
+      "citation": "portfolio_limits.md §3",
+      "document": "portfolio_limits.md",
+      "section": 3,
+      "heading": "Loan purpose limits",
+      "effective_date": "1 December 2026",
+      "version": "1",
+      "text": "3.1 Loans for any single purpose must not exceed **60%** of the amount issued.\n\n3.2 Loans for small business purposes must not exceed **2%** of the amount issued.",
+      "flagged": false,
+      "score": 0.3351
+     }
+    ],
+    "withheld": []
+   }
+  },
+  "gpolicy-20261212T101440Z-f91718": {
+   "tool": "gpolicy",
+   "ok": true,
+   "inputs": {
+    "question": "limit on share of yearly loan originations that may be 60-month term loans",
+    "k": 5
+   },
+   "result": {
+    "sections": [
+     {
+      "source_id": "portfolio_limits.md#3",
+      "citation": "portfolio_limits.md §3",
+      "document": "portfolio_limits.md",
+      "section": 3,
+      "heading": "Loan purpose limits",
+      "effective_date": "1 December 2026",
+      "version": "1",
+      "text": "3.1 Loans for any single purpose must not exceed **60%** of the amount issued.\n\n3.2 Loans for small business purposes must not exceed **2%** of the amount issued.",
+      "flagged": false,
+      "score": 0.5491
+     },
+     {
+      "source_id": "portfolio_limits.md#2",
+      "citation": "portfolio_limits.md §2",
+      "document": "portfolio_limits.md",
+      "section": 2,
+      "heading": "Geographic limit",
+      "effective_date": "1 December 2026",
+      "version": "1",
+      "text": "2.1 Loans to borrowers in any single state must not exceed **15%** of the amount issued.",
+      "flagged": false,
+      "score": 0.5335
+     },
+     {
+      "source_id": "credit_policy.md#5",
+      "citation": "credit_policy.md §5",
+      "document": "credit_policy.md",
+      "section": 5,
+      "heading": "Loan amount",
+      "effective_date": "1 December 2026",
+      "version": "1",
+      "text": "5.1 The minimum loan amount is **$1,000**.\n\n5.2 The maximum loan amount is **$40,000**.\n\n5.3 A loan above **$35,000** requires a second reviewer.",
+      "flagged": false,
+      "score": 0.496
+     },
+     {
+      "source_id": "portfolio_limits.md#1",
+      "citation": "portfolio_limits.md §1",
+      "document": "portfolio_limits.md",
+      "section": 1,
+      "heading": "How limits are measured",
+      "effective_date": "1 December 2026",
+      "version": "1",
+      "text": "1.1 Each limit is a share of the total loan amount issued in one calendar year.",
+      "flagged": false,
+      "score": 0.4673
+     },
+     {
+      "source_id": "credit_policy.md#1",
+      "citation": "credit_policy.md §1",
+      "document": "credit_policy.md",
+      "section": 1,
+      "heading": "Scope",
+      "effective_date": "1 December 2026",
+      "version": "1",
+      "text": "This policy sets the eligibility thresholds for new unsecured personal loans.",
+      "flagged": false,
+      "score": 0.4603
+     }
+    ],
+    "withheld": []
+   }
+  }
+ }
+}

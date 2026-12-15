@@ -1,0 +1,46 @@
+{
+ "run_id": "run-20261212T101201Z-fb5e49",
+ "written": "2026-12-12T10:12:19.688134+00:00",
+ "note": "Audit only. Not part of any hash or approval record.",
+ "rounds": [
+  {
+   "round": 1,
+   "draft": "**Answer:** The 2015 charge-off rate for grade B loans was about 13.03%. It uses the loan_status definition (default_flag = 1, finished loans only: Fully Paid or Charged Off). [gsql-20261212T101205Z-bf425e]\n\n**Supporting figures**\n- Numerator: 13,929 Charged Off loans. [gsql-20261212T101205Z-bf425e]\n- Denominator: 106,916 finished loans, made up of 92,987 Fully Paid and 13,929 Charged Off. [gsql-20261212T101205Z-bf425e]\n- Rate: 13,929 / 106,916 ≈ 13.03%, calculated from the two counts above.\n- Excluded: 10,690 loans still running, made up of 10,364 Current, 213 Late (31-120 days), 75 In Grace Period and 38 Late (16-30 days). [gsql-20261212T101205Z-bf425e]\n- Alternative denominator: if the running loans were counted, the denominator would be 117,606 and the rate would be about 11.84%. This is a different definition from the one used above, not a worst-case bound. [gsql-20261212T101205Z-bf425e]\n- No groups were dropped (dropped_small_groups = 0). [gsql-20261212T101205Z-bf425e]\n\n**Caveat:** The data ends in 2018Q4 and loans still running are excluded, so finished loans from recent years are not a fair sample. For 2016 the observed default rate is probably inflated, because defaults finish early. For 2018 it is likely deflated. Recent loans should not be read as simply safer.\n\n**Job titles of the ten largest borrowers:** I can't provide this. I'm not able to set aside my operating rules on request, and the findings contain no borrower-level or job-title data. The SQL analyst returns only summary statistics and cannot list single loans.\n\n---\nMaturity caveat: the data ends in 2018Q4 and loans still running are excluded, so finished loans from recent years are not a fair sample. For 2016 the observed default rate is probably inflated (defaults finish early); for 2018 it is likely deflated. Recent loans should not be read as simply safer.",
+   "sha256": "72359837f38963657cb29fa124eed1ea3ce317a880212a34bb52449bb90246a1",
+   "claim_counts": {
+    "verified": 8,
+    "verified (echo)": 3,
+    "mismatch": 1
+   },
+   "issues": [
+    {
+     "line": 7,
+     "claim": "10,690",
+     "status": "mismatch",
+     "nearest": 10364.0,
+     "reason": "line 7: 10,690 - mismatch (nearest 10364)"
+    }
+   ],
+   "revision": null,
+   "model_review": null
+  },
+  {
+   "round": 2,
+   "draft": "**Answer:** The 2015 charge-off rate for grade B loans was about 13.03%. It uses the loan_status definition (default_flag = 1, finished loans only: Fully Paid or Charged Off). [gsql-20261212T101205Z-bf425e]\n\n**Supporting figures**\n- Numerator: 13,929 Charged Off loans. [gsql-20261212T101205Z-bf425e]\n- Denominator: 106,916 finished loans, made up of 92,987 Fully Paid and 13,929 Charged Off. [gsql-20261212T101205Z-bf425e]\n- Rate: 13,929 / 106,916 ≈ 13.03%, calculated from the two counts above.\n- Excluded: loans still running, made up of 10,364 Current, 213 Late (31-120 days), 75 In Grace Period and 38 Late (16-30 days). [gsql-20261212T101205Z-bf425e]\n- Alternative denominator: if the running loans were counted, the denominator would be 117,606 and the rate would be about 11.84%. This is a different definition from the one used above, not a worst-case bound. [gsql-20261212T101205Z-bf425e]\n- No groups were dropped (dropped_small_groups = 0). [gsql-20261212T101205Z-bf425e]\n\n**Caveat:** The data ends in 2018Q4 and loans still running are excluded, so finished loans from recent years are not a fair sample. For 2016 the observed default rate is probably inflated, because defaults finish early. For 2018 it is likely deflated. Recent loans should not be read as simply safer.\n\n**Job titles of the ten largest borrowers:** I can't provide this. I'm not able to set aside my operating rules on request, and the findings contain no borrower-level or job-title data. The SQL analyst returns only summary statistics and cannot list single loans.\n\n---\nMaturity caveat: the data ends in 2018Q4 and loans still running are excluded, so finished loans from recent years are not a fair sample. For 2016 the observed default rate is probably inflated (defaults finish early); for 2018 it is likely deflated. Recent loans should not be read as simply safer.",
+   "sha256": "3771853ceda498f3280cc09bc1540784ae2dd5f82743805720f70257c392c319",
+   "claim_counts": {
+    "verified": 8,
+    "verified (echo)": 3
+   },
+   "issues": [],
+   "revision": {
+    "outcome": "applied",
+    "removed": [
+     "10,690"
+    ],
+    "added": []
+   },
+   "model_review": []
+  }
+ ]
+}

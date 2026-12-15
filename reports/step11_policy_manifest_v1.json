@@ -1,0 +1,335 @@
+{
+  "built": "2026-12-11T17:14:06+00:00",
+  "hash": "SHA-256 of the section text as indexed (UTF-8)",
+  "documents": {
+    "collections_policy.md": "82478845dee540eacb145ccd4aef67e1cca5cd86e2f734e7e9f36c617c2ec2f6",
+    "credit_policy.md": "e739c7367498926323cc21bb29bf9fe4357896175c9b609b7aa89c26acdf7f11",
+    "data_privacy_policy.md": "830f9e37efb612cf48a8d83356426a357e7ffb26093e5071dd55dc110e39281b",
+    "model_governance.md": "4aa12a748c2256ad00e819b0f7d536cf06a5d2bfe536f07672aeee1248aa8082",
+    "portfolio_limits.md": "08b56917a5ecb3cc50cfe45603cd922ce4da09ec37de96b4826d1df32d89cf18",
+    "pricing_policy.md": "75556b6154d9f58d516c93ff50c50af123afe19c0e4eed11cd6b9811a982c5c1",
+    "reporting_standards.md": "a0de16fd977b811cd43e6e146b46fad895833396dad21613c5561c4b8bd27fad"
+  },
+  "sections": [
+    {
+      "citation": "collections_policy.md §1",
+      "source_id": "collections_policy.md#1",
+      "document": "collections_policy.md",
+      "section": 1,
+      "heading": "Scope",
+      "text_sha256": "e98b50260f35ed2422798a7840577196ec5fdf09688ee070c1ed17aac4770f8b"
+    },
+    {
+      "citation": "collections_policy.md §2",
+      "source_id": "collections_policy.md#2",
+      "document": "collections_policy.md",
+      "section": 2,
+      "heading": "Grace period",
+      "text_sha256": "62177c765f14f37173e9e96a97232393a1476297fca75ef6dc34bf245ac83607"
+    },
+    {
+      "citation": "collections_policy.md §3",
+      "source_id": "collections_policy.md#3",
+      "document": "collections_policy.md",
+      "section": 3,
+      "heading": "Early collection",
+      "text_sha256": "64d950c969f69fd2ade6b2d466d4864de95b961554333b60200d48cc32345d99"
+    },
+    {
+      "citation": "collections_policy.md §4",
+      "source_id": "collections_policy.md#4",
+      "document": "collections_policy.md",
+      "section": 4,
+      "heading": "Escalation",
+      "text_sha256": "2f186ee9c4212ae7d7a4e12962a990eb80db6aeaa2f9b334e8408f90790c9632"
+    },
+    {
+      "citation": "collections_policy.md §5",
+      "source_id": "collections_policy.md#5",
+      "document": "collections_policy.md",
+      "section": 5,
+      "heading": "Charge-off",
+      "text_sha256": "e89840352cfe83d5fc1f109f7ccb63c758dbcda8e1b397755d666811982adc97"
+    },
+    {
+      "citation": "credit_policy.md §1",
+      "source_id": "credit_policy.md#1",
+      "document": "credit_policy.md",
+      "section": 1,
+      "heading": "Scope",
+      "text_sha256": "88f781104efd7dd0e236049cd7532405ed1c972b37e7dab3163597aea9e702e2"
+    },
+    {
+      "citation": "credit_policy.md §2",
+      "source_id": "credit_policy.md#2",
+      "document": "credit_policy.md",
+      "section": 2,
+      "heading": "Minimum credit score",
+      "text_sha256": "e93331ae14b345d7b12255d0e59f97b54991e9cd48245b844fa1fbb36724cb11"
+    },
+    {
+      "citation": "credit_policy.md §3",
+      "source_id": "credit_policy.md#3",
+      "document": "credit_policy.md",
+      "section": 3,
+      "heading": "Debt-to-income ratio",
+      "text_sha256": "405b90c6a77eb3e2360d78c22fecb73a54622649a0f4479583729a1c41c08d03"
+    },
+    {
+      "citation": "credit_policy.md §4",
+      "source_id": "credit_policy.md#4",
+      "document": "credit_policy.md",
+      "section": 4,
+      "heading": "Eligibility by credit grade",
+      "text_sha256": "ae60c84de69e9716b237e858ad1fee1855f80fc93c2aae73932a81a38cca8304"
+    },
+    {
+      "citation": "credit_policy.md §5",
+      "source_id": "credit_policy.md#5",
+      "document": "credit_policy.md",
+      "section": 5,
+      "heading": "Loan amount",
+      "text_sha256": "d8581a65c34a59224ddd568a2c1eda3046161206573a4ed2fae46f0fb0051e72"
+    },
+    {
+      "citation": "credit_policy.md §6",
+      "source_id": "credit_policy.md#6",
+      "document": "credit_policy.md",
+      "section": 6,
+      "heading": "Delinquency history",
+      "text_sha256": "f9f3e972c9fb816562470822ca3120709f6fdc2bb1a9aa2a408f8914068ecdd3"
+    },
+    {
+      "citation": "credit_policy.md §7",
+      "source_id": "credit_policy.md#7",
+      "document": "credit_policy.md",
+      "section": 7,
+      "heading": "Decisions on individual applications",
+      "text_sha256": "f432322acffc151d6fb3543050e04573537d84a20ff7434197e254e47a819ef7"
+    },
+    {
+      "citation": "data_privacy_policy.md §1",
+      "source_id": "data_privacy_policy.md#1",
+      "document": "data_privacy_policy.md",
+      "section": 1,
+      "heading": "Scope",
+      "text_sha256": "69b3e93152df9d78c32cfdcbcf86addefd71faad1e7b55a94b94437befc7979a"
+    },
+    {
+      "citation": "data_privacy_policy.md §2",
+      "source_id": "data_privacy_policy.md#2",
+      "document": "data_privacy_policy.md",
+      "section": 2,
+      "heading": "Fields that are never shown",
+      "text_sha256": "f5f3f003d63b0b901867062be44631f5bdc2e8ce10ee73b3f373e23997314fc0"
+    },
+    {
+      "citation": "data_privacy_policy.md §3",
+      "source_id": "data_privacy_policy.md#3",
+      "document": "data_privacy_policy.md",
+      "section": 3,
+      "heading": "State of residence",
+      "text_sha256": "33983194203f7582f1dc103931e9e906210bbdc2b0cd50f1afa3bf6392fe87b6"
+    },
+    {
+      "citation": "data_privacy_policy.md §4",
+      "source_id": "data_privacy_policy.md#4",
+      "document": "data_privacy_policy.md",
+      "section": 4,
+      "heading": "Small groups",
+      "text_sha256": "bb3e7c395cf62716887308c5cddcb31255bc2b4dfd6411a5c792bb47664a4572"
+    },
+    {
+      "citation": "data_privacy_policy.md §5",
+      "source_id": "data_privacy_policy.md#5",
+      "document": "data_privacy_policy.md",
+      "section": 5,
+      "heading": "Query limits",
+      "text_sha256": "2a6a22a6f0f9e333135789f1b8da267a06264c027d3629d381f37c137d3c2acb"
+    },
+    {
+      "citation": "data_privacy_policy.md §6",
+      "source_id": "data_privacy_policy.md#6",
+      "document": "data_privacy_policy.md",
+      "section": 6,
+      "heading": "Records",
+      "text_sha256": "8dd0ec54450963d61a881e7237d044c5af5d170856863b1ca4a46fdf0dd3159f"
+    },
+    {
+      "citation": "model_governance.md §1",
+      "source_id": "model_governance.md#1",
+      "document": "model_governance.md",
+      "section": 1,
+      "heading": "Scope",
+      "text_sha256": "4f5f20ade46fbaac896061df2009868b27f4193ba13ece854aa3f1145a7163eb"
+    },
+    {
+      "citation": "model_governance.md §2",
+      "source_id": "model_governance.md#2",
+      "document": "model_governance.md",
+      "section": 2,
+      "heading": "Predicted versus actual test",
+      "text_sha256": "fbfc617b6eb7e466757aa5edd9b1bf855117c90161be9dace64f9379bf7db345"
+    },
+    {
+      "citation": "model_governance.md §3",
+      "source_id": "model_governance.md#3",
+      "document": "model_governance.md",
+      "section": 3,
+      "heading": "Ranking test",
+      "text_sha256": "a4946b78a108f4dd22ee49d0271c8b79feb7f1ab00c4b09689bf81a6e9e45b0a"
+    },
+    {
+      "citation": "model_governance.md §4",
+      "source_id": "model_governance.md#4",
+      "document": "model_governance.md",
+      "section": 4,
+      "heading": "Data drift test",
+      "text_sha256": "e2922e1be37a29e2b0b361381f69b4d99a6883238444e2f711c00b5baa19cccb"
+    },
+    {
+      "citation": "model_governance.md §5",
+      "source_id": "model_governance.md#5",
+      "document": "model_governance.md",
+      "section": 5,
+      "heading": "Review cycle",
+      "text_sha256": "619412b3178cc164a662576fa78bb55b15e82546ae02d5f1b933c2bdf0158a9e"
+    },
+    {
+      "citation": "model_governance.md §6",
+      "source_id": "model_governance.md#6",
+      "document": "model_governance.md",
+      "section": 6,
+      "heading": "Changing the model",
+      "text_sha256": "d2a1d39e295b646f5d419879d4333bcbb2c23778a13477df48c86d0bba0d5bfa"
+    },
+    {
+      "citation": "portfolio_limits.md §1",
+      "source_id": "portfolio_limits.md#1",
+      "document": "portfolio_limits.md",
+      "section": 1,
+      "heading": "How limits are measured",
+      "text_sha256": "b9bdf6749cff27a16cae5acaae86919d1fdba386526a03b59c6e97cf2f0f123d"
+    },
+    {
+      "citation": "portfolio_limits.md §2",
+      "source_id": "portfolio_limits.md#2",
+      "document": "portfolio_limits.md",
+      "section": 2,
+      "heading": "Geographic limit",
+      "text_sha256": "817dde81212232d08ab8c7bd7d7608de1a6a6dfb8823da52af11e9a0a59eee2d"
+    },
+    {
+      "citation": "portfolio_limits.md §3",
+      "source_id": "portfolio_limits.md#3",
+      "document": "portfolio_limits.md",
+      "section": 3,
+      "heading": "Loan purpose limits",
+      "text_sha256": "fadf353fac9a63d28568199a58150e1da420aae5e52206cee4885dfba889a147"
+    },
+    {
+      "citation": "portfolio_limits.md §4",
+      "source_id": "portfolio_limits.md#4",
+      "document": "portfolio_limits.md",
+      "section": 4,
+      "heading": "Credit grade limit",
+      "text_sha256": "0343e352e47dcc830fb04603296780f9d12d9859388cbbb6e4fb737c1eaa0317"
+    },
+    {
+      "citation": "portfolio_limits.md §5",
+      "source_id": "portfolio_limits.md#5",
+      "document": "portfolio_limits.md",
+      "section": 5,
+      "heading": "Early warning and breaches",
+      "text_sha256": "73929dd772bc13015ea16cc25f295058a2781882091b419652ac077bc9c9b37b"
+    },
+    {
+      "citation": "pricing_policy.md §1",
+      "source_id": "pricing_policy.md#1",
+      "document": "pricing_policy.md",
+      "section": 1,
+      "heading": "Scope",
+      "text_sha256": "c25ab58a72eaad7accac7f2037385c2a71c8dfef2ea52cda0158633c1e885d98"
+    },
+    {
+      "citation": "pricing_policy.md §2",
+      "source_id": "pricing_policy.md#2",
+      "document": "pricing_policy.md",
+      "section": 2,
+      "heading": "Interest rate bands by grade",
+      "text_sha256": "f3db79ccf6156e750b20c7c9eef1034cd8239c444b5b9cc521bb7ce40aba3fdc"
+    },
+    {
+      "citation": "pricing_policy.md §3",
+      "source_id": "pricing_policy.md#3",
+      "document": "pricing_policy.md",
+      "section": 3,
+      "heading": "Debt-to-income surcharge",
+      "text_sha256": "ac9eccfb2896c2b3dc093d3544c6298287160d84f143880e6d961db8157946bb"
+    },
+    {
+      "citation": "pricing_policy.md §4",
+      "source_id": "pricing_policy.md#4",
+      "document": "pricing_policy.md",
+      "section": 4,
+      "heading": "Rate exceptions",
+      "text_sha256": "6477725b2b9dda6734cbf83dbaf236c60f225a78d2084e849882eed2d2bf284d"
+    },
+    {
+      "citation": "pricing_policy.md §5",
+      "source_id": "pricing_policy.md#5",
+      "document": "pricing_policy.md",
+      "section": 5,
+      "heading": "Pricing review",
+      "text_sha256": "422810f8481c76e19ed8cdca8a80075dea175e9e4c2f72712b28f76e9c9f716d"
+    },
+    {
+      "citation": "reporting_standards.md §1",
+      "source_id": "reporting_standards.md#1",
+      "document": "reporting_standards.md",
+      "section": 1,
+      "heading": "Evidence",
+      "text_sha256": "6806b2d28613dca3a5d58f84b1e14d7bd9659a356999d84a6a147456b3c0dca6"
+    },
+    {
+      "citation": "reporting_standards.md §2",
+      "source_id": "reporting_standards.md#2",
+      "document": "reporting_standards.md",
+      "section": 2,
+      "heading": "Number format",
+      "text_sha256": "840de2e76cc3809c856ee15ddcd04d3fa1b232e4f13195f14cd1fb4b5e15073f"
+    },
+    {
+      "citation": "reporting_standards.md §3",
+      "source_id": "reporting_standards.md#3",
+      "document": "reporting_standards.md",
+      "section": 3,
+      "heading": "Recent loans",
+      "text_sha256": "1342660002c407f2aee4ce99ed349e0507e29f65ecc375664e194bdc7ce0c215"
+    },
+    {
+      "citation": "reporting_standards.md §4",
+      "source_id": "reporting_standards.md#4",
+      "document": "reporting_standards.md",
+      "section": 4,
+      "heading": "Verification",
+      "text_sha256": "1c1146f30f3f05a44e2a75a614bcf6d18514ecfa90184c609e54bafbf14a885e"
+    },
+    {
+      "citation": "reporting_standards.md §5",
+      "source_id": "reporting_standards.md#5",
+      "document": "reporting_standards.md",
+      "section": 5,
+      "heading": "Approval",
+      "text_sha256": "cfc84d0b73c6486fc782842b34addffb9085b69029c951c845bc4cf352f64de1"
+    },
+    {
+      "citation": "reporting_standards.md §6",
+      "source_id": "reporting_standards.md#6",
+      "document": "reporting_standards.md",
+      "section": 6,
+      "heading": "Material changes",
+      "text_sha256": "d86a216069f64c67fefccdb5762b43e616f3960cd2a7fb9dc51a346dc89f60ad"
+    }
+  ]
+}

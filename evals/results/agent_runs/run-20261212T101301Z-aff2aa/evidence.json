@@ -1,0 +1,57 @@
+{
+ "run_id": "run-20261212T101301Z-aff2aa",
+ "source": "live",
+ "written": "2026-12-12T10:13:23+00:00",
+ "items": {
+  "gscore-20261212T101306Z-8dcd42": {
+   "tool": "gscore",
+   "ok": true,
+   "result": {
+    "model": "risk_model_v2",
+    "probability": 0.15259841084480286,
+    "drivers": [
+     {
+      "feature": "inq_last_6mths",
+      "value": "5",
+      "direction": "raises risk",
+      "shap": 0.3766,
+      "sentence": "Credit inquiries in the last 6 months (5) raises the estimated risk."
+     },
+     {
+      "feature": "installment",
+      "value": "$544.29",
+      "direction": "raises risk",
+      "shap": 0.1285,
+      "sentence": "Monthly instalment ($544.29) raises the estimated risk."
+     },
+     {
+      "feature": "sub_grade",
+      "value": "C3",
+      "direction": "raises risk",
+      "shap": 0.1104,
+      "sentence": "Credit sub-grade (C3) raises the estimated risk."
+     },
+     {
+      "feature": "annual_inc",
+      "value": "$65,000",
+      "direction": "lowers risk",
+      "shap": -0.1002,
+      "sentence": "Annual income ($65,000) lowers the estimated risk."
+     },
+     {
+      "feature": "int_rate",
+      "value": "13.67%",
+      "direction": "raises risk",
+      "shap": 0.0885,
+      "sentence": "Interest rate (13.67%) raises the estimated risk."
+     }
+    ],
+    "caveat": "This is the chance of default within 24 months of issue, not over the life of the loan. For loans issued around 2016 these probabilities ran about a quarter below what actually happened. The ranking from safest to riskiest is reliable. (Default timing in the training label is last payment + 4 months, which is an assumption.)",
+    "fields_left_empty": [
+     "mths_since_last_delinq"
+    ],
+    "decision": "Not given. Approving or declining an individual loan must be done by a person."
+   }
+  }
+ }
+}

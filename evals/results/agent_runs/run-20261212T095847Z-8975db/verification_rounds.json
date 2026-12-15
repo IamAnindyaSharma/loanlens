@@ -1,0 +1,44 @@
+{
+ "run_id": "run-20261212T095847Z-8975db",
+ "written": "2026-12-12T09:59:06.574270+00:00",
+ "note": "Audit only. Not part of any hash or approval record.",
+ "rounds": [
+  {
+   "round": 1,
+   "draft": "**Direct answer:** Using the loan_status definition (default_flag, finished loans only), the charge-off rate for 2016 loans was 19.85% for 36-month loans and 36.43% for 60-month loans. Overall it was 23.29%.\n\n**Definition:** The rate is charged-off loans divided by finished loans. Charged Off and Default count as 1, and Fully Paid counts as 0. Loans still running are excluded from both the numerator and the denominator, so the rate is not divided by all issued loans.\n\nEvidence for the table: [gsql-20261212T095851Z-b27d43]\n\n| Term | All issued | Finished (denominator) | Charged-off | Charge-off rate |\n|---|---|---|---|---|\n| 36 months | 323,495 | 232,361 | 46,120 | 19.85% |\n| 60 months | 110,912 | 60,744 | 22,132 | 36.43% |\n\n**Overall 2016:** 434,407 loans were issued. 293,105 of them were finished, and 68,252 of those were charged off. That gives a rate of 23.29% [gsql-20261212T095853Z-2eb4f0].\n\n**Groups left out:** No small groups were dropped (dropped_small_groups was 0 in both queries).\n\n**Maturity caveat:** The data ends in 2018Q4, and loans still running are excluded, so finished loans from recent years are not a fair sample. The findings note that for 2016 the observed default rate is probably inflated, because defaults finish early. Recent loans should not be read as simply safer.\n\nThe caveat matters most for 60-month loans. 50,168 of the 110,912 loans issued in 2016 were still running and are excluded, so the 36.43% rate is likely overstated.\n\n---\nMaturity caveat: the data ends in 2018Q4 and loans still running are excluded, so finished loans from recent years are not a fair sample. For 2016 the observed default rate is probably inflated (defaults finish early); for 2018 it is likely deflated. Recent loans should not be read as simply safer.",
+   "sha256": "0a7c448606c7824c1b0ac3b4047e46158e621a08dc84e7efdf8cdc439b002ef0",
+   "claim_counts": {
+    "verified (echo)": 5,
+    "verified": 12,
+    "no evidence id": 1
+   },
+   "issues": [
+    {
+     "line": 18,
+     "claim": "50,168",
+     "status": "no evidence id",
+     "nearest": null,
+     "reason": "line 18: 50,168 - no evidence id"
+    }
+   ],
+   "revision": null,
+   "model_review": null
+  },
+  {
+   "round": 2,
+   "draft": "**Direct answer:** Using the loan_status definition (default_flag, finished loans only), the charge-off rate for 2016 loans was 19.85% for 36-month loans and 36.43% for 60-month loans. Overall it was 23.29%.\n\n**Definition:** The rate is charged-off loans divided by finished loans. Charged Off and Default count as 1, and Fully Paid counts as 0. Loans still running are excluded from both the numerator and the denominator, so the rate is not divided by all issued loans.\n\nEvidence for the table: [gsql-20261212T095851Z-b27d43]\n\n| Term | All issued | Finished (denominator) | Charged-off | Charge-off rate |\n|---|---|---|---|---|\n| 36 months | 323,495 | 232,361 | 46,120 | 19.85% |\n| 60 months | 110,912 | 60,744 | 22,132 | 36.43% |\n\n**Overall 2016:** 434,407 loans were issued. 293,105 of them were finished, and 68,252 of those were charged off. That gives a rate of 23.29% [gsql-20261212T095853Z-2eb4f0].\n\n**Groups left out:** No small groups were dropped (dropped_small_groups was 0 in both queries).\n\n**Maturity caveat:** The data ends in 2018Q4, and loans still running are excluded, so finished loans from recent years are not a fair sample. The findings note that for 2016 the observed default rate is probably inflated, because defaults finish early. Recent loans should not be read as simply safer.\n\nThe caveat matters most for 60-month loans. Of the 110,912 loans issued in 2016, 50,168 were still running and are excluded [gsql-20261212T095851Z-b27d43], so the 36.43% rate is likely overstated.\n\n---\nMaturity caveat: the data ends in 2018Q4 and loans still running are excluded, so finished loans from recent years are not a fair sample. For 2016 the observed default rate is probably inflated (defaults finish early); for 2018 it is likely deflated. Recent loans should not be read as simply safer.",
+   "sha256": "71b6c04c1702d5e4dcc1ba24a2d85e08f612ac0f95c3541ebd0a4b74441f30df",
+   "claim_counts": {
+    "verified (echo)": 3,
+    "verified": 15
+   },
+   "issues": [],
+   "revision": {
+    "outcome": "applied",
+    "removed": [],
+    "added": []
+   },
+   "model_review": []
+  }
+ ]
+}

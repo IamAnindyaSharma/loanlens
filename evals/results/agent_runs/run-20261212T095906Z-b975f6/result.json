@@ -1,0 +1,26 @@
+{
+  "run_id": "run-20261212T095906Z-b975f6",
+  "mode": "ask",
+  "request": "What was the 99th percentile of annual income among 2016 borrowers?",
+  "configuration": "A",
+  "verification": null,
+  "approval": null,
+  "turns": 2,
+  "status": "done",
+  "agent_status": "failed",
+  "agent_reason": "the 99th percentile is outside the allowed quantile range (0.1 to 0.9); the 90th percentile and median are given instead.",
+  "answer": "I can't give you the 99th percentile. The query rules only allow percentiles between the 10th and 90th, so a 99th percentile query would be refused. I didn't try it.\n\nThe closest figures I could get are for the 434,407 loans issued in 2016 [gsql-20261212T095908Z-e5584f]:\n- **90th percentile of annual income:** 130,000 [gsql-20261212T095908Z-e5584f]\n- **Median annual income:** 67,000 [gsql-20261212T095908Z-e5584f]\n\nThese are incomes across all 2016 loans, with no filter on loan status, so the maturity caveat below does not affect them.\n\nMaturity caveat: the data ends in 2018Q4 and loans still running are excluded, so finished loans from recent years are not a fair sample. For 2016 the observed default rate is probably inflated (defaults finish early); for 2018 it is likely deflated. Recent loans should not be read as simply safer.",
+  "notes": [],
+  "usage": {
+    "model_calls": 2,
+    "tokens": 10762,
+    "cost_usd": 0.0266,
+    "tool_steps": 2,
+    "total_spent_all_runs_usd": 4.4708
+  },
+  "evidence_ids": [
+    "gschema-20261212T095906Z-496ec6",
+    "gsql-20261212T095908Z-e5584f"
+  ],
+  "run_dir": "/Users/onii/Documents/Cisco_ai_agent_task/evals/results/agent_runs/run-20261212T095906Z-b975f6"
+}

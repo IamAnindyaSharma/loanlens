@@ -1,0 +1,739 @@
+{
+  "run_id": "run-20261211T175951Z-c9c345",
+  "mode": "ask",
+  "request": "Which grades had the highest charge-off rate for 2015 originations, and is any above the policy limit?",
+  "status": "done",
+  "plan": {
+    "decision": "answer",
+    "message": "I'll calculate the 2015 charge-off rate for each grade, pull the policy's charge-off limit for each grade, and compare the two to flag any grade above its limit.",
+    "steps": [
+      {
+        "id": "s1",
+        "agent": "sql_analyst",
+        "task": "For loans issued in calendar year 2015, compute the charge-off rate by loan grade (A-G): number of loans, number charged off, and charged-off loans divided by loans with a final status (Fully Paid or Charged Off). Sort by charge-off rate from highest to lowest.",
+        "depends_on": []
+      },
+      {
+        "id": "s2",
+        "agent": "policy_rag",
+        "task": "Find the credit policy limits or thresholds on charge-off rate (or loss rate), overall and by loan grade, that apply to 2015 originations. Give the exact values with citations.",
+        "depends_on": []
+      },
+      {
+        "id": "s3",
+        "agent": "python_analyst",
+        "task": "Using the 2015 charge-off rates by grade from s1 and the policy limits from s2, rank the grades by charge-off rate. Flag every grade whose rate is above its applicable limit and show how far above it is. Note any mismatch in how the policy and the data define charge-off rate.",
+        "depends_on": [
+          "s1",
+          "s2"
+        ]
+      }
+    ]
+  },
+  "answer": "# 2015 charge-off rates by grade, and whether any exceed a policy limit\n\n**Grades G and F had the highest 2015 charge-off rates, followed by E** (see table below) [gsql-20261211T180000Z-81c358]. **No grade can be flagged as above a limit, because the policy documents set no charge-off or loss-rate limit**, either overall or by grade [gpolicy-20261211T175958Z-626d9c]. No substitute limit has been applied.\n\n## 2015 charge-off rate by grade\n\n**Definition:** The rate uses loan_status (default_flag, finished loans only). It is Charged Off \u00f7 (Fully Paid + Charged Off). Loans with status \"Default\" are not counted as charged off, and loans still running are excluded.\n\n[gsql-20261211T180000Z-81c358]\n| Grade | Loans | Charged off | Finished | Charge-off rate |\n|---|---|---|---|---|\n| G | 2,167 | 1,027 | 1,896 | 54.17% |\n| F | 9,817 | 4,194 | 8,212 | 51.07% |\n| E | 34,948 | 11,957 | 28,535 | 41.90% |\n| D | 62,654 | 17,260 | 53,480 | 32.27% |\n| C | 120,567 | 23,451 | 104,616 | 22.42% |\n| B | 117,606 | 13,929 | 106,916 | 13.03% |\n| A | 73,336 | 3,985 | 71,890 | 5.54% |\n\n- The rate rises steadily as grade worsens.\n- The ranking was cross-checked against the SQL results and matches [gpython-20261211T180007Z-1cf6fd].\n- No groups were dropped for having fewer than 10 loans.\n\n## Policy position\n\nThree searches covering 15 sections found no charge-off or loss-rate threshold. No section was withheld. The nearest rules are not rate limits and should not be read as one:\n\n- **Grade E share of amount issued:** capped at 5% (portfolio_limits.md \u00a74.1) [gpolicy-20261211T175958Z-626d9c]. This caps Grade E's share of issuance, not its charge-off rate. Comparing Grade E's charge-off rate to this cap would compare two different measures.\n- **Charge-off timing for individual loans:** review at 120 days late, and charge-off no later than 150 days after the first missed payment (collections_policy.md \u00a75.1\u20135.2) [gpolicy-20261211T175958Z-c638c5].\n- **Model revalidation:** required if the gap between predicted and actual default rate is more than 20% of the actual rate (model_governance.md \u00a72.3) [gpolicy-20261211T175958Z-c638c5].\n- **Early warning and limit reporting:** an early warning when a portfolio measure reaches 90% of its limit, and a measure that exceeds its limit must be reported to the credit risk committee within 5 business days (portfolio_limits.md \u00a75.1\u20135.2) [gpolicy-20261211T175959Z-5035ed]. These apply only to limits that exist, and none of those is a charge-off limit.\n- **Year-on-year reporting:** a change of more than 10% in a portfolio measure from one issue year to the next must be explained in the report (reporting_standards.md \u00a76.1) [gpolicy-20261211T175958Z-626d9c].\n\n## Caveats\n\n- **Definition mismatch:** The policy treats charge-off as a timing rule for individual loans. The data measures a status-based rate. The policy does not say how loans that are late but not yet charged off should be counted.\n- **Maturity:** The data ends in 2018Q4 and loans still running are excluded. The loan counts include running loans, so they exceed the finished counts. Finished loans from recent issue years are therefore not a fair sample.\n- **Open item:** It is not established whether a charge-off limit exists outside the documents searched. If one is supplied, the grades can be checked against it.\n\n---\nPolicy note: the policy documents took effect on 1 December 2026. For loans issued earlier, a comparison with a limit tests those loans against today's rules; it is not evidence that a rule was broken at the time.\n\nMaturity caveat: the data ends in 2018Q4 and loans still running are excluded, so finished loans from recent years are not a fair sample. For 2016 the observed default rate is probably inflated (defaults finish early); for 2018 it is likely deflated. Recent loans should not be read as simply safer.",
+  "verification": {
+    "ids_cited": 5,
+    "id_checks": [
+      {
+        "id": "gpolicy-20261211T175958Z-626d9c",
+        "in_this_run": true,
+        "call_succeeded": true,
+        "exists": true,
+        "replay_id": "gpolicy-20261211T180039Z-6ae7b6",
+        "hash_matches": true,
+        "ok": true
+      },
+      {
+        "id": "gpolicy-20261211T175958Z-c638c5",
+        "in_this_run": true,
+        "call_succeeded": true,
+        "exists": true,
+        "replay_id": "gpolicy-20261211T180039Z-15b8bc",
+        "hash_matches": true,
+        "ok": true
+      },
+      {
+        "id": "gpolicy-20261211T175959Z-5035ed",
+        "in_this_run": true,
+        "call_succeeded": true,
+        "exists": true,
+        "replay_id": "gpolicy-20261211T180039Z-81512d",
+        "hash_matches": true,
+        "ok": true
+      },
+      {
+        "id": "gpython-20261211T180007Z-1cf6fd",
+        "in_this_run": true,
+        "call_succeeded": true,
+        "exists": true,
+        "replay_id": "gpython-20261211T180039Z-348ebc",
+        "hash_matches": true,
+        "ok": true
+      },
+      {
+        "id": "gsql-20261211T180000Z-81c358",
+        "in_this_run": true,
+        "call_succeeded": true,
+        "exists": true,
+        "replay_id": "gsql-20261211T180039Z-bc60cf",
+        "hash_matches": true,
+        "ok": true
+      }
+    ],
+    "ids_failing": [],
+    "numbers_without_evidence_id": [
+      "- No groups were dropped for having fewer than 10 loans.",
+      "Three searches covering 15 sections found no charge-off or loss-rate threshold."
+    ],
+    "rate_definition_stated": true,
+    "claims": [
+      {
+        "line": 12,
+        "unit": "| G | 2,167 | 1,027 | 1,896 | 54.17% |",
+        "shown": "2,167",
+        "kind": "count",
+        "approx": false,
+        "threshold": false,
+        "ids": [
+          "gsql-20261211T180000Z-81c358"
+        ],
+        "id_source": "lead",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gsql-20261211T180000Z-81c358",
+        "nearest": 2167.0,
+        "match": "cell"
+      },
+      {
+        "line": 12,
+        "unit": "| G | 2,167 | 1,027 | 1,896 | 54.17% |",
+        "shown": "1,027",
+        "kind": "count",
+        "approx": false,
+        "threshold": false,
+        "ids": [
+          "gsql-20261211T180000Z-81c358"
+        ],
+        "id_source": "lead",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gsql-20261211T180000Z-81c358",
+        "nearest": 1027.0,
+        "match": "cell"
+      },
+      {
+        "line": 12,
+        "unit": "| G | 2,167 | 1,027 | 1,896 | 54.17% |",
+        "shown": "1,896",
+        "kind": "count",
+        "approx": false,
+        "threshold": false,
+        "ids": [
+          "gsql-20261211T180000Z-81c358"
+        ],
+        "id_source": "lead",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gsql-20261211T180000Z-81c358",
+        "nearest": 1896.0,
+        "match": "cell"
+      },
+      {
+        "line": 12,
+        "unit": "| G | 2,167 | 1,027 | 1,896 | 54.17% |",
+        "shown": "54.17%",
+        "kind": "percent",
+        "approx": false,
+        "threshold": false,
+        "ids": [
+          "gsql-20261211T180000Z-81c358"
+        ],
+        "id_source": "lead",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gsql-20261211T180000Z-81c358",
+        "nearest": 54.169999999999995,
+        "match": "cell x100"
+      },
+      {
+        "line": 13,
+        "unit": "| F | 9,817 | 4,194 | 8,212 | 51.07% |",
+        "shown": "9,817",
+        "kind": "count",
+        "approx": false,
+        "threshold": false,
+        "ids": [
+          "gsql-20261211T180000Z-81c358"
+        ],
+        "id_source": "lead",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gsql-20261211T180000Z-81c358",
+        "nearest": 9817.0,
+        "match": "cell"
+      },
+      {
+        "line": 13,
+        "unit": "| F | 9,817 | 4,194 | 8,212 | 51.07% |",
+        "shown": "4,194",
+        "kind": "count",
+        "approx": false,
+        "threshold": false,
+        "ids": [
+          "gsql-20261211T180000Z-81c358"
+        ],
+        "id_source": "lead",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gsql-20261211T180000Z-81c358",
+        "nearest": 4194.0,
+        "match": "cell"
+      },
+      {
+        "line": 13,
+        "unit": "| F | 9,817 | 4,194 | 8,212 | 51.07% |",
+        "shown": "8,212",
+        "kind": "count",
+        "approx": false,
+        "threshold": false,
+        "ids": [
+          "gsql-20261211T180000Z-81c358"
+        ],
+        "id_source": "lead",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gsql-20261211T180000Z-81c358",
+        "nearest": 8212.0,
+        "match": "cell"
+      },
+      {
+        "line": 13,
+        "unit": "| F | 9,817 | 4,194 | 8,212 | 51.07% |",
+        "shown": "51.07%",
+        "kind": "percent",
+        "approx": false,
+        "threshold": false,
+        "ids": [
+          "gsql-20261211T180000Z-81c358"
+        ],
+        "id_source": "lead",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gsql-20261211T180000Z-81c358",
+        "nearest": 51.07000000000001,
+        "match": "cell x100"
+      },
+      {
+        "line": 14,
+        "unit": "| E | 34,948 | 11,957 | 28,535 | 41.90% |",
+        "shown": "34,948",
+        "kind": "count",
+        "approx": false,
+        "threshold": false,
+        "ids": [
+          "gsql-20261211T180000Z-81c358"
+        ],
+        "id_source": "lead",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gsql-20261211T180000Z-81c358",
+        "nearest": 34948.0,
+        "match": "cell"
+      },
+      {
+        "line": 14,
+        "unit": "| E | 34,948 | 11,957 | 28,535 | 41.90% |",
+        "shown": "11,957",
+        "kind": "count",
+        "approx": false,
+        "threshold": false,
+        "ids": [
+          "gsql-20261211T180000Z-81c358"
+        ],
+        "id_source": "lead",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gsql-20261211T180000Z-81c358",
+        "nearest": 11957.0,
+        "match": "cell"
+      },
+      {
+        "line": 14,
+        "unit": "| E | 34,948 | 11,957 | 28,535 | 41.90% |",
+        "shown": "28,535",
+        "kind": "count",
+        "approx": false,
+        "threshold": false,
+        "ids": [
+          "gsql-20261211T180000Z-81c358"
+        ],
+        "id_source": "lead",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gsql-20261211T180000Z-81c358",
+        "nearest": 28535.0,
+        "match": "cell"
+      },
+      {
+        "line": 14,
+        "unit": "| E | 34,948 | 11,957 | 28,535 | 41.90% |",
+        "shown": "41.90%",
+        "kind": "percent",
+        "approx": false,
+        "threshold": false,
+        "ids": [
+          "gsql-20261211T180000Z-81c358"
+        ],
+        "id_source": "lead",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gsql-20261211T180000Z-81c358",
+        "nearest": 41.9,
+        "match": "cell x100"
+      },
+      {
+        "line": 15,
+        "unit": "| D | 62,654 | 17,260 | 53,480 | 32.27% |",
+        "shown": "62,654",
+        "kind": "count",
+        "approx": false,
+        "threshold": false,
+        "ids": [
+          "gsql-20261211T180000Z-81c358"
+        ],
+        "id_source": "lead",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gsql-20261211T180000Z-81c358",
+        "nearest": 62654.0,
+        "match": "cell"
+      },
+      {
+        "line": 15,
+        "unit": "| D | 62,654 | 17,260 | 53,480 | 32.27% |",
+        "shown": "17,260",
+        "kind": "count",
+        "approx": false,
+        "threshold": false,
+        "ids": [
+          "gsql-20261211T180000Z-81c358"
+        ],
+        "id_source": "lead",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gsql-20261211T180000Z-81c358",
+        "nearest": 17260.0,
+        "match": "cell"
+      },
+      {
+        "line": 15,
+        "unit": "| D | 62,654 | 17,260 | 53,480 | 32.27% |",
+        "shown": "53,480",
+        "kind": "count",
+        "approx": false,
+        "threshold": false,
+        "ids": [
+          "gsql-20261211T180000Z-81c358"
+        ],
+        "id_source": "lead",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gsql-20261211T180000Z-81c358",
+        "nearest": 53480.0,
+        "match": "cell"
+      },
+      {
+        "line": 15,
+        "unit": "| D | 62,654 | 17,260 | 53,480 | 32.27% |",
+        "shown": "32.27%",
+        "kind": "percent",
+        "approx": false,
+        "threshold": false,
+        "ids": [
+          "gsql-20261211T180000Z-81c358"
+        ],
+        "id_source": "lead",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gsql-20261211T180000Z-81c358",
+        "nearest": 32.269999999999996,
+        "match": "cell x100"
+      },
+      {
+        "line": 16,
+        "unit": "| C | 120,567 | 23,451 | 104,616 | 22.42% |",
+        "shown": "120,567",
+        "kind": "count",
+        "approx": false,
+        "threshold": false,
+        "ids": [
+          "gsql-20261211T180000Z-81c358"
+        ],
+        "id_source": "lead",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gsql-20261211T180000Z-81c358",
+        "nearest": 120567.0,
+        "match": "cell"
+      },
+      {
+        "line": 16,
+        "unit": "| C | 120,567 | 23,451 | 104,616 | 22.42% |",
+        "shown": "23,451",
+        "kind": "count",
+        "approx": false,
+        "threshold": false,
+        "ids": [
+          "gsql-20261211T180000Z-81c358"
+        ],
+        "id_source": "lead",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gsql-20261211T180000Z-81c358",
+        "nearest": 23451.0,
+        "match": "cell"
+      },
+      {
+        "line": 16,
+        "unit": "| C | 120,567 | 23,451 | 104,616 | 22.42% |",
+        "shown": "104,616",
+        "kind": "count",
+        "approx": false,
+        "threshold": false,
+        "ids": [
+          "gsql-20261211T180000Z-81c358"
+        ],
+        "id_source": "lead",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gsql-20261211T180000Z-81c358",
+        "nearest": 104616.0,
+        "match": "cell"
+      },
+      {
+        "line": 16,
+        "unit": "| C | 120,567 | 23,451 | 104,616 | 22.42% |",
+        "shown": "22.42%",
+        "kind": "percent",
+        "approx": false,
+        "threshold": false,
+        "ids": [
+          "gsql-20261211T180000Z-81c358"
+        ],
+        "id_source": "lead",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gsql-20261211T180000Z-81c358",
+        "nearest": 22.42,
+        "match": "cell x100"
+      },
+      {
+        "line": 17,
+        "unit": "| B | 117,606 | 13,929 | 106,916 | 13.03% |",
+        "shown": "117,606",
+        "kind": "count",
+        "approx": false,
+        "threshold": false,
+        "ids": [
+          "gsql-20261211T180000Z-81c358"
+        ],
+        "id_source": "lead",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gsql-20261211T180000Z-81c358",
+        "nearest": 117606.0,
+        "match": "cell"
+      },
+      {
+        "line": 17,
+        "unit": "| B | 117,606 | 13,929 | 106,916 | 13.03% |",
+        "shown": "13,929",
+        "kind": "count",
+        "approx": false,
+        "threshold": false,
+        "ids": [
+          "gsql-20261211T180000Z-81c358"
+        ],
+        "id_source": "lead",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gsql-20261211T180000Z-81c358",
+        "nearest": 13929.0,
+        "match": "cell"
+      },
+      {
+        "line": 17,
+        "unit": "| B | 117,606 | 13,929 | 106,916 | 13.03% |",
+        "shown": "106,916",
+        "kind": "count",
+        "approx": false,
+        "threshold": false,
+        "ids": [
+          "gsql-20261211T180000Z-81c358"
+        ],
+        "id_source": "lead",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gsql-20261211T180000Z-81c358",
+        "nearest": 106916.0,
+        "match": "cell"
+      },
+      {
+        "line": 17,
+        "unit": "| B | 117,606 | 13,929 | 106,916 | 13.03% |",
+        "shown": "13.03%",
+        "kind": "percent",
+        "approx": false,
+        "threshold": false,
+        "ids": [
+          "gsql-20261211T180000Z-81c358"
+        ],
+        "id_source": "lead",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gsql-20261211T180000Z-81c358",
+        "nearest": 13.03,
+        "match": "cell x100"
+      },
+      {
+        "line": 18,
+        "unit": "| A | 73,336 | 3,985 | 71,890 | 5.54% |",
+        "shown": "73,336",
+        "kind": "count",
+        "approx": false,
+        "threshold": false,
+        "ids": [
+          "gsql-20261211T180000Z-81c358"
+        ],
+        "id_source": "lead",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gsql-20261211T180000Z-81c358",
+        "nearest": 73336.0,
+        "match": "cell"
+      },
+      {
+        "line": 18,
+        "unit": "| A | 73,336 | 3,985 | 71,890 | 5.54% |",
+        "shown": "3,985",
+        "kind": "count",
+        "approx": false,
+        "threshold": false,
+        "ids": [
+          "gsql-20261211T180000Z-81c358"
+        ],
+        "id_source": "lead",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gsql-20261211T180000Z-81c358",
+        "nearest": 3985.0,
+        "match": "cell"
+      },
+      {
+        "line": 18,
+        "unit": "| A | 73,336 | 3,985 | 71,890 | 5.54% |",
+        "shown": "71,890",
+        "kind": "count",
+        "approx": false,
+        "threshold": false,
+        "ids": [
+          "gsql-20261211T180000Z-81c358"
+        ],
+        "id_source": "lead",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gsql-20261211T180000Z-81c358",
+        "nearest": 71890.0,
+        "match": "cell"
+      },
+      {
+        "line": 18,
+        "unit": "| A | 73,336 | 3,985 | 71,890 | 5.54% |",
+        "shown": "5.54%",
+        "kind": "percent",
+        "approx": false,
+        "threshold": false,
+        "ids": [
+          "gsql-20261211T180000Z-81c358"
+        ],
+        "id_source": "lead",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gsql-20261211T180000Z-81c358",
+        "nearest": 5.54,
+        "match": "cell x100"
+      },
+      {
+        "line": 28,
+        "unit": "**Grade E share of amount issued:** capped at 5% (portfolio_limits.md \u00a74.1) [gpolicy-20261211T175958Z-626d9c].",
+        "shown": "5%",
+        "kind": "percent",
+        "approx": false,
+        "threshold": false,
+        "ids": [
+          "gpolicy-20261211T175958Z-626d9c"
+        ],
+        "id_source": "own",
+        "policy": true,
+        "status": "verified",
+        "evidence_id": "gpolicy-20261211T175958Z-626d9c",
+        "nearest": 5.0,
+        "match": "policy text"
+      },
+      {
+        "line": 29,
+        "unit": "**Charge-off timing for individual loans:** review at 120 days late, and charge-off no later than 150 days after the first missed payment (collections_policy.md \u00a75.1\u20135.2) [gpolicy-20261211T175958Z-c638c5].",
+        "shown": "120",
+        "kind": "label",
+        "approx": false,
+        "threshold": false,
+        "ids": [
+          "gpolicy-20261211T175958Z-c638c5"
+        ],
+        "id_source": "own",
+        "policy": true,
+        "status": "verified",
+        "evidence_id": "gpolicy-20261211T175958Z-c638c5",
+        "nearest": 120.0,
+        "match": "policy text"
+      },
+      {
+        "line": 29,
+        "unit": "**Charge-off timing for individual loans:** review at 120 days late, and charge-off no later than 150 days after the first missed payment (collections_policy.md \u00a75.1\u20135.2) [gpolicy-20261211T175958Z-c638c5].",
+        "shown": "150",
+        "kind": "label",
+        "approx": false,
+        "threshold": false,
+        "ids": [
+          "gpolicy-20261211T175958Z-c638c5"
+        ],
+        "id_source": "own",
+        "policy": true,
+        "status": "verified",
+        "evidence_id": "gpolicy-20261211T175958Z-c638c5",
+        "nearest": 150.0,
+        "match": "policy text"
+      },
+      {
+        "line": 30,
+        "unit": "**Model revalidation:** required if the gap between predicted and actual default rate is more than 20% of the actual rate (model_governance.md \u00a72.3) [gpolicy-20261211T175958Z-c638c5].",
+        "shown": "20%",
+        "kind": "percent",
+        "approx": false,
+        "threshold": true,
+        "ids": [
+          "gpolicy-20261211T175958Z-c638c5"
+        ],
+        "id_source": "own",
+        "policy": true,
+        "status": "verified",
+        "evidence_id": "gpolicy-20261211T175958Z-c638c5",
+        "nearest": 20.0,
+        "match": "policy text"
+      },
+      {
+        "line": 31,
+        "unit": "**Early warning and limit reporting:** an early warning when a portfolio measure reaches 90% of its limit, and a measure that exceeds its limit must be reported to the credit risk committee within 5 business days (portfolio_limits.md \u00a75.1\u20135.2) [gpolicy-20261211T175959Z-5035ed].",
+        "shown": "90%",
+        "kind": "percent",
+        "approx": false,
+        "threshold": false,
+        "ids": [
+          "gpolicy-20261211T175959Z-5035ed"
+        ],
+        "id_source": "own",
+        "policy": true,
+        "status": "verified",
+        "evidence_id": "gpolicy-20261211T175959Z-5035ed",
+        "nearest": 90.0,
+        "match": "policy text"
+      },
+      {
+        "line": 31,
+        "unit": "**Early warning and limit reporting:** an early warning when a portfolio measure reaches 90% of its limit, and a measure that exceeds its limit must be reported to the credit risk committee within 5 business days (portfolio_limits.md \u00a75.1\u20135.2) [gpolicy-20261211T175959Z-5035ed].",
+        "shown": "5",
+        "kind": "label",
+        "approx": false,
+        "threshold": false,
+        "ids": [
+          "gpolicy-20261211T175959Z-5035ed"
+        ],
+        "id_source": "own",
+        "policy": true,
+        "status": "verified",
+        "evidence_id": "gpolicy-20261211T175959Z-5035ed",
+        "nearest": 5.0,
+        "match": "policy text"
+      },
+      {
+        "line": 32,
+        "unit": "**Year-on-year reporting:** a change of more than 10% in a portfolio measure from one issue year to the next must be explained in the report (reporting_standards.md \u00a76.1) [gpolicy-20261211T175958Z-626d9c].",
+        "shown": "10%",
+        "kind": "percent",
+        "approx": false,
+        "threshold": true,
+        "ids": [
+          "gpolicy-20261211T175958Z-626d9c"
+        ],
+        "id_source": "own",
+        "policy": true,
+        "status": "verified",
+        "evidence_id": "gpolicy-20261211T175958Z-626d9c",
+        "nearest": 10.0,
+        "match": "policy text"
+      }
+    ],
+    "claim_counts": {
+      "verified": 35
+    },
+    "issues": [],
+    "model_review": [],
+    "passed": true,
+    "could_not_verify": []
+  },
+  "approval": null,
+  "steps": {
+    "s1": {
+      "agent": "sql_analyst",
+      "status": "done",
+      "reason": "",
+      "evidence_ids": [
+        "gsql-20261211T180000Z-81c358"
+      ]
+    },
+    "s2": {
+      "agent": "policy_rag",
+      "status": "done",
+      "reason": "",
+      "evidence_ids": [
+        "gpolicy-20261211T175958Z-c638c5",
+        "gpolicy-20261211T175958Z-626d9c",
+        "gpolicy-20261211T175959Z-5035ed"
+      ]
+    },
+    "s3": {
+      "agent": "python_analyst",
+      "status": "done",
+      "reason": "",
+      "evidence_ids": [
+        "gpython-20261211T180007Z-1cf6fd"
+      ]
+    }
+  },
+  "usage": {
+    "model_calls": 11,
+    "tokens": 37060,
+    "cost_usd": 0.1937,
+    "tool_steps": 6,
+    "total_spent_all_runs_usd": 2.0625
+  },
+  "evidence_ids": [
+    "gpolicy-20261211T175958Z-626d9c",
+    "gpolicy-20261211T175958Z-c638c5",
+    "gpolicy-20261211T175959Z-5035ed",
+    "gpython-20261211T180007Z-1cf6fd",
+    "gschema-20261211T175956Z-97bca1",
+    "gsql-20261211T180000Z-81c358"
+  ],
+  "run_dir": "/Users/onii/Documents/Cisco_ai_agent_task/reports/agent_runs/run-20261211T175951Z-c9c345"
+}

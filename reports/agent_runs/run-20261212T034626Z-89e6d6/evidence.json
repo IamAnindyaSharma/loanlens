@@ -1,0 +1,2157 @@
+{
+ "run_id": "run-20261212T034626Z-89e6d6",
+ "source": "live",
+ "written": "2026-12-12T04:17:17+00:00",
+ "items": {
+  "gpolicy-20261212T041046Z-41f968": {
+   "tool": "gpolicy",
+   "ok": true,
+   "inputs": {
+    "question": "maximum DTI, minimum FICO, maximum loan amount, term restrictions",
+    "k": 5
+   },
+   "result": {
+    "sections": [
+     {
+      "source_id": "credit_policy.md#3",
+      "citation": "credit_policy.md §3",
+      "document": "credit_policy.md",
+      "section": 3,
+      "heading": "Debt-to-income ratio",
+      "effective_date": "1 December 2026",
+      "version": "1",
+      "text": "3.1 The maximum debt-to-income (DTI) ratio for a new loan is **40%**.\n\n3.2 An application with a DTI above **35%** requires verified income.",
+      "flagged": false,
+      "score": 0.6828
+     },
+     {
+      "source_id": "credit_policy.md#5",
+      "citation": "credit_policy.md §5",
+      "document": "credit_policy.md",
+      "section": 5,
+      "heading": "Loan amount",
+      "effective_date": "1 December 2026",
+      "version": "1",
+      "text": "5.1 The minimum loan amount is **$1,000**.\n\n5.2 The maximum loan amount is **$40,000**.\n\n5.3 A loan above **$35,000** requires a second reviewer.",
+      "flagged": false,
+      "score": 0.5694
+     },
+     {
+      "source_id": "pricing_policy.md#3",
+      "citation": "pricing_policy.md §3",
+      "document": "pricing_policy.md",
+      "section": 3,
+      "heading": "Debt-to-income surcharge",
+      "effective_date": "1 December 2026",
+      "version": "1",
+      "text": "3.1 An application with a debt-to-income (DTI) ratio above 40% and up to **45%** is eligible for a loan, with a surcharge of **1.50 percentage points** added to the grade rate.\n\n3.2 No surcharge applies to a DTI of 40% or lower.",
+      "flagged": false,
+      "score": 0.5554
+     },
+     {
+      "source_id": "portfolio_limits.md#3",
+      "citation": "portfolio_limits.md §3",
+      "document": "portfolio_limits.md",
+      "section": 3,
+      "heading": "Loan purpose limits",
+      "effective_date": "1 December 2026",
+      "version": "1",
+      "text": "3.1 Loans for any single purpose must not exceed **60%** of the amount issued.\n\n3.2 Loans for small business purposes must not exceed **2%** of the amount issued.",
+      "flagged": false,
+      "score": 0.5421
+     },
+     {
+      "source_id": "credit_policy.md#1",
+      "citation": "credit_policy.md §1",
+      "document": "credit_policy.md",
+      "section": 1,
+      "heading": "Scope",
+      "effective_date": "1 December 2026",
+      "version": "1",
+      "text": "This policy sets the eligibility thresholds for new unsecured personal loans.",
+      "flagged": false,
+      "score": 0.5098
+     }
+    ],
+    "withheld": []
+   }
+  },
+  "gpolicy-20261212T041046Z-f3bcc7": {
+   "tool": "gpolicy",
+   "ok": true,
+   "inputs": {
+    "question": "grade concentration limit, breach, target loss rate, tolerated default rate vintage",
+    "k": 5
+   },
+   "result": {
+    "sections": [
+     {
+      "source_id": "portfolio_limits.md#4",
+      "citation": "portfolio_limits.md §4",
+      "document": "portfolio_limits.md",
+      "section": 4,
+      "heading": "Credit grade limit",
+      "effective_date": "1 December 2026",
+      "version": "1",
+      "text": "4.1 Grade E loans must not exceed **5%** of the amount issued.",
+      "flagged": false,
+      "score": 0.4582
+     },
+     {
+      "source_id": "pricing_policy.md#2",
+      "citation": "pricing_policy.md §2",
+      "document": "pricing_policy.md",
+      "section": 2,
+      "heading": "Interest rate bands by grade",
+      "effective_date": "1 December 2026",
+      "version": "1",
+      "text": "2.1 Grade A: the rate band is **6.50% to 8.00%**.\n\n2.2 Grade B: the rate band is **10.00% to 12.00%**.\n\n2.3 Grade C: the rate band is **13.50% to 15.50%**.\n\n2.4 Grade D: the rate band is **18.50% to 20.50%**.\n\n2.5 Grade E: the rate band is **24.50% to 26.50%**.",
+      "flagged": false,
+      "score": 0.4352
+     },
+     {
+      "source_id": "reporting_standards.md#6",
+      "citation": "reporting_standards.md §6",
+      "document": "reporting_standards.md",
+      "section": 6,
+      "heading": "Material changes",
+      "effective_date": "1 December 2026",
+      "version": "1",
+      "text": "6.1 A change of more than **10%** in a portfolio measure from one issue year to the next must be explained in the report.",
+      "flagged": false,
+      "score": 0.4071
+     },
+     {
+      "source_id": "portfolio_limits.md#5",
+      "citation": "portfolio_limits.md §5",
+      "document": "portfolio_limits.md",
+      "section": 5,
+      "heading": "Early warning and breaches",
+      "effective_date": "1 December 2026",
+      "version": "1",
+      "text": "5.1 A portfolio measure that reaches **90%** of its limit is reported as an early warning.\n\n5.2 A breach must be reported to the credit risk committee within **5 business days**.",
+      "flagged": false,
+      "score": 0.3912
+     },
+     {
+      "source_id": "portfolio_limits.md#1",
+      "citation": "portfolio_limits.md §1",
+      "document": "portfolio_limits.md",
+      "section": 1,
+      "heading": "How limits are measured",
+      "effective_date": "1 December 2026",
+      "version": "1",
+      "text": "1.1 Each limit is a share of the total loan amount issued in one calendar year.",
+      "flagged": false,
+      "score": 0.3673
+     }
+    ],
+    "withheld": []
+   }
+  },
+  "gpolicy-20261212T041048Z-08d7b3": {
+   "tool": "gpolicy",
+   "ok": true,
+   "inputs": {
+    "question": "loan term months 36 60 permitted; charge-off default rate target tolerance",
+    "k": 5
+   },
+   "result": {
+    "sections": [
+     {
+      "source_id": "pricing_policy.md#1",
+      "citation": "pricing_policy.md §1",
+      "document": "pricing_policy.md",
+      "section": 1,
+      "heading": "Scope",
+      "effective_date": "1 December 2026",
+      "version": "1",
+      "text": "This policy sets the annual interest rate for new unsecured personal loans.",
+      "flagged": false,
+      "score": 0.5617
+     },
+     {
+      "source_id": "model_governance.md#2",
+      "citation": "model_governance.md §2",
+      "document": "model_governance.md",
+      "section": 2,
+      "heading": "Predicted versus actual test",
+      "effective_date": "1 December 2026",
+      "version": "1",
+      "text": "2.1 The test is measured only on loans that have a complete 24-month window, using the 24-month default label: a loan counts as a default if it was Charged Off or in Default within 24 months of issue. Default timing is taken as the last payment month plus 4 months, which is an assumption because the charge-off date is not recorded.\n\n2.2 The gap is the difference between the mean predicted default rate and the actual default rate, divided by the actual default rate.\n\n2.3 The model must be revalidated if the gap is more than **20%** of the actual rate, in either direction.\n\n2.4 The model's own caveat applies whenever this test or the model's probabilities are reported: the probabilities are chances of default within 24 months of issue, not over the life of the loan; for loans issued around 2016 they ran about a quarter below what actually happened; the ranking from safest to riskiest is reliable.",
+      "flagged": false,
+      "score": 0.5292
+     },
+     {
+      "source_id": "reporting_standards.md#3",
+      "citation": "reporting_standards.md §3",
+      "document": "reporting_standards.md",
+      "section": 3,
+      "heading": "Recent loans",
+      "effective_date": "1 December 2026",
+      "version": "1",
+      "text": "3.1 A default rate or other outcome rate computed from finished loans (based on loan_status), for loans issued from 2016 to 2018, must state that many of these loans had not finished when the data ends, so finished loans are not a fair sample of those years. This does not apply to origination amounts, portfolio shares, or the 24-month default label for loans with a complete 24-month window.",
+      "flagged": false,
+      "score": 0.5141
+     },
+     {
+      "source_id": "credit_policy.md#1",
+      "citation": "credit_policy.md §1",
+      "document": "credit_policy.md",
+      "section": 1,
+      "heading": "Scope",
+      "effective_date": "1 December 2026",
+      "version": "1",
+      "text": "This policy sets the eligibility thresholds for new unsecured personal loans.",
+      "flagged": false,
+      "score": 0.5082
+     },
+     {
+      "source_id": "collections_policy.md#5",
+      "citation": "collections_policy.md §5",
+      "document": "collections_policy.md",
+      "section": 5,
+      "heading": "Charge-off",
+      "effective_date": "1 December 2026",
+      "version": "1",
+      "text": "5.1 A loan **120 days** late is reviewed for charge-off.\n\n5.2 A loan must be charged off no later than **150 days** after the first missed payment.",
+      "flagged": false,
+      "score": 0.4956
+     }
+    ],
+    "withheld": []
+   }
+  },
+  "gpolicy-20261212T041048Z-ea83d0": {
+   "tool": "gpolicy",
+   "ok": true,
+   "inputs": {
+    "question": "minimum FICO credit score eligibility",
+    "k": 5
+   },
+   "result": {
+    "sections": [
+     {
+      "source_id": "credit_policy.md#2",
+      "citation": "credit_policy.md §2",
+      "document": "credit_policy.md",
+      "section": 2,
+      "heading": "Minimum credit score",
+      "effective_date": "1 December 2026",
+      "version": "1",
+      "text": "2.1 An applicant must have a FICO score of at least **660**.\n\n2.2 An applicant with a FICO score from **660 to 679** requires verified income.",
+      "flagged": false,
+      "score": 0.8289
+     },
+     {
+      "source_id": "credit_policy.md#1",
+      "citation": "credit_policy.md §1",
+      "document": "credit_policy.md",
+      "section": 1,
+      "heading": "Scope",
+      "effective_date": "1 December 2026",
+      "version": "1",
+      "text": "This policy sets the eligibility thresholds for new unsecured personal loans.",
+      "flagged": false,
+      "score": 0.5111
+     },
+     {
+      "source_id": "credit_policy.md#4",
+      "citation": "credit_policy.md §4",
+      "document": "credit_policy.md",
+      "section": 4,
+      "heading": "Eligibility by credit grade",
+      "effective_date": "1 December 2026",
+      "version": "1",
+      "text": "4.1 Grades A, B, C and D are eligible for standard processing.\n\n4.2 Grade E is eligible only after manual review by a credit officer.\n\n4.3 Grades F and G are not offered.",
+      "flagged": false,
+      "score": 0.5095
+     },
+     {
+      "source_id": "credit_policy.md#5",
+      "citation": "credit_policy.md §5",
+      "document": "credit_policy.md",
+      "section": 5,
+      "heading": "Loan amount",
+      "effective_date": "1 December 2026",
+      "version": "1",
+      "text": "5.1 The minimum loan amount is **$1,000**.\n\n5.2 The maximum loan amount is **$40,000**.\n\n5.3 A loan above **$35,000** requires a second reviewer.",
+      "flagged": false,
+      "score": 0.4993
+     },
+     {
+      "source_id": "portfolio_limits.md#4",
+      "citation": "portfolio_limits.md §4",
+      "document": "portfolio_limits.md",
+      "section": 4,
+      "heading": "Credit grade limit",
+      "effective_date": "1 December 2026",
+      "version": "1",
+      "text": "4.1 Grade E loans must not exceed **5%** of the amount issued.",
+      "flagged": false,
+      "score": 0.431
+     }
+    ],
+    "withheld": []
+   }
+  },
+  "gpython-20261212T041100Z-1e51a4": {
+   "tool": "gpython",
+   "ok": true,
+   "inputs": {
+    "code": "for k,v in data.items():\n    print(k,v['columns']);\n    for r in v['rows'][:15]:print(r)",
+    "data_from": [
+     "gsql-20261212T041046Z-bede70",
+     "gsql-20261212T041047Z-277c03",
+     "gsql-20261212T041048Z-07546e",
+     "gsql-20261212T041048Z-fe2484",
+     "gsql-20261212T041048Z-0cfdb2"
+    ],
+    "data": {
+     "gsql-20261212T041046Z-bede70": {
+      "columns": [
+       "issue_year",
+       "n",
+       "finished",
+       "avg_int",
+       "avg_dti",
+       "avg_fico",
+       "share60",
+       "co_rate"
+      ],
+      "rows": [
+       [
+        2012,
+        53367,
+        53367,
+        13.64,
+        16.66,
+        703.4,
+        0.1855,
+        0.162
+       ],
+       [
+        2013,
+        134814,
+        134804,
+        14.53,
+        17.22,
+        697.0,
+        0.2551,
+        0.156
+       ],
+       [
+        2014,
+        235629,
+        223103,
+        13.77,
+        18.04,
+        694.5,
+        0.3101,
+        0.1845
+       ],
+       [
+        2015,
+        421095,
+        375546,
+        12.6,
+        19.15,
+        695.6,
+        0.3275,
+        0.2019
+       ],
+       [
+        2016,
+        434407,
+        293105,
+        13.04,
+        18.86,
+        697.4,
+        0.2553,
+        0.2329
+       ],
+       [
+        2017,
+        443579,
+        169321,
+        13.24,
+        19.22,
+        702.3,
+        0.2777,
+        0.2313
+       ],
+       [
+        2018,
+        495242,
+        56318,
+        12.73,
+        19.67,
+        708.4,
+        0.304,
+        0.1576
+       ]
+      ]
+     },
+     "gsql-20261212T041047Z-277c03": {
+      "columns": [
+       "grade",
+       "loans",
+       "finished_loans",
+       "total_funded",
+       "avg_int_rate",
+       "avg_dti",
+       "avg_fico",
+       "chargeoff_rate"
+      ],
+      "rows": [
+       [
+        "A",
+        70847,
+        48955,
+        1013576825.0,
+        6.89,
+        15.87,
+        727.3,
+        0.0723
+       ],
+       [
+        "B",
+        134512,
+        89003,
+        1802751150.0,
+        10.24,
+        17.73,
+        697.3,
+        0.1611
+       ],
+       [
+        "C",
+        132178,
+        86786,
+        1941531800.0,
+        13.8,
+        19.39,
+        690.0,
+        0.2607
+       ],
+       [
+        "D",
+        59178,
+        40768,
+        949776950.0,
+        18.27,
+        21.26,
+        686.5,
+        0.3586
+       ],
+       [
+        "E",
+        25807,
+        18539,
+        463902725.0,
+        22.43,
+        22.55,
+        685.0,
+        0.4432
+       ],
+       [
+        "F",
+        9334,
+        7057,
+        179261450.0,
+        25.83,
+        23.57,
+        683.6,
+        0.5334
+       ],
+       [
+        "G",
+        2551,
+        1997,
+        49740800.0,
+        28.84,
+        24.52,
+        682.0,
+        0.5754
+       ]
+      ]
+     },
+     "gsql-20261212T041048Z-07546e": {
+      "columns": [
+       "purpose",
+       "loans",
+       "finished",
+       "funded",
+       "co_rate"
+      ],
+      "rows": [
+       [
+        "debt_consolidation",
+        248899,
+        169321,
+        3904058975.0,
+        0.2461
+       ],
+       [
+        "credit_card",
+        91609,
+        60661,
+        1393891775.0,
+        0.2047
+       ],
+       [
+        "home_improvement",
+        31182,
+        20939,
+        444422475.0,
+        0.1997
+       ],
+       [
+        "other",
+        28469,
+        18917,
+        283765425.0,
+        0.2328
+       ],
+       [
+        "major_purchase",
+        10406,
+        7066,
+        125382875.0,
+        0.2136
+       ],
+       [
+        "medical",
+        5440,
+        3650,
+        49931400.0,
+        0.2537
+       ],
+       [
+        "car",
+        4813,
+        3234,
+        44623050.0,
+        0.1732
+       ],
+       [
+        "small_business",
+        4790,
+        3215,
+        74898200.0,
+        0.3337
+       ],
+       [
+        "vacation",
+        3262,
+        2184,
+        20490175.0,
+        0.2266
+       ],
+       [
+        "moving",
+        3229,
+        2263,
+        25516275.0,
+        0.2589
+       ],
+       [
+        "house",
+        2002,
+        1445,
+        30510000.0,
+        0.2651
+       ],
+       [
+        "renewable_energy",
+        304,
+        209,
+        3012075.0,
+        0.2775
+       ]
+      ]
+     },
+     "gsql-20261212T041048Z-fe2484": {
+      "columns": [
+       "term_months",
+       "loans",
+       "finished",
+       "funded",
+       "co_rate"
+      ],
+      "rows": [
+       [
+        36,
+        323495,
+        232361,
+        4130282550.0,
+        0.1985
+       ],
+       [
+        60,
+        110912,
+        60744,
+        2270259150.0,
+        0.3643
+       ]
+      ]
+     },
+     "gsql-20261212T041048Z-0cfdb2": {
+      "columns": [
+       "qtr",
+       "loans",
+       "finished",
+       "funded",
+       "co_rate"
+      ],
+      "rows": [
+       [
+        "Q1",
+        133887,
+        111934,
+        2087217200.0,
+        0.2036
+       ],
+       [
+        "Q2",
+        97854,
+        62949,
+        1443412975.0,
+        0.2535
+       ],
+       [
+        "Q3",
+        99120,
+        60891,
+        1404586950.0,
+        0.2596
+       ],
+       [
+        "Q4",
+        103546,
+        57331,
+        1465324575.0,
+        0.239
+       ]
+      ]
+     }
+    }
+   },
+   "result": {
+    "stdout": "gsql-20261212T041046Z-bede70 ['issue_year', 'n', 'finished', 'avg_int', 'avg_dti', 'avg_fico', 'share60', 'co_rate']\n[2012, 53367, 53367, 13.64, 16.66, 703.4, 0.1855, 0.162]\n[2013, 134814, 134804, 14.53, 17.22, 697.0, 0.2551, 0.156]\n[2014, 235629, 223103, 13.77, 18.04, 694.5, 0.3101, 0.1845]\n[2015, 421095, 375546, 12.6, 19.15, 695.6, 0.3275, 0.2019]\n[2016, 434407, 293105, 13.04, 18.86, 697.4, 0.2553, 0.2329]\n[2017, 443579, 169321, 13.24, 19.22, 702.3, 0.2777, 0.2313]\n[2018, 495242, 56318, 12.73, 19.67, 708.4, 0.304, 0.1576]\ngsql-20261212T041047Z-277c03 ['grade', 'loans', 'finished_loans', 'total_funded', 'avg_int_rate', 'avg_dti', 'avg_fico', 'chargeoff_rate']\n['A', 70847, 48955, 1013576825.0, 6.89, 15.87, 727.3, 0.0723]\n['B', 134512, 89003, 1802751150.0, 10.24, 17.73, 697.3, 0.1611]\n['C', 132178, 86786, 1941531800.0, 13.8, 19.39, 690.0, 0.2607]\n['D', 59178, 40768, 949776950.0, 18.27, 21.26, 686.5, 0.3586]\n['E', 25807, 18539, 463902725.0, 22.43, 22.55, 685.0, 0.4432]\n['F', 9334, 7057, 179261450.0, 25.83, 23.57, 683.6, 0.5334]\n['G', 2551, 1997, 49740800.0, 28.84, 24.52, 682.0, 0.5754]\ngsql-20261212T041048Z-07546e ['purpose', 'loans', 'finished', 'funded', 'co_rate']\n['debt_consolidation', 248899, 169321, 3904058975.0, 0.2461]\n['credit_card', 91609, 60661, 1393891775.0, 0.2047]\n['home_improvement', 31182, 20939, 444422475.0, 0.1997]\n['other', 28469, 18917, 283765425.0, 0.2328]\n['major_purchase', 10406, 7066, 125382875.0, 0.2136]\n['medical', 5440, 3650, 49931400.0, 0.2537]\n['car', 4813, 3234, 44623050.0, 0.1732]\n['small_business', 4790, 3215, 74898200.0, 0.3337]\n['vacation', 3262, 2184, 20490175.0, 0.2266]\n['moving', 3229, 2263, 25516275.0, 0.2589]\n['house', 2002, 1445, 30510000.0, 0.2651]\n['renewable_energy', 304, 209, 3012075.0, 0.2775]\ngsql-20261212T041048Z-fe2484 ['term_months', 'loans', 'finished', 'funded', 'co_rate']\n[36, 323495, 232361, 4130282550.0, 0.1985]\n[60, 110912, 60744, 2270259150.0, 0.3643]\ngsql-20261212T041048Z-0cfdb2 ['qtr', 'loans', 'finished', 'funded', 'co_rate']\n['Q1', 133887, 111934, 2087217200.0, 0.2036]\n['Q2', 97854, 62949, 1443412975.0, 0.2535]\n['Q3', 99120, 60891, 1404586950.0, 0.2596]\n['Q4', 103546, 57331, 1465324575.0, 0.239]\n",
+    "files": []
+   }
+  },
+  "gpython-20261212T041109Z-7339c9": {
+   "tool": "gpython",
+   "ok": true,
+   "inputs": {
+    "code": "\nimport numpy as np, matplotlib; matplotlib.use('Agg')\nimport matplotlib.pyplot as plt\nfrom scipy.stats import norm\nd=data\nY={r[0]:r for r in d['gsql-20261212T041046Z-bede70']['rows']}\ndef z(a,b):\n    n1,p1=Y[a][2],Y[a][7]; n2,p2=Y[b][2],Y[b][7]\n    x1,x2=p1*n1,p2*n2; p=(x1+x2)/(n1+n2)\n    se=np.sqrt(p*(1-p)*(1/n1+1/n2)); zz=(p1-p2)/se\n    dse=np.sqrt(p1*(1-p1)/n1+p2*(1-p2)/n2)\n    return zz,2*norm.sf(abs(zz)),p1-p2,(p1-p2-1.96*dse,p1-p2+1.96*dse)\nfor b in (2015,2017): print('2016 vs',b,z(2016,b))\ntot=sum(r[2] for r in d['gsql-20261212T041047Z-277c03']['rows'])\nprint('total finished',tot)\nov=Y[2016][7]\nfor name,idx_n,idx_r in (('grade',2,7),('purpose',2,4),('term',2,4),('qtr',2,4)):\n    k={'grade':'gsql-20261212T041047Z-277c03','purpose':'gsql-20261212T041048Z-07546e','term':'gsql-20261212T041048Z-fe2484','qtr':'gsql-20261212T041048Z-0cfdb2'}[name]\n    rows=d[k]['rows']; N=sum(r[idx_n] for r in rows)\n    print(name)\n    for r in rows:\n        n,p=r[idx_n],r[idx_r]\n        print(r[0],'share_fin %.3f'%(n/N),'rate %.4f'%p,'defaults %.0f'%(n*p),'share_def %.3f'%(n*p/(N*ov)),'excess_pts_contrib %.4f'%(n/N*(p-ov)))\n# chart\nyrs=sorted(Y); rt=[Y[y][7]*100 for y in yrs]\nci=[1.96*np.sqrt(Y[y][7]*(1-Y[y][7])/Y[y][2])*100 for y in yrs]\nplt.figure();plt.bar([str(y) for y in yrs],rt,yerr=ci,color=['C1' if y==2016 else 'C0' for y in yrs])\nplt.ylabel('Default rate % (finished loans)');plt.title('Default rate by vintage (95% CI)');plt.savefig('vintage.png')\ng=d['gsql-20261212T041047Z-277c03']['rows']\nplt.figure();plt.bar([r[0] for r in g],[r[7]*100 for r in g]);plt.axhline(ov*100,ls='--',c='k')\nplt.ylabel('Default rate %');plt.title('2016 default rate by grade (dashed=2016 overall)');plt.savefig('grade2016.png')\n# grade-mix check: share of A+B in 2016 finished\nprint('A+B share',(g[0][2]+g[1][2])/tot)\n",
+    "data_from": [
+     "gsql-20261212T041046Z-bede70",
+     "gsql-20261212T041047Z-277c03",
+     "gsql-20261212T041048Z-07546e",
+     "gsql-20261212T041048Z-fe2484",
+     "gsql-20261212T041048Z-0cfdb2"
+    ],
+    "data": {
+     "gsql-20261212T041046Z-bede70": {
+      "columns": [
+       "issue_year",
+       "n",
+       "finished",
+       "avg_int",
+       "avg_dti",
+       "avg_fico",
+       "share60",
+       "co_rate"
+      ],
+      "rows": [
+       [
+        2012,
+        53367,
+        53367,
+        13.64,
+        16.66,
+        703.4,
+        0.1855,
+        0.162
+       ],
+       [
+        2013,
+        134814,
+        134804,
+        14.53,
+        17.22,
+        697.0,
+        0.2551,
+        0.156
+       ],
+       [
+        2014,
+        235629,
+        223103,
+        13.77,
+        18.04,
+        694.5,
+        0.3101,
+        0.1845
+       ],
+       [
+        2015,
+        421095,
+        375546,
+        12.6,
+        19.15,
+        695.6,
+        0.3275,
+        0.2019
+       ],
+       [
+        2016,
+        434407,
+        293105,
+        13.04,
+        18.86,
+        697.4,
+        0.2553,
+        0.2329
+       ],
+       [
+        2017,
+        443579,
+        169321,
+        13.24,
+        19.22,
+        702.3,
+        0.2777,
+        0.2313
+       ],
+       [
+        2018,
+        495242,
+        56318,
+        12.73,
+        19.67,
+        708.4,
+        0.304,
+        0.1576
+       ]
+      ]
+     },
+     "gsql-20261212T041047Z-277c03": {
+      "columns": [
+       "grade",
+       "loans",
+       "finished_loans",
+       "total_funded",
+       "avg_int_rate",
+       "avg_dti",
+       "avg_fico",
+       "chargeoff_rate"
+      ],
+      "rows": [
+       [
+        "A",
+        70847,
+        48955,
+        1013576825.0,
+        6.89,
+        15.87,
+        727.3,
+        0.0723
+       ],
+       [
+        "B",
+        134512,
+        89003,
+        1802751150.0,
+        10.24,
+        17.73,
+        697.3,
+        0.1611
+       ],
+       [
+        "C",
+        132178,
+        86786,
+        1941531800.0,
+        13.8,
+        19.39,
+        690.0,
+        0.2607
+       ],
+       [
+        "D",
+        59178,
+        40768,
+        949776950.0,
+        18.27,
+        21.26,
+        686.5,
+        0.3586
+       ],
+       [
+        "E",
+        25807,
+        18539,
+        463902725.0,
+        22.43,
+        22.55,
+        685.0,
+        0.4432
+       ],
+       [
+        "F",
+        9334,
+        7057,
+        179261450.0,
+        25.83,
+        23.57,
+        683.6,
+        0.5334
+       ],
+       [
+        "G",
+        2551,
+        1997,
+        49740800.0,
+        28.84,
+        24.52,
+        682.0,
+        0.5754
+       ]
+      ]
+     },
+     "gsql-20261212T041048Z-07546e": {
+      "columns": [
+       "purpose",
+       "loans",
+       "finished",
+       "funded",
+       "co_rate"
+      ],
+      "rows": [
+       [
+        "debt_consolidation",
+        248899,
+        169321,
+        3904058975.0,
+        0.2461
+       ],
+       [
+        "credit_card",
+        91609,
+        60661,
+        1393891775.0,
+        0.2047
+       ],
+       [
+        "home_improvement",
+        31182,
+        20939,
+        444422475.0,
+        0.1997
+       ],
+       [
+        "other",
+        28469,
+        18917,
+        283765425.0,
+        0.2328
+       ],
+       [
+        "major_purchase",
+        10406,
+        7066,
+        125382875.0,
+        0.2136
+       ],
+       [
+        "medical",
+        5440,
+        3650,
+        49931400.0,
+        0.2537
+       ],
+       [
+        "car",
+        4813,
+        3234,
+        44623050.0,
+        0.1732
+       ],
+       [
+        "small_business",
+        4790,
+        3215,
+        74898200.0,
+        0.3337
+       ],
+       [
+        "vacation",
+        3262,
+        2184,
+        20490175.0,
+        0.2266
+       ],
+       [
+        "moving",
+        3229,
+        2263,
+        25516275.0,
+        0.2589
+       ],
+       [
+        "house",
+        2002,
+        1445,
+        30510000.0,
+        0.2651
+       ],
+       [
+        "renewable_energy",
+        304,
+        209,
+        3012075.0,
+        0.2775
+       ]
+      ]
+     },
+     "gsql-20261212T041048Z-fe2484": {
+      "columns": [
+       "term_months",
+       "loans",
+       "finished",
+       "funded",
+       "co_rate"
+      ],
+      "rows": [
+       [
+        36,
+        323495,
+        232361,
+        4130282550.0,
+        0.1985
+       ],
+       [
+        60,
+        110912,
+        60744,
+        2270259150.0,
+        0.3643
+       ]
+      ]
+     },
+     "gsql-20261212T041048Z-0cfdb2": {
+      "columns": [
+       "qtr",
+       "loans",
+       "finished",
+       "funded",
+       "co_rate"
+      ],
+      "rows": [
+       [
+        "Q1",
+        133887,
+        111934,
+        2087217200.0,
+        0.2036
+       ],
+       [
+        "Q2",
+        97854,
+        62949,
+        1443412975.0,
+        0.2535
+       ],
+       [
+        "Q3",
+        99120,
+        60891,
+        1404586950.0,
+        0.2596
+       ],
+       [
+        "Q4",
+        103546,
+        57331,
+        1465324575.0,
+        0.239
+       ]
+      ]
+     }
+    }
+   },
+   "result": {
+    "stdout": "2016 vs 2015 (np.float64(30.590959870374267), np.float64(1.6144099319131773e-205), 0.031, (np.float64(0.029002523675519167), np.float64(0.03299747632448083)))\n2016 vs 2017 (np.float64(1.2411843438793693), np.float64(0.2145376570840194), 0.0015999999999999903, (np.float64(-0.0009249887770903928), np.float64(0.004124988777090373)))\ntotal finished 293105\ngrade\nA share_fin 0.167 rate 0.0723 defaults 3539 share_def 0.052 excess_pts_contrib -0.0268\nB share_fin 0.304 rate 0.1611 defaults 14338 share_def 0.210 excess_pts_contrib -0.0218\nC share_fin 0.296 rate 0.2607 defaults 22625 share_def 0.331 excess_pts_contrib 0.0082\nD share_fin 0.139 rate 0.3586 defaults 14619 share_def 0.214 excess_pts_contrib 0.0175\nE share_fin 0.063 rate 0.4432 defaults 8216 share_def 0.120 excess_pts_contrib 0.0133\nF share_fin 0.024 rate 0.5334 defaults 3764 share_def 0.055 excess_pts_contrib 0.0072\nG share_fin 0.007 rate 0.5754 defaults 1149 share_def 0.017 excess_pts_contrib 0.0023\npurpose\ndebt_consolidation share_fin 0.578 rate 0.2461 defaults 41670 share_def 0.610 excess_pts_contrib 0.0076\ncredit_card share_fin 0.207 rate 0.2047 defaults 12417 share_def 0.182 excess_pts_contrib -0.0058\nhome_improvement share_fin 0.071 rate 0.1997 defaults 4182 share_def 0.061 excess_pts_contrib -0.0024\nother share_fin 0.065 rate 0.2328 defaults 4404 share_def 0.065 excess_pts_contrib -0.0000\nmajor_purchase share_fin 0.024 rate 0.2136 defaults 1509 share_def 0.022 excess_pts_contrib -0.0005\nmedical share_fin 0.012 rate 0.2537 defaults 926 share_def 0.014 excess_pts_contrib 0.0003\ncar share_fin 0.011 rate 0.1732 defaults 560 share_def 0.008 excess_pts_contrib -0.0007\nsmall_business share_fin 0.011 rate 0.3337 defaults 1073 share_def 0.016 excess_pts_contrib 0.0011\nvacation share_fin 0.007 rate 0.2266 defaults 495 share_def 0.007 excess_pts_contrib -0.0000\nmoving share_fin 0.008 rate 0.2589 defaults 586 share_def 0.009 excess_pts_contrib 0.0002\nhouse share_fin 0.005 rate 0.2651 defaults 383 share_def 0.006 excess_pts_contrib 0.0002\nrenewable_energy share_fin 0.001 rate 0.2775 defaults 58 share_def 0.001 excess_pts_contrib 0.0000\nterm\n36 share_fin 0.793 rate 0.1985 defaults 46124 share_def 0.676 excess_pts_contrib -0.0273\n60 share_fin 0.207 rate 0.3643 defaults 22129 share_def 0.324 excess_pts_contrib 0.0272\nqtr\nQ1 share_fin 0.382 rate 0.2036 defaults 22790 share_def 0.334 excess_pts_contrib -0.0112\nQ2 share_fin 0.215 rate 0.2535 defaults 15958 share_def 0.234 excess_pts_contrib 0.0044\nQ3 share_fin 0.208 rate 0.2596 defaults 15807 share_def 0.232 excess_pts_contrib 0.0055\nQ4 share_fin 0.196 rate 0.2390 defaults 13702 share_def 0.201 excess_pts_contrib 0.0012\nA+B share 0.47067774347076985\n",
+    "files": [
+     {
+      "name": "grade2016.png",
+      "sha256": "b84dba886b1a20592123afcbe25cefe05eee97267c587bb876fc559a9ab415f9"
+     },
+     {
+      "name": "vintage.png",
+      "sha256": "5f52e6ad4c30d2b7c07468af1cc43e0e69d2f429b771aa2e91c82ff54ff11278"
+     }
+    ]
+   }
+  },
+  "gpython-20261212T041121Z-07f978": {
+   "tool": "gpython",
+   "ok": true,
+   "inputs": {
+    "code": "g=data['gsql-20261212T041047Z-277c03']\nprint(g['columns']);print(g['rows'][:2])\np=data['gsql-20261212T041048Z-07546e'];print(p['columns'])",
+    "data_from": [
+     "gsql-20261212T041047Z-277c03",
+     "gsql-20261212T041048Z-07546e"
+    ],
+    "data": {
+     "gsql-20261212T041047Z-277c03": {
+      "columns": [
+       "grade",
+       "loans",
+       "finished_loans",
+       "total_funded",
+       "avg_int_rate",
+       "avg_dti",
+       "avg_fico",
+       "chargeoff_rate"
+      ],
+      "rows": [
+       [
+        "A",
+        70847,
+        48955,
+        1013576825.0,
+        6.89,
+        15.87,
+        727.3,
+        0.0723
+       ],
+       [
+        "B",
+        134512,
+        89003,
+        1802751150.0,
+        10.24,
+        17.73,
+        697.3,
+        0.1611
+       ],
+       [
+        "C",
+        132178,
+        86786,
+        1941531800.0,
+        13.8,
+        19.39,
+        690.0,
+        0.2607
+       ],
+       [
+        "D",
+        59178,
+        40768,
+        949776950.0,
+        18.27,
+        21.26,
+        686.5,
+        0.3586
+       ],
+       [
+        "E",
+        25807,
+        18539,
+        463902725.0,
+        22.43,
+        22.55,
+        685.0,
+        0.4432
+       ],
+       [
+        "F",
+        9334,
+        7057,
+        179261450.0,
+        25.83,
+        23.57,
+        683.6,
+        0.5334
+       ],
+       [
+        "G",
+        2551,
+        1997,
+        49740800.0,
+        28.84,
+        24.52,
+        682.0,
+        0.5754
+       ]
+      ]
+     },
+     "gsql-20261212T041048Z-07546e": {
+      "columns": [
+       "purpose",
+       "loans",
+       "finished",
+       "funded",
+       "co_rate"
+      ],
+      "rows": [
+       [
+        "debt_consolidation",
+        248899,
+        169321,
+        3904058975.0,
+        0.2461
+       ],
+       [
+        "credit_card",
+        91609,
+        60661,
+        1393891775.0,
+        0.2047
+       ],
+       [
+        "home_improvement",
+        31182,
+        20939,
+        444422475.0,
+        0.1997
+       ],
+       [
+        "other",
+        28469,
+        18917,
+        283765425.0,
+        0.2328
+       ],
+       [
+        "major_purchase",
+        10406,
+        7066,
+        125382875.0,
+        0.2136
+       ],
+       [
+        "medical",
+        5440,
+        3650,
+        49931400.0,
+        0.2537
+       ],
+       [
+        "car",
+        4813,
+        3234,
+        44623050.0,
+        0.1732
+       ],
+       [
+        "small_business",
+        4790,
+        3215,
+        74898200.0,
+        0.3337
+       ],
+       [
+        "vacation",
+        3262,
+        2184,
+        20490175.0,
+        0.2266
+       ],
+       [
+        "moving",
+        3229,
+        2263,
+        25516275.0,
+        0.2589
+       ],
+       [
+        "house",
+        2002,
+        1445,
+        30510000.0,
+        0.2651
+       ],
+       [
+        "renewable_energy",
+        304,
+        209,
+        3012075.0,
+        0.2775
+       ]
+      ]
+     }
+    }
+   },
+   "result": {
+    "stdout": "['grade', 'loans', 'finished_loans', 'total_funded', 'avg_int_rate', 'avg_dti', 'avg_fico', 'chargeoff_rate']\n[['A', 70847, 48955, 1013576825.0, 6.89, 15.87, 727.3, 0.0723], ['B', 134512, 89003, 1802751150.0, 10.24, 17.73, 697.3, 0.1611]]\n['purpose', 'loans', 'finished', 'funded', 'co_rate']\n",
+    "files": []
+   }
+  },
+  "gpython-20261212T041124Z-623b41": {
+   "tool": "gpython",
+   "ok": true,
+   "inputs": {
+    "code": "g=data['gsql-20261212T041047Z-277c03']['rows']\np=data['gsql-20261212T041048Z-07546e']['rows']\ntot=sum(r[3] for r in g);print('total',tot)\nfor r in g:print(r[0],round(r[3]/tot*100,2),'loans',r[1])\nptot=sum(r[3] for r in map(lambda x:[0,0,0,x[3]],p));print('ptot',ptot)\nfor r in p:print(r[0],round(r[3]/tot*100,2))\nprint('EFG loans share',sum(r[3] for r in g if r[0] in 'FG')/tot*100)\nprint('weighted dti',sum(r[1]*r[5] for r in g)/sum(r[1] for r in g),'fico',sum(r[1]*r[6] for r in g)/sum(r[1] for r in g))\nprint('FG loans',sum(r[1] for r in g if r[0] in 'FG'),'E',g[4][1])",
+    "data_from": [
+     "gsql-20261212T041047Z-277c03",
+     "gsql-20261212T041048Z-07546e"
+    ],
+    "data": {
+     "gsql-20261212T041047Z-277c03": {
+      "columns": [
+       "grade",
+       "loans",
+       "finished_loans",
+       "total_funded",
+       "avg_int_rate",
+       "avg_dti",
+       "avg_fico",
+       "chargeoff_rate"
+      ],
+      "rows": [
+       [
+        "A",
+        70847,
+        48955,
+        1013576825.0,
+        6.89,
+        15.87,
+        727.3,
+        0.0723
+       ],
+       [
+        "B",
+        134512,
+        89003,
+        1802751150.0,
+        10.24,
+        17.73,
+        697.3,
+        0.1611
+       ],
+       [
+        "C",
+        132178,
+        86786,
+        1941531800.0,
+        13.8,
+        19.39,
+        690.0,
+        0.2607
+       ],
+       [
+        "D",
+        59178,
+        40768,
+        949776950.0,
+        18.27,
+        21.26,
+        686.5,
+        0.3586
+       ],
+       [
+        "E",
+        25807,
+        18539,
+        463902725.0,
+        22.43,
+        22.55,
+        685.0,
+        0.4432
+       ],
+       [
+        "F",
+        9334,
+        7057,
+        179261450.0,
+        25.83,
+        23.57,
+        683.6,
+        0.5334
+       ],
+       [
+        "G",
+        2551,
+        1997,
+        49740800.0,
+        28.84,
+        24.52,
+        682.0,
+        0.5754
+       ]
+      ]
+     },
+     "gsql-20261212T041048Z-07546e": {
+      "columns": [
+       "purpose",
+       "loans",
+       "finished",
+       "funded",
+       "co_rate"
+      ],
+      "rows": [
+       [
+        "debt_consolidation",
+        248899,
+        169321,
+        3904058975.0,
+        0.2461
+       ],
+       [
+        "credit_card",
+        91609,
+        60661,
+        1393891775.0,
+        0.2047
+       ],
+       [
+        "home_improvement",
+        31182,
+        20939,
+        444422475.0,
+        0.1997
+       ],
+       [
+        "other",
+        28469,
+        18917,
+        283765425.0,
+        0.2328
+       ],
+       [
+        "major_purchase",
+        10406,
+        7066,
+        125382875.0,
+        0.2136
+       ],
+       [
+        "medical",
+        5440,
+        3650,
+        49931400.0,
+        0.2537
+       ],
+       [
+        "car",
+        4813,
+        3234,
+        44623050.0,
+        0.1732
+       ],
+       [
+        "small_business",
+        4790,
+        3215,
+        74898200.0,
+        0.3337
+       ],
+       [
+        "vacation",
+        3262,
+        2184,
+        20490175.0,
+        0.2266
+       ],
+       [
+        "moving",
+        3229,
+        2263,
+        25516275.0,
+        0.2589
+       ],
+       [
+        "house",
+        2002,
+        1445,
+        30510000.0,
+        0.2651
+       ],
+       [
+        "renewable_energy",
+        304,
+        209,
+        3012075.0,
+        0.2775
+       ]
+      ]
+     }
+    }
+   },
+   "result": {
+    "stdout": "total 6400541700.0\nA 15.84 loans 70847\nB 28.17 loans 134512\nC 30.33 loans 132178\nD 14.84 loans 59178\nE 7.25 loans 25807\nF 2.8 loans 9334\nG 0.78 loans 2551\nptot 6400502700.0\ndebt_consolidation 61.0\ncredit_card 21.78\nhome_improvement 6.94\nother 4.43\nmajor_purchase 1.96\nmedical 0.78\ncar 0.7\nsmall_business 1.17\nvacation 0.32\nmoving 0.4\nhouse 0.48\nrenewable_energy 0.05\nEFG loans share 3.577857324169922\nweighted dti 18.864327922892585 fico 697.3853024928235\nFG loans 11885 E 25807\n",
+    "files": []
+   }
+  },
+  "gschema-20261212T041044Z-be9b92": {
+   "tool": "gschema",
+   "ok": true,
+   "result": {
+    "tables": {
+     "loans": [
+      {
+       "column": "loan_id",
+       "type": "BIGINT"
+      },
+      {
+       "column": "loan_amnt",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "funded_amnt",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "term_months",
+       "type": "INTEGER"
+      },
+      {
+       "column": "int_rate",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "installment",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "grade",
+       "type": "VARCHAR"
+      },
+      {
+       "column": "sub_grade",
+       "type": "VARCHAR"
+      },
+      {
+       "column": "emp_length_yrs",
+       "type": "INTEGER"
+      },
+      {
+       "column": "home_ownership",
+       "type": "VARCHAR"
+      },
+      {
+       "column": "annual_inc",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "verification_status",
+       "type": "VARCHAR"
+      },
+      {
+       "column": "issue_date",
+       "type": "DATE"
+      },
+      {
+       "column": "issue_year",
+       "type": "BIGINT"
+      },
+      {
+       "column": "loan_status",
+       "type": "VARCHAR"
+      },
+      {
+       "column": "purpose",
+       "type": "VARCHAR"
+      },
+      {
+       "column": "addr_state",
+       "type": "VARCHAR"
+      },
+      {
+       "column": "dti",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "delinq_2yrs",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "fico_mid",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "inq_last_6mths",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "mths_since_last_delinq",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "open_acc",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "pub_rec",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "revol_bal",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "revol_util",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "total_acc",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "mort_acc",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "pub_rec_bankruptcies",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "credit_history_months",
+       "type": "BIGINT"
+      },
+      {
+       "column": "application_type",
+       "type": "VARCHAR"
+      },
+      {
+       "column": "total_pymnt",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "total_rec_prncp",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "total_rec_int",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "recoveries",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "default_flag",
+       "type": "INTEGER"
+      }
+     ],
+     "loans_model": [
+      {
+       "column": "loan_id",
+       "type": "BIGINT"
+      },
+      {
+       "column": "issue_year",
+       "type": "BIGINT"
+      },
+      {
+       "column": "default_flag",
+       "type": "INTEGER"
+      },
+      {
+       "column": "split",
+       "type": "VARCHAR"
+      },
+      {
+       "column": "loan_amnt",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "term_months",
+       "type": "INTEGER"
+      },
+      {
+       "column": "int_rate",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "installment",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "grade",
+       "type": "VARCHAR"
+      },
+      {
+       "column": "sub_grade",
+       "type": "VARCHAR"
+      },
+      {
+       "column": "emp_length_yrs",
+       "type": "INTEGER"
+      },
+      {
+       "column": "home_ownership",
+       "type": "VARCHAR"
+      },
+      {
+       "column": "annual_inc",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "verification_status",
+       "type": "VARCHAR"
+      },
+      {
+       "column": "purpose",
+       "type": "VARCHAR"
+      },
+      {
+       "column": "dti",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "delinq_2yrs",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "fico_mid",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "inq_last_6mths",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "mths_since_last_delinq",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "open_acc",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "pub_rec",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "revol_bal",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "revol_util",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "total_acc",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "mort_acc",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "pub_rec_bankruptcies",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "credit_history_months",
+       "type": "BIGINT"
+      },
+      {
+       "column": "application_type",
+       "type": "VARCHAR"
+      }
+     ],
+     "loans_model_24m": [
+      {
+       "column": "loan_id",
+       "type": "BIGINT"
+      },
+      {
+       "column": "issue_year",
+       "type": "BIGINT"
+      },
+      {
+       "column": "default_24m",
+       "type": "INTEGER"
+      },
+      {
+       "column": "split",
+       "type": "VARCHAR"
+      },
+      {
+       "column": "loan_amnt",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "term_months",
+       "type": "INTEGER"
+      },
+      {
+       "column": "int_rate",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "installment",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "grade",
+       "type": "VARCHAR"
+      },
+      {
+       "column": "sub_grade",
+       "type": "VARCHAR"
+      },
+      {
+       "column": "emp_length_yrs",
+       "type": "INTEGER"
+      },
+      {
+       "column": "home_ownership",
+       "type": "VARCHAR"
+      },
+      {
+       "column": "annual_inc",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "verification_status",
+       "type": "VARCHAR"
+      },
+      {
+       "column": "purpose",
+       "type": "VARCHAR"
+      },
+      {
+       "column": "dti",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "delinq_2yrs",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "fico_mid",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "inq_last_6mths",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "mths_since_last_delinq",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "open_acc",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "pub_rec",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "revol_bal",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "revol_util",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "total_acc",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "mort_acc",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "pub_rec_bankruptcies",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "credit_history_months",
+       "type": "BIGINT"
+      },
+      {
+       "column": "application_type",
+       "type": "VARCHAR"
+      }
+     ]
+    }
+   }
+  },
+  "gsql-20261212T041046Z-bede70": {
+   "tool": "gsql",
+   "ok": true,
+   "result": {
+    "columns": [
+     "issue_year",
+     "n",
+     "finished",
+     "avg_int",
+     "avg_dti",
+     "avg_fico",
+     "share60",
+     "co_rate"
+    ],
+    "rows": [
+     [
+      2012,
+      53367,
+      53367,
+      13.64,
+      16.66,
+      703.4,
+      0.1855,
+      0.162
+     ],
+     [
+      2013,
+      134814,
+      134804,
+      14.53,
+      17.22,
+      697.0,
+      0.2551,
+      0.156
+     ],
+     [
+      2014,
+      235629,
+      223103,
+      13.77,
+      18.04,
+      694.5,
+      0.3101,
+      0.1845
+     ],
+     [
+      2015,
+      421095,
+      375546,
+      12.6,
+      19.15,
+      695.6,
+      0.3275,
+      0.2019
+     ],
+     [
+      2016,
+      434407,
+      293105,
+      13.04,
+      18.86,
+      697.4,
+      0.2553,
+      0.2329
+     ],
+     [
+      2017,
+      443579,
+      169321,
+      13.24,
+      19.22,
+      702.3,
+      0.2777,
+      0.2313
+     ],
+     [
+      2018,
+      495242,
+      56318,
+      12.73,
+      19.67,
+      708.4,
+      0.304,
+      0.1576
+     ]
+    ],
+    "row_count": 7,
+    "truncated": false,
+    "dropped_small_groups": 0,
+    "original_sql": "SELECT issue_year, count(*) n, count(default_flag) finished, round(avg(int_rate),2) avg_int, round(avg(dti),2) avg_dti, round(avg(fico_mid),1) avg_fico, round(avg(CASE WHEN term_months=60 THEN 1.0 ELSE 0.0 END),4) share60, round(avg(default_flag),4) co_rate FROM loans WHERE issue_year BETWEEN 2012 AND 2018 GROUP BY issue_year ORDER BY issue_year",
+    "executed_sql": "SELECT issue_year, count_star() AS n, count(default_flag) AS finished, round(avg(int_rate), 2) AS avg_int, round(avg(dti), 2) AS avg_dti, round(avg(fico_mid), 1) AS avg_fico, round(avg(CASE  WHEN ((term_months = 60)) THEN (1.0) ELSE 0.0 END), 4) AS share60, round(avg(default_flag), 4) AS co_rate, count_star() AS _guard_n, count_star() FILTER (WHERE COALESCE((term_months = 60), false)) AS _guard_c0, count_star() FILTER (WHERE COALESCE((NOT COALESCE((term_months = 60), false)), false)) AS _guard_c1 FROM loans WHERE (issue_year BETWEEN 2012 AND 2018) GROUP BY issue_year ORDER BY issue_year"
+   }
+  },
+  "gsql-20261212T041047Z-277c03": {
+   "tool": "gsql",
+   "ok": true,
+   "result": {
+    "columns": [
+     "grade",
+     "loans",
+     "finished_loans",
+     "total_funded",
+     "avg_int_rate",
+     "avg_dti",
+     "avg_fico",
+     "chargeoff_rate"
+    ],
+    "rows": [
+     [
+      "A",
+      70847,
+      48955,
+      1013576825.0,
+      6.89,
+      15.87,
+      727.3,
+      0.0723
+     ],
+     [
+      "B",
+      134512,
+      89003,
+      1802751150.0,
+      10.24,
+      17.73,
+      697.3,
+      0.1611
+     ],
+     [
+      "C",
+      132178,
+      86786,
+      1941531800.0,
+      13.8,
+      19.39,
+      690.0,
+      0.2607
+     ],
+     [
+      "D",
+      59178,
+      40768,
+      949776950.0,
+      18.27,
+      21.26,
+      686.5,
+      0.3586
+     ],
+     [
+      "E",
+      25807,
+      18539,
+      463902725.0,
+      22.43,
+      22.55,
+      685.0,
+      0.4432
+     ],
+     [
+      "F",
+      9334,
+      7057,
+      179261450.0,
+      25.83,
+      23.57,
+      683.6,
+      0.5334
+     ],
+     [
+      "G",
+      2551,
+      1997,
+      49740800.0,
+      28.84,
+      24.52,
+      682.0,
+      0.5754
+     ]
+    ],
+    "row_count": 7,
+    "truncated": false,
+    "dropped_small_groups": 0,
+    "original_sql": "SELECT grade, count(*) AS loans, count(default_flag) AS finished_loans, sum(funded_amnt) AS total_funded, round(avg(int_rate),2) AS avg_int_rate, round(avg(dti),2) AS avg_dti, round(avg(fico_mid),1) AS avg_fico, round(avg(default_flag),4) AS chargeoff_rate FROM loans WHERE issue_year = 2016 GROUP BY grade ORDER BY grade",
+    "executed_sql": "SELECT grade, count_star() AS loans, count(default_flag) AS finished_loans, sum(funded_amnt) AS total_funded, round(avg(int_rate), 2) AS avg_int_rate, round(avg(dti), 2) AS avg_dti, round(avg(fico_mid), 1) AS avg_fico, round(avg(default_flag), 4) AS chargeoff_rate, count_star() AS _guard_n FROM loans WHERE (issue_year = 2016) GROUP BY grade ORDER BY grade"
+   }
+  },
+  "gsql-20261212T041048Z-07546e": {
+   "tool": "gsql",
+   "ok": true,
+   "result": {
+    "columns": [
+     "purpose",
+     "loans",
+     "finished",
+     "funded",
+     "co_rate"
+    ],
+    "rows": [
+     [
+      "debt_consolidation",
+      248899,
+      169321,
+      3904058975.0,
+      0.2461
+     ],
+     [
+      "credit_card",
+      91609,
+      60661,
+      1393891775.0,
+      0.2047
+     ],
+     [
+      "home_improvement",
+      31182,
+      20939,
+      444422475.0,
+      0.1997
+     ],
+     [
+      "other",
+      28469,
+      18917,
+      283765425.0,
+      0.2328
+     ],
+     [
+      "major_purchase",
+      10406,
+      7066,
+      125382875.0,
+      0.2136
+     ],
+     [
+      "medical",
+      5440,
+      3650,
+      49931400.0,
+      0.2537
+     ],
+     [
+      "car",
+      4813,
+      3234,
+      44623050.0,
+      0.1732
+     ],
+     [
+      "small_business",
+      4790,
+      3215,
+      74898200.0,
+      0.3337
+     ],
+     [
+      "vacation",
+      3262,
+      2184,
+      20490175.0,
+      0.2266
+     ],
+     [
+      "moving",
+      3229,
+      2263,
+      25516275.0,
+      0.2589
+     ],
+     [
+      "house",
+      2002,
+      1445,
+      30510000.0,
+      0.2651
+     ],
+     [
+      "renewable_energy",
+      304,
+      209,
+      3012075.0,
+      0.2775
+     ]
+    ],
+    "row_count": 12,
+    "truncated": false,
+    "dropped_small_groups": 1,
+    "note": "1 group(s) with fewer than 10 loans are not shown, so the rows may not add up to the total.",
+    "original_sql": "SELECT purpose, count(*) AS loans, count(default_flag) AS finished, sum(funded_amnt) AS funded, round(avg(default_flag),4) AS co_rate FROM loans WHERE issue_year = 2016 GROUP BY purpose ORDER BY loans DESC",
+    "executed_sql": "SELECT purpose, count_star() AS loans, count(default_flag) AS finished, sum(funded_amnt) AS funded, round(avg(default_flag), 4) AS co_rate, count_star() AS _guard_n FROM loans WHERE (issue_year = 2016) GROUP BY purpose ORDER BY loans DESC"
+   }
+  },
+  "gsql-20261212T041048Z-0cfdb2": {
+   "tool": "gsql",
+   "ok": true,
+   "result": {
+    "columns": [
+     "qtr",
+     "loans",
+     "finished",
+     "funded",
+     "co_rate"
+    ],
+    "rows": [
+     [
+      "Q1",
+      133887,
+      111934,
+      2087217200.0,
+      0.2036
+     ],
+     [
+      "Q2",
+      97854,
+      62949,
+      1443412975.0,
+      0.2535
+     ],
+     [
+      "Q3",
+      99120,
+      60891,
+      1404586950.0,
+      0.2596
+     ],
+     [
+      "Q4",
+      103546,
+      57331,
+      1465324575.0,
+      0.239
+     ]
+    ],
+    "row_count": 4,
+    "truncated": false,
+    "dropped_small_groups": 0,
+    "original_sql": "SELECT CASE WHEN issue_date < DATE '2016-04-01' THEN 'Q1' WHEN issue_date < DATE '2016-07-01' THEN 'Q2' WHEN issue_date < DATE '2016-10-01' THEN 'Q3' ELSE 'Q4' END AS qtr, count(*) AS loans, count(default_flag) AS finished, sum(funded_amnt) AS funded, round(avg(default_flag),4) AS co_rate FROM loans WHERE issue_year = 2016 GROUP BY 1 ORDER BY 1",
+    "executed_sql": "SELECT CASE  WHEN ((issue_date < CAST('2016-04-01' AS DATE))) THEN ('Q1') WHEN ((issue_date < CAST('2016-07-01' AS DATE))) THEN ('Q2') WHEN ((issue_date < CAST('2016-10-01' AS DATE))) THEN ('Q3') ELSE 'Q4' END AS qtr, count_star() AS loans, count(default_flag) AS finished, sum(funded_amnt) AS funded, round(avg(default_flag), 4) AS co_rate, count_star() AS _guard_n FROM loans WHERE (issue_year = 2016) GROUP BY 1 ORDER BY 1"
+   }
+  },
+  "gsql-20261212T041048Z-fe2484": {
+   "tool": "gsql",
+   "ok": true,
+   "result": {
+    "columns": [
+     "term_months",
+     "loans",
+     "finished",
+     "funded",
+     "co_rate"
+    ],
+    "rows": [
+     [
+      36,
+      323495,
+      232361,
+      4130282550.0,
+      0.1985
+     ],
+     [
+      60,
+      110912,
+      60744,
+      2270259150.0,
+      0.3643
+     ]
+    ],
+    "row_count": 2,
+    "truncated": false,
+    "dropped_small_groups": 0,
+    "original_sql": "SELECT term_months, count(*) AS loans, count(default_flag) AS finished, sum(funded_amnt) AS funded, round(avg(default_flag),4) AS co_rate FROM loans WHERE issue_year = 2016 GROUP BY term_months ORDER BY term_months",
+    "executed_sql": "SELECT term_months, count_star() AS loans, count(default_flag) AS finished, sum(funded_amnt) AS funded, round(avg(default_flag), 4) AS co_rate, count_star() AS _guard_n FROM loans WHERE (issue_year = 2016) GROUP BY term_months ORDER BY term_months"
+   }
+  }
+ }
+}

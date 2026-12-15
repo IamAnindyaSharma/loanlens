@@ -1,0 +1,25 @@
+.env
+.venv/
+__pycache__/
+
+# --- added 2026-12-13 for the GitHub push ---
+.env.*
+.DS_Store
+.pytest_cache/
+
+# data and databases (third-party Kaggle data; rebuildable)
+data/
+db/
+*.duckdb
+*.parquet
+*.csv
+*.csv.gz
+*.zip
+
+# rebuildable index and bulky tool outputs
+vectorstore/
+reports/tool_runs/
+
+# old step-by-step backup copies (kept locally, not pushed)
+*_step[0-9]*_v[0-9]*.py.txt
+*_superseded_*

@@ -1,0 +1,47 @@
+LoanLens step 6: credit policy documents
+
+Document                  Numbered sections   Numeric thresholds
+collections_policy.md             5                    7
+credit_policy.md                  7                    9
+data_privacy_policy.md            6                    4
+model_governance.md               6                    6
+portfolio_limits.md               5                    6
+pricing_policy.md                 5                   10
+reporting_standards.md            6                    4
+Total (7 documents)              40                   46
+(Thresholds counted as bolded values containing a number.)
+
+Acceptance checks
+  PASS  6 to 8 documents exist in policy_docs/ (7)
+  PASS  Every document has numbered sections
+  PASS  At least 15 numeric thresholds across the set (46)
+  PASS  Traps file lists the gap and the conflict (reports/step6_traps_v1.txt)
+
+Requested changes
+  1. Grades: the concentration limit applies to grade E only. F and G remain
+     "not offered" in the credit policy.
+  2. credit_policy.md and pricing_policy.md share the effective date 1 December 2026.
+     No document has a precedence clause.
+  3. model_governance.md section 2 measures predicted vs actual on loans with a
+     complete 24-month window, using the 24-month default label, and applies the
+     model's caveat.
+  4. Pricing bands are built around typical 2018 rates by grade (medians:
+     A 7.21, B 10.90, C 14.52, D 19.42, E 25.34).
+
+Noted, not fixed or investigated
+  In loans issued in 2018, the minimum interest rate is exactly 6.00% in grades B to F.
+
+Consequence of the 20% governance limit
+  Model v2 breaches model_governance.md section 2.3 on 2016 loans: mean predicted
+  8.96% vs actual 12.07%, a gap of about 26% of actual. Kept at 20% by user decision.
+
+Later edits (version and effective date unchanged; documents not yet indexed)
+  1. pricing_policy.md: added 4.3, the section 4 band comparisons are made before the
+     DTI surcharge is added.
+  2. reporting_standards.md 3.1: now applies only to outcome rates computed from
+     finished loans (loan_status based), not to origination amounts, portfolio shares
+     or the 24-month label with a complete window.
+  3. reporting_standards.md 4.1: tolerance is 0.01 percentage points for percentages
+     and $1 for money amounts.
+  Checks rerun after the edits: all four PASS. 7 documents, 40 numbered sections,
+  47 thresholds (was 46; reporting_standards.md now has 5). Both traps unchanged.

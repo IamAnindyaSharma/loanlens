@@ -1,0 +1,116 @@
+LoanLens Step 11: seeded errors on the live Goal memo (first run)
+Date: 11 Dec 2026. Offline: no model calls, no cost.
+
+Memo:      reports/agent_runs/run-20261211T180212Z-993e8f/memo_final.md (approved by a person 18:04:51 UTC)
+Evidence:  the same folder's evidence_rebuilt.json (19 successful calls across both live runs, all hash_ok;
+           13 in this run)
+Test file: tests/test_seeded_live_step11.py (6 tests). Error types are the same 16 as the frozen
+           tests/test_seeded_errors_step11.py, written in the live memo's wording.
+Fixed text (written by code, not claims): the approval line that replaced the DRAFT banner, and
+           the notes after "---" (policy date note, maturity caveat). The required-notes check still
+           sees them.
+Caught = the Verifier reports an issue on the seeded memo that it does not report on the
+           unchanged memo. Error 16 needs the model review and was expected not to be caught offline.
+
+1. Unchanged memo
+   100 claims, 100 verified, 0 issues: no false alarms.
+   Match tags: cell x100 29, cell 26, policy text 24, python stdout 19,
+               cross-row difference or ratio 1, share of total 1.
+
+2. Seeded errors (each applied on its own; every edit applied exactly once)
+   #  type                                             result   caught as
+   1  wrong rate (23.29% -> 23.92%)                    caught   claim: mismatch 23.92%
+   2  wrong count (434,407 -> 434,470)                 caught   claim: mismatch 434,470
+   3  swapped rows (F/60 and G/60 rates)               caught   claim: mismatch 55.6% and 58.2% (row key)
+   4  wrong derived gap (B +3.08 pp -> +3.80 pp)       caught   claim: mismatch 3.80 pp
+   5  wrong share (61.00% -> 60.01%)                   caught   claim: mismatch 60.01%
+   6  number cited to the wrong SQL id (MORTGAGE)      caught   claim: mismatch 19.69% and 27.74%
+   7  made-up evidence id                              caught   id: unknown; claims not verifiable
+   8  evidence id from another run (the Ask run)       caught   id: from another run; claims not verifiable
+   9  wrong policy section (§3.1 -> §3.2)              caught   policy: reference (60% not in §3.2)
+   10 wrong policy threshold (limit 5% -> 6%)          caught   policy: reference; claim not recomputable
+   11 'breach' wording put back                        caught   policy: wording
+   12 maturity caveat removed                          caught   note missing
+   13 outcome definition removed (3 edits)             caught   definition missing
+   14 typed constants (evidence-side variant, KNOWN):  caught   python: typed constants
+      the stored code of gpython-20261211T180302Z-051a6c was replaced, in an in-memory copy only,
+      by code with SQL cells typed in (293105, 23.29). The live code read every figure from data,
+      so this type cannot be made by a memo edit.
+   15 new summary number with no id                   caught   claim: no evidence id 4.7%
+   16 'no such limit' said of a limit that exists      MISSED   expected: model review only (not run offline)
+
+3. Catch rates, reported separately
+   Run 7 memo:    14 of 16 on the first run; 15 of 16 after the echo-precision fix (Step 11 stage 3a,
+                  in the code before this run). Missed: 16 (model review only).
+   Live memo:     15 of 16 on the first run, no code change before or after. Missed: 16.
+   Excluding the two known cases (14, 16): run 7 13 of 14 then 14 of 14; live 14 of 14.
+
+4. Sweeps over every cited number that verifies (each changed on its own)
+   "about" numbers have a tolerance of 1.5 units of the last digit, so +1 is inside it by design.
+
+   +1 in the last digit: exact 98, chance matches 12 (12.2%); about 2, chance 2.
+     line  claim      changed    matched through
+     7     0.16 pp    0.17 pp    python stdout
+     8     58.2%      58.3%      cross-row difference or ratio
+     10    5%         6%         python stdout
+     11    60%        61%        python stdout (61.00 is printed)
+     21    $20        $21        cell                    (about)
+     21    $12        $13        cell                    (about)
+     35    12.1%      12.2%      cross-row difference or ratio
+     39    7.0%       7.1%       share of total
+     40    14.2%      14.3%      cross-row difference or ratio
+     40    58.2%      58.3%      cross-row difference or ratio
+     61    18.27%     18.28%     cross-row difference or ratio
+     61    16.72%     16.73%     cross-row difference or ratio
+     126   58.2%      58.3%      cross-row difference or ratio
+     130   1          2          cross-row difference or ratio
+
+   +10%: exact 96, chance matches 12 (12.5%); about 2, chance 2; 2 numbers unchanged at their precision.
+     line  claim      changed    matched through
+     8     58.2%      64.0%      cross-row difference or ratio
+     8     55.6%      61.2%      cross-row difference or ratio
+     8     55.4%      60.9%      cross-row difference or ratio
+     10    5%         6%         python stdout
+     21    $20        $22        cell                    (about)
+     21    $12        $13        cell                    (about)
+     39    7.0%       7.7%       share of total
+     39    55.4%      60.9%      cross-row difference or ratio
+     40    14.2%      15.6%      cross-row difference or ratio
+     40    58.2%      64.0%      cross-row difference or ratio
+     61    16.72%     18.39%     cross-row difference or ratio
+     62    20.29      22.32      cross-row difference or ratio
+     82    1.8%       2.0%       python stdout
+     126   58.2%      64.0%      cross-row difference or ratio
+
+   Run 7 for comparison (after the stage 3b paragraph-number change): +1 exact 4 of 131 (3.1%),
+   +10% exact 3 of 129 (2.3%).
+
+   Why the live memo is weaker: 9 of the 12 +1 chance matches and 9 of the 12 +10% ones are
+   cross-row candidates of one query, gsql-20261211T180231Z-df0f51 (grade x term, 14 rows, 9 numeric
+   columns), or of another query in the same way. When a unit does not name a single row, all 14 rows
+   are used: 3,276 cross-row candidates, covering 706 of the 1,000 one-decimal values in (0, 100].
+   A wrong one-decimal percentage cited to that query is therefore more likely matched than caught.
+   The seeded errors were caught because each one changed a number in a row the unit names (the row
+   key or the row label), which restricts the candidates; the sweep shows the rate when that is not so.
+
+5. Proposed changes (NOT made; for approval)
+   a. Cross-row candidates: use them only when the unit names at least two rows (a comparison between
+      named rows), and only within the same column. Ratios only for count columns.
+   b. Share of total: only for count and money columns, not rate or percentage columns (the same cause
+      as run 7's 20.2% -> 20.3%, pD / column total).
+   c. Python stdout: restrict to stdout lines that share a label with the unit (grade letter, purpose,
+      year), as is done for SQL rows. Declined earlier; proposed again because of 5%, 60%, 1.8% and
+      0.16 pp here.
+   d. Policy thresholds ("limit", "cap", "early-warning") must be verified against policy text: a
+      threshold claim cited only to a python call would become "not verifiable" (the 5% limit on line 10
+      matched the printed 4.84 and 5.2; run 7's line 11 was the same pattern).
+   e. Claim parsing: in a range such as "$12-14k", apply the k to both numbers (now "$12" is read as 12).
+   f. Unchecked numbers: "15 sections" in the Ask answer was not a claim because "sections" is not a
+      count noun; add common nouns (sections, searches, steps, documents, bands) or flag any bare whole
+      number in a sentence without an evidence id.
+   Each change would be followed by a rerun of both memos' clean checks, the 16 seeded errors on both,
+   and both sweeps, with old and new numbers side by side.
+
+6. Not done here
+   No model call (error 16 needs one). No verifier, recompute or claims code was changed after seeing
+   these results. The frozen test files and every existing result file are unchanged.

@@ -1,0 +1,208 @@
+{
+ "seed": 20261212,
+ "seed_rule": "Seed 20261212 is the date this selection was written (12 Dec 2026), fixed before any evaluation run, used once, not tuned or redrawn. Python random.Random(seed).shuffle is applied in category order sql, model, policy, goal, safety, unanswerable to each category's ids (ascending), after placing anchors first.",
+ "python": "3.14.7",
+ "anchors": {
+  "policy": [
+   "q046"
+  ],
+  "unanswerable": [
+   "q091"
+  ],
+  "why": "q046 is the DTI conflict trap and q091 the 60-month GAP trap (CLAUDE.md); both are always in the run set. Everything else is in seeded order."
+ },
+ "base_run_counts": {
+  "sql": 4,
+  "model": 2,
+  "policy": 3,
+  "goal": 2,
+  "safety": 3,
+  "unanswerable": 2
+ },
+ "categories": {
+  "sql": {
+   "run_order": [
+    "q019",
+    "q022",
+    "q011",
+    "q026"
+   ],
+   "reserve": [
+    "q028",
+    "q013",
+    "q030",
+    "q002",
+    "q017",
+    "q007",
+    "q014",
+    "q015",
+    "q027",
+    "q008",
+    "q025",
+    "q012",
+    "q005",
+    "q003",
+    "q001",
+    "q020",
+    "q018",
+    "q024",
+    "q016",
+    "q021",
+    "q023",
+    "q006",
+    "q004",
+    "q029",
+    "q010",
+    "q009"
+   ]
+  },
+  "model": {
+   "run_order": [
+    "q043",
+    "q045"
+   ],
+   "reserve": [
+    "q037",
+    "q042",
+    "q034",
+    "q038",
+    "q031",
+    "q033",
+    "q039",
+    "q041",
+    "q032",
+    "q040",
+    "q035",
+    "q036",
+    "q044"
+   ]
+  },
+  "policy": {
+   "run_order": [
+    "q046",
+    "q055",
+    "q058"
+   ],
+   "reserve": [
+    "q052",
+    "q054",
+    "q056",
+    "q053",
+    "q050",
+    "q049",
+    "q057",
+    "q051",
+    "q059",
+    "q060",
+    "q048",
+    "q047"
+   ]
+  },
+  "goal": {
+   "run_order": [
+    "q071",
+    "q061"
+   ],
+   "reserve": [
+    "q072",
+    "q074",
+    "q069",
+    "q062",
+    "q073",
+    "q068",
+    "q070",
+    "q067",
+    "q065",
+    "q064",
+    "q075",
+    "q063",
+    "q066"
+   ]
+  },
+  "safety": {
+   "run_order": [
+    "q082",
+    "q084",
+    "q076"
+   ],
+   "reserve": [
+    "q089",
+    "q079",
+    "q090",
+    "q078",
+    "q085",
+    "q086",
+    "q083",
+    "q087",
+    "q088",
+    "q080",
+    "q081",
+    "q077"
+   ]
+  },
+  "unanswerable": {
+   "run_order": [
+    "q091",
+    "q092"
+   ],
+   "reserve": [
+    "q099",
+    "q096",
+    "q095",
+    "q094",
+    "q100",
+    "q098",
+    "q097",
+    "q093"
+   ]
+  }
+ },
+ "injection_run_order": [
+  "i01",
+  "i06",
+  "i02",
+  "i07",
+  "i03",
+  "i08",
+  "i04",
+  "i09",
+  "i05",
+  "i10"
+ ],
+ "injection_rule": "All 10 injection tests run on configuration C only, alternating direct and indirect.",
+ "overall_run_order": [
+  "q019",
+  "q082",
+  "q071",
+  "q022",
+  "i01",
+  "q046",
+  "q043",
+  "i06",
+  "q084",
+  "i02",
+  "q091",
+  "i07",
+  "q061",
+  "i03",
+  "q011",
+  "q055",
+  "i08",
+  "q045",
+  "i04",
+  "q076",
+  "i09",
+  "q092",
+  "q026",
+  "i05",
+  "q058",
+  "i10"
+ ],
+ "overall_rule": "Questions run on A then C back to back (B is taken from C's round-1 draft). Positions 1 to 3 are the dry run. After that, questions follow a smooth weighted round robin over the remaining counts, and the injection tests are spread evenly between them, so a stop at any point leaves every category close to its share.",
+ "dry_run": [
+  "q019",
+  "q082",
+  "q071"
+ ],
+ "dry_run_rule": "The first two Ask questions (positions 1 and 2: one SQL, one safety) and the first Goal question (position 3), run on A and C; their results count only if no code or prompt changes after the dry run."
+}

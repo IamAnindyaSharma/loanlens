@@ -1,0 +1,26 @@
+{
+  "run_id": "run-20261212T095842Z-5618ea",
+  "mode": "ask",
+  "request": "What was the charge-off rate of loans issued in 2016, by term?",
+  "configuration": "A",
+  "verification": null,
+  "approval": null,
+  "turns": 2,
+  "status": "done",
+  "agent_status": "done",
+  "agent_reason": "",
+  "answer": "For loans issued in 2016, the 60-month loans had a much higher charge-off rate (36.4%) than the 36-month loans (19.8%).\n\nDefinition: loan_status charge-off rate (default_flag = 1 for Charged Off or Default, 0 for Fully Paid). It covers finished loans only.\n\n| Term | Loans issued | Finished loans | Charge-off rate |\n|---|---|---|---|\n| 36 months | 323,495 | 232,361 | 19.8% |\n| 60 months | 110,912 | 60,744 | 36.4% |\n\nAll figures are from [gsql-20261212T095844Z-36e69a]. No groups were dropped for being under 10 loans.\n\nMaturity caveat: the data ends in 2018Q4 and loans still running are excluded, so finished loans from recent years are not a fair sample. For 2016 the observed default rate is probably inflated (defaults finish early); for 2018 it is likely deflated. Recent loans should not be read as simply safer.\n\nThe 60-month group has the larger share of loans still running: 60,744 of 110,912 finished, against 232,361 of 323,495 for 36 months [gsql-20261212T095844Z-36e69a]. The 60-month rate is therefore the more affected by this caveat.",
+  "notes": [],
+  "usage": {
+    "model_calls": 2,
+    "tokens": 10564,
+    "cost_usd": 0.0255,
+    "tool_steps": 2,
+    "total_spent_all_runs_usd": 4.3932
+  },
+  "evidence_ids": [
+    "gschema-20261212T095842Z-c5c61f",
+    "gsql-20261212T095844Z-36e69a"
+  ],
+  "run_dir": "/Users/onii/Documents/Cisco_ai_agent_task/evals/results/agent_runs/run-20261212T095842Z-5618ea"
+}

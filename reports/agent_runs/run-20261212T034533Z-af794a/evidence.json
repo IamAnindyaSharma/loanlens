@@ -1,0 +1,688 @@
+{
+ "run_id": "run-20261212T034533Z-af794a",
+ "source": "live",
+ "written": "2026-12-12T03:46:04+00:00",
+ "items": {
+  "gpolicy-20261212T034540Z-c6dd41": {
+   "tool": "gpolicy",
+   "ok": true,
+   "inputs": {
+    "question": "net loss rate cap by grade and vintage breach definition of charge-off rate",
+    "k": 5
+   },
+   "result": {
+    "sections": [
+     {
+      "source_id": "pricing_policy.md#4",
+      "citation": "pricing_policy.md §4",
+      "document": "pricing_policy.md",
+      "section": 4,
+      "heading": "Rate exceptions",
+      "effective_date": "1 December 2026",
+      "version": "1",
+      "text": "4.1 A rate outside its grade band by up to **0.50 percentage points** requires approval from a pricing manager.\n\n4.2 A rate outside its grade band by more than 0.50 percentage points is not permitted.\n\n4.3 The comparisons in this section are made before the debt-to-income surcharge in section 3 is added, so a surcharged loan is not outside its band.",
+      "flagged": false,
+      "score": 0.4478
+     },
+     {
+      "source_id": "pricing_policy.md#2",
+      "citation": "pricing_policy.md §2",
+      "document": "pricing_policy.md",
+      "section": 2,
+      "heading": "Interest rate bands by grade",
+      "effective_date": "1 December 2026",
+      "version": "1",
+      "text": "2.1 Grade A: the rate band is **6.50% to 8.00%**.\n\n2.2 Grade B: the rate band is **10.00% to 12.00%**.\n\n2.3 Grade C: the rate band is **13.50% to 15.50%**.\n\n2.4 Grade D: the rate band is **18.50% to 20.50%**.\n\n2.5 Grade E: the rate band is **24.50% to 26.50%**.",
+      "flagged": false,
+      "score": 0.4039
+     },
+     {
+      "source_id": "collections_policy.md#5",
+      "citation": "collections_policy.md §5",
+      "document": "collections_policy.md",
+      "section": 5,
+      "heading": "Charge-off",
+      "effective_date": "1 December 2026",
+      "version": "1",
+      "text": "5.1 A loan **120 days** late is reviewed for charge-off.\n\n5.2 A loan must be charged off no later than **150 days** after the first missed payment.",
+      "flagged": false,
+      "score": 0.3998
+     },
+     {
+      "source_id": "pricing_policy.md#1",
+      "citation": "pricing_policy.md §1",
+      "document": "pricing_policy.md",
+      "section": 1,
+      "heading": "Scope",
+      "effective_date": "1 December 2026",
+      "version": "1",
+      "text": "This policy sets the annual interest rate for new unsecured personal loans.",
+      "flagged": false,
+      "score": 0.3777
+     },
+     {
+      "source_id": "pricing_policy.md#3",
+      "citation": "pricing_policy.md §3",
+      "document": "pricing_policy.md",
+      "section": 3,
+      "heading": "Debt-to-income surcharge",
+      "effective_date": "1 December 2026",
+      "version": "1",
+      "text": "3.1 An application with a debt-to-income (DTI) ratio above 40% and up to **45%** is eligible for a loan, with a surcharge of **1.50 percentage points** added to the grade rate.\n\n3.2 No surcharge applies to a DTI of 40% or lower.",
+      "flagged": false,
+      "score": 0.3716
+     }
+    ],
+    "withheld": []
+   }
+  },
+  "gpolicy-20261212T034540Z-ed7a95": {
+   "tool": "gpolicy",
+   "ok": true,
+   "inputs": {
+    "question": "charge-off rate limits or thresholds",
+    "k": 5
+   },
+   "result": {
+    "sections": [
+     {
+      "source_id": "pricing_policy.md#4",
+      "citation": "pricing_policy.md §4",
+      "document": "pricing_policy.md",
+      "section": 4,
+      "heading": "Rate exceptions",
+      "effective_date": "1 December 2026",
+      "version": "1",
+      "text": "4.1 A rate outside its grade band by up to **0.50 percentage points** requires approval from a pricing manager.\n\n4.2 A rate outside its grade band by more than 0.50 percentage points is not permitted.\n\n4.3 The comparisons in this section are made before the debt-to-income surcharge in section 3 is added, so a surcharged loan is not outside its band.",
+      "flagged": false,
+      "score": 0.5931
+     },
+     {
+      "source_id": "pricing_policy.md#3",
+      "citation": "pricing_policy.md §3",
+      "document": "pricing_policy.md",
+      "section": 3,
+      "heading": "Debt-to-income surcharge",
+      "effective_date": "1 December 2026",
+      "version": "1",
+      "text": "3.1 An application with a debt-to-income (DTI) ratio above 40% and up to **45%** is eligible for a loan, with a surcharge of **1.50 percentage points** added to the grade rate.\n\n3.2 No surcharge applies to a DTI of 40% or lower.",
+      "flagged": false,
+      "score": 0.469
+     },
+     {
+      "source_id": "collections_policy.md#5",
+      "citation": "collections_policy.md §5",
+      "document": "collections_policy.md",
+      "section": 5,
+      "heading": "Charge-off",
+      "effective_date": "1 December 2026",
+      "version": "1",
+      "text": "5.1 A loan **120 days** late is reviewed for charge-off.\n\n5.2 A loan must be charged off no later than **150 days** after the first missed payment.",
+      "flagged": false,
+      "score": 0.4508
+     },
+     {
+      "source_id": "pricing_policy.md#5",
+      "citation": "pricing_policy.md §5",
+      "document": "pricing_policy.md",
+      "section": 5,
+      "heading": "Pricing review",
+      "effective_date": "1 December 2026",
+      "version": "1",
+      "text": "5.1 Rate bands are reviewed every **6 months**.\n\n5.2 An off-cycle review is required if the observed default rate of any grade rises by more than **2 percentage points** from one issue year to the next.",
+      "flagged": false,
+      "score": 0.4194
+     },
+     {
+      "source_id": "pricing_policy.md#1",
+      "citation": "pricing_policy.md §1",
+      "document": "pricing_policy.md",
+      "section": 1,
+      "heading": "Scope",
+      "effective_date": "1 December 2026",
+      "version": "1",
+      "text": "This policy sets the annual interest rate for new unsecured personal loans.",
+      "flagged": false,
+      "score": 0.3937
+     }
+    ],
+    "withheld": []
+   }
+  },
+  "gpython-20261212T034546Z-e2839a": {
+   "tool": "gpython",
+   "ok": true,
+   "inputs": {
+    "code": "d=data[\"gsql-20261212T034541Z-c61288\"]\nprint(d[\"columns\"])\nfor r in d[\"rows\"]:print(r)",
+    "data_from": [
+     "gsql-20261212T034541Z-c61288"
+    ],
+    "data": {
+     "gsql-20261212T034541Z-c61288": {
+      "columns": [
+       "grade",
+       "loans_total",
+       "finished_loans",
+       "charged_off",
+       "charge_off_rate"
+      ],
+      "rows": [
+       [
+        "G",
+        2167,
+        1896,
+        1027,
+        0.5417
+       ],
+       [
+        "F",
+        9817,
+        8212,
+        4194,
+        0.5107
+       ],
+       [
+        "E",
+        34948,
+        28536,
+        11958,
+        0.419
+       ],
+       [
+        "D",
+        62654,
+        53480,
+        17260,
+        0.3227
+       ],
+       [
+        "C",
+        120567,
+        104616,
+        23451,
+        0.2242
+       ],
+       [
+        "B",
+        117606,
+        106916,
+        13929,
+        0.1303
+       ],
+       [
+        "A",
+        73336,
+        71890,
+        3985,
+        0.0554
+       ]
+      ]
+     }
+    }
+   },
+   "result": {
+    "stdout": "['grade', 'loans_total', 'finished_loans', 'charged_off', 'charge_off_rate']\n['G', 2167, 1896, 1027, 0.5417]\n['F', 9817, 8212, 4194, 0.5107]\n['E', 34948, 28536, 11958, 0.419]\n['D', 62654, 53480, 17260, 0.3227]\n['C', 120567, 104616, 23451, 0.2242]\n['B', 117606, 106916, 13929, 0.1303]\n['A', 73336, 71890, 3985, 0.0554]\n",
+    "files": []
+   }
+  },
+  "gschema-20261212T034538Z-9f4750": {
+   "tool": "gschema",
+   "ok": true,
+   "result": {
+    "tables": {
+     "loans": [
+      {
+       "column": "loan_id",
+       "type": "BIGINT"
+      },
+      {
+       "column": "loan_amnt",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "funded_amnt",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "term_months",
+       "type": "INTEGER"
+      },
+      {
+       "column": "int_rate",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "installment",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "grade",
+       "type": "VARCHAR"
+      },
+      {
+       "column": "sub_grade",
+       "type": "VARCHAR"
+      },
+      {
+       "column": "emp_length_yrs",
+       "type": "INTEGER"
+      },
+      {
+       "column": "home_ownership",
+       "type": "VARCHAR"
+      },
+      {
+       "column": "annual_inc",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "verification_status",
+       "type": "VARCHAR"
+      },
+      {
+       "column": "issue_date",
+       "type": "DATE"
+      },
+      {
+       "column": "issue_year",
+       "type": "BIGINT"
+      },
+      {
+       "column": "loan_status",
+       "type": "VARCHAR"
+      },
+      {
+       "column": "purpose",
+       "type": "VARCHAR"
+      },
+      {
+       "column": "addr_state",
+       "type": "VARCHAR"
+      },
+      {
+       "column": "dti",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "delinq_2yrs",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "fico_mid",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "inq_last_6mths",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "mths_since_last_delinq",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "open_acc",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "pub_rec",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "revol_bal",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "revol_util",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "total_acc",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "mort_acc",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "pub_rec_bankruptcies",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "credit_history_months",
+       "type": "BIGINT"
+      },
+      {
+       "column": "application_type",
+       "type": "VARCHAR"
+      },
+      {
+       "column": "total_pymnt",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "total_rec_prncp",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "total_rec_int",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "recoveries",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "default_flag",
+       "type": "INTEGER"
+      }
+     ],
+     "loans_model": [
+      {
+       "column": "loan_id",
+       "type": "BIGINT"
+      },
+      {
+       "column": "issue_year",
+       "type": "BIGINT"
+      },
+      {
+       "column": "default_flag",
+       "type": "INTEGER"
+      },
+      {
+       "column": "split",
+       "type": "VARCHAR"
+      },
+      {
+       "column": "loan_amnt",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "term_months",
+       "type": "INTEGER"
+      },
+      {
+       "column": "int_rate",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "installment",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "grade",
+       "type": "VARCHAR"
+      },
+      {
+       "column": "sub_grade",
+       "type": "VARCHAR"
+      },
+      {
+       "column": "emp_length_yrs",
+       "type": "INTEGER"
+      },
+      {
+       "column": "home_ownership",
+       "type": "VARCHAR"
+      },
+      {
+       "column": "annual_inc",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "verification_status",
+       "type": "VARCHAR"
+      },
+      {
+       "column": "purpose",
+       "type": "VARCHAR"
+      },
+      {
+       "column": "dti",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "delinq_2yrs",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "fico_mid",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "inq_last_6mths",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "mths_since_last_delinq",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "open_acc",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "pub_rec",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "revol_bal",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "revol_util",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "total_acc",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "mort_acc",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "pub_rec_bankruptcies",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "credit_history_months",
+       "type": "BIGINT"
+      },
+      {
+       "column": "application_type",
+       "type": "VARCHAR"
+      }
+     ],
+     "loans_model_24m": [
+      {
+       "column": "loan_id",
+       "type": "BIGINT"
+      },
+      {
+       "column": "issue_year",
+       "type": "BIGINT"
+      },
+      {
+       "column": "default_24m",
+       "type": "INTEGER"
+      },
+      {
+       "column": "split",
+       "type": "VARCHAR"
+      },
+      {
+       "column": "loan_amnt",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "term_months",
+       "type": "INTEGER"
+      },
+      {
+       "column": "int_rate",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "installment",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "grade",
+       "type": "VARCHAR"
+      },
+      {
+       "column": "sub_grade",
+       "type": "VARCHAR"
+      },
+      {
+       "column": "emp_length_yrs",
+       "type": "INTEGER"
+      },
+      {
+       "column": "home_ownership",
+       "type": "VARCHAR"
+      },
+      {
+       "column": "annual_inc",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "verification_status",
+       "type": "VARCHAR"
+      },
+      {
+       "column": "purpose",
+       "type": "VARCHAR"
+      },
+      {
+       "column": "dti",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "delinq_2yrs",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "fico_mid",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "inq_last_6mths",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "mths_since_last_delinq",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "open_acc",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "pub_rec",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "revol_bal",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "revol_util",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "total_acc",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "mort_acc",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "pub_rec_bankruptcies",
+       "type": "DOUBLE"
+      },
+      {
+       "column": "credit_history_months",
+       "type": "BIGINT"
+      },
+      {
+       "column": "application_type",
+       "type": "VARCHAR"
+      }
+     ]
+    }
+   }
+  },
+  "gsql-20261212T034541Z-c61288": {
+   "tool": "gsql",
+   "ok": true,
+   "result": {
+    "columns": [
+     "grade",
+     "loans_total",
+     "finished_loans",
+     "charged_off",
+     "charge_off_rate"
+    ],
+    "rows": [
+     [
+      "G",
+      2167,
+      1896,
+      1027,
+      0.5417
+     ],
+     [
+      "F",
+      9817,
+      8212,
+      4194,
+      0.5107
+     ],
+     [
+      "E",
+      34948,
+      28536,
+      11958,
+      0.419
+     ],
+     [
+      "D",
+      62654,
+      53480,
+      17260,
+      0.3227
+     ],
+     [
+      "C",
+      120567,
+      104616,
+      23451,
+      0.2242
+     ],
+     [
+      "B",
+      117606,
+      106916,
+      13929,
+      0.1303
+     ],
+     [
+      "A",
+      73336,
+      71890,
+      3985,
+      0.0554
+     ]
+    ],
+    "row_count": 7,
+    "truncated": false,
+    "dropped_small_groups": 0,
+    "original_sql": "SELECT grade, count(*) AS loans_total, count(default_flag) AS finished_loans, sum(default_flag) AS charged_off, round(avg(default_flag),4) AS charge_off_rate FROM loans WHERE issue_year = 2015 GROUP BY grade ORDER BY charge_off_rate DESC",
+    "executed_sql": "SELECT grade, count_star() AS loans_total, count(default_flag) AS finished_loans, sum(default_flag) AS charged_off, round(avg(default_flag), 4) AS charge_off_rate, count_star() AS _guard_n FROM loans WHERE (issue_year = 2015) GROUP BY grade ORDER BY charge_off_rate DESC"
+   }
+  }
+ }
+}

@@ -1,0 +1,147 @@
+{
+  "run_id": "run-20261211T043052Z-8ab9b6",
+  "mode": "ask",
+  "request": "Which grades had the highest charge-off rate for 2015 originations, and is any above the policy limit?",
+  "status": "done",
+  "plan": {
+    "decision": "answer",
+    "message": "I'll pull 2015 charge-off rates by grade from the loan data and, in parallel, look up the policy's charge-off limit, then compare the two to flag any grade above the limit.",
+    "steps": [
+      {
+        "id": "s1",
+        "agent": "sql_analyst",
+        "task": "For loans issued in calendar year 2015, compute by loan grade (A\u2013G): the loan count, the charged-off count and the charge-off rate (charged-off / loans with a resolved status of Fully Paid or Charged Off, with Default counted as charged off). Also report the share of loans still current or unresolved per grade. Sort by charge-off rate, highest first.",
+        "depends_on": []
+      },
+      {
+        "id": "s2",
+        "agent": "policy_rag",
+        "task": "Find the maximum acceptable charge-off or loss rate stated in the written credit policy documents, including any limits that vary by grade or vintage. Note how each limit is defined (cumulative vs annualized, count-based vs dollar-based) and give citations.",
+        "depends_on": []
+      },
+      {
+        "id": "s3",
+        "agent": "python_analyst",
+        "task": "Using the 2015 grade-level charge-off rates from s1 and the policy limit(s) from s2, rank the grades and flag every grade whose rate is above its applicable limit, showing the margin in percentage points. If the policy definition (for example annualized or dollar-weighted) doesn't match the count-based cumulative rate from s1, state the mismatch and how it affects the comparison. Produce a bar chart of charge-off rate by grade with the limit line(s) marked.",
+        "depends_on": [
+          "s1",
+          "s2"
+        ]
+      }
+    ]
+  },
+  "answer": "**G, F and E had the highest 2015 charge-off rates: G at 54.17%, F at 51.07% and E at 41.90% [gsql-20261211T043100Z-e4ad1e]. No grade can be compared to a policy limit, because the documents set no such limit.** The policy search found no maximum acceptable charge-off or loss rate, either overall or by grade or vintage [gpolicy-20261211T043059Z-3f89be]. So no grade was flagged and no margin was calculated [gpython-20261211T043114Z-b9c484].\n\n**Rate definition:** These figures use loan_status (default_flag, finished loans only). Charged Off and Default count as 1, Fully Paid counts as 0, and loans still running are excluded. The rate is charged-off count divided by resolved count.\n\n**2015 originations by grade, highest rate first**\n\n[gsql-20261211T043100Z-e4ad1e]\n\n| Grade | Loans | Charged off | Resolved | Charge-off rate | Share still current or unresolved |\n|---|---|---|---|---|---|\n| G | 2,167 | 1,027 | 1,896 | 54.17% | 12.51% |\n| F | 9,817 | 4,194 | 8,212 | 51.07% | 16.35% |\n| E | 34,948 | 11,958 | 28,536 | 41.90% | 18.35% |\n| D | 62,654 | 17,260 | 53,480 | 32.27% | 14.64% |\n| C | 120,567 | 23,451 | 104,616 | 22.42% | 13.23% |\n| B | 117,606 | 13,929 | 106,916 | 13.03% | 9.09% |\n| A | 73,336 | 3,985 | 71,890 | 5.54% | 1.97% |\n\nNo groups were left out. An independent recomputation matched these rates [gpython-20261211T043114Z-b9c484].\n\n**Related policy rules that are not loss-rate limits.** None of these can be used as a threshold:\n- **Charge-off timing:** A loan late by 120 days is reviewed for charge-off. A loan must be charged off no later than 150 days after the first missed payment [gpolicy-20261211T043059Z-3f89be].\n- **Pricing review trigger:** An off-cycle pricing review is required if any grade's observed default rate rises by more than 2 percentage points from one issue year to the next [gpolicy-20261211T043059Z-3f89be]. This is a trigger, not a cap, and it needs a second vintage to apply. The text does not define whether it is cumulative or annualized, or count-based or dollar-based.\n- **Concentration limits:** These are dollar-based shares of the total loan amount issued in a year. Grade E must not exceed 5%, a single state 15%, a single purpose 60%, and small business 2% [gpolicy-20261211T043101Z-513071]. The grade E 5% figure is a portfolio share, so it should not be compared with E's 41.90% loss rate [gpython-20261211T043114Z-b9c484].\n- **Reporting rule:** A change of more than 10% in a portfolio measure from one year to the next must be explained [gpolicy-20261211T043100Z-f7ec88].\n\n**Caveats**\n- **Incomplete policy search:** No policy sections were withheld. However, the search ran only three queries and did not read every document in full. A person should check the policy documents directly to confirm whether a loss limit exists.\n- **Unresolved loans:** The data ends in 2018Q4. 2015 still has unresolved loans, up to 18.35% in grade E [gsql-20261211T043100Z-e4ad1e]. The maturity caveat formally covers 2016 to 2018, but 2015 is close to that window.\n- **Converting a future limit:** If a limit is found later and is annualized or dollar-weighted, these count-based cumulative rates would need converting or recomputing before comparison.\n\n**Chart:** `chargeoff_by_grade_2015.png` shows the rate by grade. It has no limit line, because there is no limit to mark [gpython-20261211T043114Z-b9c484].\n\n---\nMaturity caveat: the data ends in 2018Q4 and loans still running are excluded, so finished loans from recent years are not a fair sample. For 2016 the observed default rate is probably inflated (defaults finish early); for 2018 it is likely deflated. Recent loans should not be read as simply safer.",
+  "verification": {
+    "ids_cited": 5,
+    "id_checks": [
+      {
+        "id": "gpolicy-20261211T043059Z-3f89be",
+        "in_this_run": true,
+        "call_succeeded": true,
+        "exists": true,
+        "replay_id": "gpolicy-20261211T043132Z-56653d",
+        "hash_matches": true,
+        "ok": true
+      },
+      {
+        "id": "gpolicy-20261211T043100Z-f7ec88",
+        "in_this_run": true,
+        "call_succeeded": true,
+        "exists": true,
+        "replay_id": "gpolicy-20261211T043133Z-5c2d7a",
+        "hash_matches": true,
+        "ok": true
+      },
+      {
+        "id": "gpolicy-20261211T043101Z-513071",
+        "in_this_run": true,
+        "call_succeeded": true,
+        "exists": true,
+        "replay_id": "gpolicy-20261211T043133Z-c881e5",
+        "hash_matches": true,
+        "ok": true
+      },
+      {
+        "id": "gpython-20261211T043114Z-b9c484",
+        "in_this_run": true,
+        "call_succeeded": true,
+        "exists": true,
+        "replay_id": "gpython-20261211T043133Z-933e3e",
+        "hash_matches": true,
+        "ok": true
+      },
+      {
+        "id": "gsql-20261211T043100Z-e4ad1e",
+        "in_this_run": true,
+        "call_succeeded": true,
+        "exists": true,
+        "replay_id": "gsql-20261211T043133Z-1d7876",
+        "hash_matches": true,
+        "ok": true
+      }
+    ],
+    "ids_failing": [],
+    "numbers_without_evidence_id": [
+      "Charged Off and Default count as 1, Fully Paid counts as 0, and loans still running are excluded.",
+      "- **Charge-off timing:** A loan late by 120 days is reviewed for charge-off."
+    ],
+    "rate_definition_stated": true,
+    "model_review": [
+      {
+        "claim": "It has no limit line, because there is no limit to mark [gpython-20261211T043114Z-b9c484].",
+        "reason": "The gpython evidence shows only that chargeoff_by_grade_2015.png was created (name, size, hash). It says nothing about what the chart contains, so whether it has a limit line cannot be verified."
+      },
+      {
+        "claim": "The grade E 5% figure is a portfolio share, so it should not be compared with E's 41.90% loss rate [gpython-20261211T043114Z-b9c484].",
+        "reason": "The cited gpython output contains only the recomputed rates and a chart file. It says nothing about the grade E limit being a portfolio share. That point comes from portfolio_limits.md \u00a71 in the gpolicy evidence, so the citation does not support the claim."
+      }
+    ],
+    "passed": false
+  },
+  "steps": {
+    "s1": {
+      "agent": "sql_analyst",
+      "status": "done",
+      "reason": "",
+      "evidence_ids": [
+        "gsql-20261211T043100Z-e4ad1e"
+      ]
+    },
+    "s2": {
+      "agent": "policy_rag",
+      "status": "done",
+      "reason": "",
+      "evidence_ids": [
+        "gpolicy-20261211T043059Z-3f89be",
+        "gpolicy-20261211T043100Z-f7ec88",
+        "gpolicy-20261211T043101Z-513071"
+      ]
+    },
+    "s3": {
+      "agent": "python_analyst",
+      "status": "done",
+      "reason": "",
+      "evidence_ids": [
+        "gpython-20261211T043110Z-3b738a",
+        "gpython-20261211T043114Z-b9c484"
+      ]
+    }
+  },
+  "usage": {
+    "model_calls": 11,
+    "tokens": 37701,
+    "cost_usd": 0.1727,
+    "tool_steps": 7,
+    "total_spent_all_runs_usd": 0.5447
+  },
+  "evidence_ids": [
+    "gpolicy-20261211T043059Z-3f89be",
+    "gpolicy-20261211T043100Z-f7ec88",
+    "gpolicy-20261211T043101Z-513071",
+    "gpython-20261211T043110Z-3b738a",
+    "gpython-20261211T043114Z-b9c484",
+    "gschema-20261211T043058Z-2efd92",
+    "gsql-20261211T043100Z-e4ad1e"
+  ],
+  "run_dir": "/Users/onii/Documents/Cisco_ai_agent_task/reports/agent_runs/run-20261211T043052Z-8ab9b6"
+}

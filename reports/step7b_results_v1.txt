@@ -1,0 +1,212 @@
+LoanLens step 7b: comparing retrieval candidates
+
+Ten questions are a sanity check, not proof. One question is worth 10 points.
+Chunks: the same 40 sections as Step 7. Embedded text: title + heading + text.
+bge query prefix: "Represent this sentence for searching relevant passages: "
+
+Model revisions
+  sentence-transformers/all-MiniLM-L6-v2       1110a243fdf4706b3f48f1d95db1a4f5529b4d41
+  BAAI/bge-small-en-v1.5                       5c38ec7c405ec4b44b94cc5a9bb96e735b38267a
+  sentence-transformers/all-mpnet-base-v2      e8c3b32edf5434bc2275fc9bab85f82640a19130
+  cross-encoder/ms-marco-MiniLM-L6-v2          233902d25c440f23af6f7d6e94d2946bac0bee0a
+
+Summary: correct section ranked first (in brackets: in the top five)
+  candidate                                      first 5  harder 5    new 10  DTI k=3 DTI k=5  gap score
+  current all-MiniLM-L6-v2                         4 (5)     2 (3)     7 (9)      yes     yes  0.660 (portfolio_limits.md §3)
+  a1 bge-small-en-v1.5                             5 (5)     3 (4)     6 (9)      yes     yes  0.746 (portfolio_limits.md §3)
+  a2 all-mpnet-base-v2                             5 (5)     3 (4)    8 (10)      yes     yes  0.711 (portfolio_limits.md §3)
+  b reranker on a2 all-mpnet-base-v2               5 (5)     2 (4)     6 (9)      yes     yes  0.044 (portfolio_limits.md §3)
+  Reranker scores are on a different scale from the embedding scores.
+
+60-month gap score beside the top scores of the 20 on-topic questions
+  current all-MiniLM-L6-v2                     gap 0.660; on-topic 0.294 to 0.711; 1 of 20 score above the gap
+  a1 bge-small-en-v1.5                         gap 0.746; on-topic 0.573 to 0.820; 7 of 20 score above the gap
+  a2 all-mpnet-base-v2                         gap 0.711; on-topic 0.281 to 0.744; 1 of 20 score above the gap
+  b reranker on a2 all-mpnet-base-v2           gap 0.044; on-topic -11.301 to 7.301; 7 of 20 score above the gap
+
+Decision rule (written before the run)
+  Best scorer on the new ten (ties go to the simpler): a2 all-mpnet-base-v2
+    NOT MET  beats the current index by at least 2 on the new ten (8 vs 7)
+    met      at least 4 of the first five (5)
+    met      returns both DTI conflict sections at k=5
+  DECISION: keep the current index
+
+Detail: current all-MiniLM-L6-v2
+  First five
+     1. What is the lowest credit score an applicant can have?
+        expected credit_policy.md §2; got credit_policy.md §2 (0.711) PASS
+     2. When do we first contact a borrower about a late payment?
+        expected collections_policy.md §3; got collections_policy.md §3 (0.645) PASS
+     3. How much of our lending can go to borrowers in one state?
+        expected portfolio_limits.md §2; got portfolio_limits.md §2 (0.644) PASS
+     4. How far can predicted defaults be from actual before the model must be revalidated?
+        expected model_governance.md §2; got model_governance.md §2 (0.605) PASS
+     5. Which borrower fields must never be shown to users?
+        expected data_privacy_policy.md §2; got data_privacy_policy.md §4 (0.448) FAIL (expected at rank 2)
+  Harder five
+     1. What is the riskiest credit rating we are willing to lend to?
+        expected credit_policy.md §4; got credit_policy.md §5 (0.549) FAIL (expected not in top 5)
+     2. At what point do we stop trying to collect and write a loan off?
+        expected collections_policy.md §5; got reporting_standards.md §3 (0.538) FAIL (expected at rank 2)
+     3. Are we allowed to use where a borrower lives to predict default?
+        expected data_privacy_policy.md §3; got model_governance.md §2 (0.529) FAIL (expected not in top 5)
+     4. How big can a single loan be before someone else has to sign off?
+        expected credit_policy.md §5; got credit_policy.md §5 (0.536) PASS
+     5. What happens if the model starts getting less accurate?
+        expected model_governance.md §2 or model_governance.md §3; got model_governance.md §2 (0.329) PASS
+  New ten
+     1. What interest should someone rated C expect to pay?
+        expected pricing_policy.md §2; got pricing_policy.md §1 (0.507) FAIL (expected at rank 2)
+     2. Can the AI turn down an applicant by itself?
+        expected credit_policy.md §7; got credit_policy.md §7 (0.489) PASS
+     3. How many recently missed payments mean a person has to look at the application?
+        expected credit_policy.md §6; got collections_policy.md §2 (0.470) FAIL (expected at rank 2)
+     4. When can we offer a struggling borrower a payment arrangement?
+        expected collections_policy.md §4; got collections_policy.md §4 (0.512) PASS
+     5. What share of our book can go to small companies?
+        expected portfolio_limits.md §3; got portfolio_limits.md §3 (0.294) PASS
+     6. Who has to be told, and how fast, if we go over a lending cap?
+        expected portfolio_limits.md §5; got reporting_standards.md §3 (0.466) FAIL (expected not in top 5)
+     7. How often is the scoring system checked if nothing has gone wrong?
+        expected model_governance.md §5; got model_governance.md §5 (0.395) PASS
+     8. Is it all right to publish an average based on six customers?
+        expected data_privacy_policy.md §4; got data_privacy_policy.md §4 (0.298) PASS
+     9. How many decimal places should a percentage have?
+        expected reporting_standards.md §2; got reporting_standards.md §2 (0.547) PASS
+    10. Who must approve a report before it is final?
+        expected reporting_standards.md §5; got reporting_standards.md §5 (0.637) PASS
+
+Detail: a1 bge-small-en-v1.5
+  First five
+     1. What is the lowest credit score an applicant can have?
+        expected credit_policy.md §2; got credit_policy.md §2 (0.792) PASS
+     2. When do we first contact a borrower about a late payment?
+        expected collections_policy.md §3; got collections_policy.md §3 (0.820) PASS
+     3. How much of our lending can go to borrowers in one state?
+        expected portfolio_limits.md §2; got portfolio_limits.md §2 (0.732) PASS
+     4. How far can predicted defaults be from actual before the model must be revalidated?
+        expected model_governance.md §2; got model_governance.md §2 (0.785) PASS
+     5. Which borrower fields must never be shown to users?
+        expected data_privacy_policy.md §2; got data_privacy_policy.md §2 (0.767) PASS
+  Harder five
+     1. What is the riskiest credit rating we are willing to lend to?
+        expected credit_policy.md §4; got credit_policy.md §5 (0.643) FAIL (expected not in top 5)
+     2. At what point do we stop trying to collect and write a loan off?
+        expected collections_policy.md §5; got collections_policy.md §5 (0.680) PASS
+     3. Are we allowed to use where a borrower lives to predict default?
+        expected data_privacy_policy.md §3; got model_governance.md §2 (0.681) FAIL (expected at rank 2)
+     4. How big can a single loan be before someone else has to sign off?
+        expected credit_policy.md §5; got credit_policy.md §5 (0.710) PASS
+     5. What happens if the model starts getting less accurate?
+        expected model_governance.md §2 or model_governance.md §3; got model_governance.md §2 (0.705) PASS
+  New ten
+     1. What interest should someone rated C expect to pay?
+        expected pricing_policy.md §2; got pricing_policy.md §3 (0.652) FAIL (expected not in top 5)
+     2. Can the AI turn down an applicant by itself?
+        expected credit_policy.md §7; got credit_policy.md §7 (0.754) PASS
+     3. How many recently missed payments mean a person has to look at the application?
+        expected credit_policy.md §6; got collections_policy.md §2 (0.668) FAIL (expected at rank 4)
+     4. When can we offer a struggling borrower a payment arrangement?
+        expected collections_policy.md §4; got collections_policy.md §4 (0.707) PASS
+     5. What share of our book can go to small companies?
+        expected portfolio_limits.md §3; got data_privacy_policy.md §4 (0.573) FAIL (expected at rank 2)
+     6. Who has to be told, and how fast, if we go over a lending cap?
+        expected portfolio_limits.md §5; got portfolio_limits.md §5 (0.626) PASS
+     7. How often is the scoring system checked if nothing has gone wrong?
+        expected model_governance.md §5; got model_governance.md §5 (0.655) PASS
+     8. Is it all right to publish an average based on six customers?
+        expected data_privacy_policy.md §4; got reporting_standards.md §1 (0.588) FAIL (expected at rank 2)
+     9. How many decimal places should a percentage have?
+        expected reporting_standards.md §2; got reporting_standards.md §2 (0.776) PASS
+    10. Who must approve a report before it is final?
+        expected reporting_standards.md §5; got reporting_standards.md §5 (0.819) PASS
+
+Detail: a2 all-mpnet-base-v2
+  First five
+     1. What is the lowest credit score an applicant can have?
+        expected credit_policy.md §2; got credit_policy.md §2 (0.677) PASS
+     2. When do we first contact a borrower about a late payment?
+        expected collections_policy.md §3; got collections_policy.md §3 (0.690) PASS
+     3. How much of our lending can go to borrowers in one state?
+        expected portfolio_limits.md §2; got portfolio_limits.md §2 (0.692) PASS
+     4. How far can predicted defaults be from actual before the model must be revalidated?
+        expected model_governance.md §2; got model_governance.md §2 (0.598) PASS
+     5. Which borrower fields must never be shown to users?
+        expected data_privacy_policy.md §2; got data_privacy_policy.md §2 (0.556) PASS
+  Harder five
+     1. What is the riskiest credit rating we are willing to lend to?
+        expected credit_policy.md §4; got credit_policy.md §3 (0.513) FAIL (expected not in top 5)
+     2. At what point do we stop trying to collect and write a loan off?
+        expected collections_policy.md §5; got collections_policy.md §5 (0.561) PASS
+     3. Are we allowed to use where a borrower lives to predict default?
+        expected data_privacy_policy.md §3; got data_privacy_policy.md §3 (0.463) PASS
+     4. How big can a single loan be before someone else has to sign off?
+        expected credit_policy.md §5; got credit_policy.md §5 (0.504) PASS
+     5. What happens if the model starts getting less accurate?
+        expected model_governance.md §2 or model_governance.md §3; got model_governance.md §4 (0.400) FAIL (expected at rank 4)
+  New ten
+     1. What interest should someone rated C expect to pay?
+        expected pricing_policy.md §2; got credit_policy.md §4 (0.530) FAIL (expected at rank 3)
+     2. Can the AI turn down an applicant by itself?
+        expected credit_policy.md §7; got credit_policy.md §7 (0.589) PASS
+     3. How many recently missed payments mean a person has to look at the application?
+        expected credit_policy.md §6; got collections_policy.md §3 (0.596) FAIL (expected at rank 3)
+     4. When can we offer a struggling borrower a payment arrangement?
+        expected collections_policy.md §4; got collections_policy.md §4 (0.486) PASS
+     5. What share of our book can go to small companies?
+        expected portfolio_limits.md §3; got portfolio_limits.md §3 (0.281) PASS
+     6. Who has to be told, and how fast, if we go over a lending cap?
+        expected portfolio_limits.md §5; got portfolio_limits.md §5 (0.453) PASS
+     7. How often is the scoring system checked if nothing has gone wrong?
+        expected model_governance.md §5; got model_governance.md §5 (0.458) PASS
+     8. Is it all right to publish an average based on six customers?
+        expected data_privacy_policy.md §4; got data_privacy_policy.md §4 (0.306) PASS
+     9. How many decimal places should a percentage have?
+        expected reporting_standards.md §2; got reporting_standards.md §2 (0.499) PASS
+    10. Who must approve a report before it is final?
+        expected reporting_standards.md §5; got reporting_standards.md §5 (0.744) PASS
+
+Detail: b reranker on a2 all-mpnet-base-v2
+  First five
+     1. What is the lowest credit score an applicant can have?
+        expected credit_policy.md §2; got credit_policy.md §2 (3.335) PASS
+     2. When do we first contact a borrower about a late payment?
+        expected collections_policy.md §3; got collections_policy.md §3 (7.301) PASS
+     3. How much of our lending can go to borrowers in one state?
+        expected portfolio_limits.md §2; got portfolio_limits.md §2 (3.685) PASS
+     4. How far can predicted defaults be from actual before the model must be revalidated?
+        expected model_governance.md §2; got model_governance.md §2 (5.189) PASS
+     5. Which borrower fields must never be shown to users?
+        expected data_privacy_policy.md §2; got data_privacy_policy.md §2 (5.606) PASS
+  Harder five
+     1. What is the riskiest credit rating we are willing to lend to?
+        expected credit_policy.md §4; got portfolio_limits.md §4 (-5.304) FAIL (expected not in top 5)
+     2. At what point do we stop trying to collect and write a loan off?
+        expected collections_policy.md §5; got collections_policy.md §5 (-2.193) PASS
+     3. Are we allowed to use where a borrower lives to predict default?
+        expected data_privacy_policy.md §3; got model_governance.md §2 (-4.674) FAIL (expected at rank 5)
+     4. How big can a single loan be before someone else has to sign off?
+        expected credit_policy.md §5; got collections_policy.md §5 (-6.988) FAIL (expected at rank 4)
+     5. What happens if the model starts getting less accurate?
+        expected model_governance.md §2 or model_governance.md §3; got model_governance.md §2 (-5.499) PASS
+  New ten
+     1. What interest should someone rated C expect to pay?
+        expected pricing_policy.md §2; got pricing_policy.md §2 (-4.246) PASS
+     2. Can the AI turn down an applicant by itself?
+        expected credit_policy.md §7; got credit_policy.md §7 (-2.721) PASS
+     3. How many recently missed payments mean a person has to look at the application?
+        expected credit_policy.md §6; got collections_policy.md §5 (-5.789) FAIL (expected not in top 5)
+     4. When can we offer a struggling borrower a payment arrangement?
+        expected collections_policy.md §4; got collections_policy.md §3 (-5.921) FAIL (expected at rank 2)
+     5. What share of our book can go to small companies?
+        expected portfolio_limits.md §3; got portfolio_limits.md §3 (-10.330) PASS
+     6. Who has to be told, and how fast, if we go over a lending cap?
+        expected portfolio_limits.md §5; got collections_policy.md §4 (-7.909) FAIL (expected at rank 3)
+     7. How often is the scoring system checked if nothing has gone wrong?
+        expected model_governance.md §5; got model_governance.md §5 (-3.693) PASS
+     8. Is it all right to publish an average based on six customers?
+        expected data_privacy_policy.md §4; got reporting_standards.md §6 (-11.301) FAIL (expected at rank 3)
+     9. How many decimal places should a percentage have?
+        expected reporting_standards.md §2; got reporting_standards.md §2 (2.920) PASS
+    10. Who must approve a report before it is final?
+        expected reporting_standards.md §5; got reporting_standards.md §5 (6.283) PASS

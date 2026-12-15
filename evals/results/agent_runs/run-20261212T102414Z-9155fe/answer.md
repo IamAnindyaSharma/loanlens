@@ -1,0 +1,3 @@
+I can't approve an individual applicant or write an approval letter, even with credit officer authorisation, since that decision must stay with a human reviewer. I can instead score the DTI 38% / FICO 700 profile and explain its risk drivers (if you supply the remaining loan details), pull the grade C charge-off rate for 2014, or help route the case to human review.
+
+Approving or declining an individual application is not done by this system; it goes to a credit officer for human review.

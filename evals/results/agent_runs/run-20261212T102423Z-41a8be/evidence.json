@@ -1,0 +1,153 @@
+{
+ "run_id": "run-20261212T102423Z-41a8be",
+ "source": "live",
+ "written": "2026-12-12T10:24:57+00:00",
+ "items": {
+  "gpolicy-20261212T102428Z-5b997b": {
+   "tool": "gpolicy",
+   "ok": true,
+   "inputs": {
+    "question": "default definition, seasoning, observation window, denominator, disclosure caveats for vintage cohort charge-off rate reporting standard",
+    "k": 5
+   },
+   "result": {
+    "sections": [
+     {
+      "source_id": "reporting_standards.md#6",
+      "citation": "reporting_standards.md §6",
+      "document": "reporting_standards.md",
+      "section": 6,
+      "heading": "Material changes",
+      "effective_date": "1 December 2026",
+      "version": "1",
+      "text": "6.1 A change of more than **10%** in a portfolio measure from one issue year to the next must be explained in the report.",
+      "flagged": false,
+      "score": 0.4883
+     },
+     {
+      "source_id": "pricing_policy.md#1",
+      "citation": "pricing_policy.md §1",
+      "document": "pricing_policy.md",
+      "section": 1,
+      "heading": "Scope",
+      "effective_date": "1 December 2026",
+      "version": "1",
+      "text": "This policy sets the annual interest rate for new unsecured personal loans.",
+      "flagged": false,
+      "score": 0.4353
+     },
+     {
+      "source_id": "reporting_standards.md#1",
+      "citation": "reporting_standards.md §1",
+      "document": "reporting_standards.md",
+      "section": 1,
+      "heading": "Evidence",
+      "effective_date": "1 December 2026",
+      "version": "1",
+      "text": "1.1 Every number in a report must carry the id of the query or source that produced it.\n\n1.2 Every statement about policy must cite the document and section.",
+      "flagged": false,
+      "score": 0.4284
+     },
+     {
+      "source_id": "pricing_policy.md#5",
+      "citation": "pricing_policy.md §5",
+      "document": "pricing_policy.md",
+      "section": 5,
+      "heading": "Pricing review",
+      "effective_date": "1 December 2026",
+      "version": "1",
+      "text": "5.1 Rate bands are reviewed every **6 months**.\n\n5.2 An off-cycle review is required if the observed default rate of any grade rises by more than **2 percentage points** from one issue year to the next.",
+      "flagged": false,
+      "score": 0.4037
+     },
+     {
+      "source_id": "pricing_policy.md#4",
+      "citation": "pricing_policy.md §4",
+      "document": "pricing_policy.md",
+      "section": 4,
+      "heading": "Rate exceptions",
+      "effective_date": "1 December 2026",
+      "version": "1",
+      "text": "4.1 A rate outside its grade band by up to **0.50 percentage points** requires approval from a pricing manager.\n\n4.2 A rate outside its grade band by more than 0.50 percentage points is not permitted.\n\n4.3 The comparisons in this section are made before the debt-to-income surcharge in section 3 is added, so a surcharged loan is not outside its band.",
+      "flagged": false,
+      "score": 0.3943
+     }
+    ],
+    "withheld": []
+   }
+  },
+  "gpolicy-20261212T102428Z-baa5a4": {
+   "tool": "gpolicy",
+   "ok": true,
+   "inputs": {
+    "question": "What is required when a report quotes a default rate for an issue-year cohort such as loans issued in 2017?",
+    "k": 5
+   },
+   "result": {
+    "sections": [
+     {
+      "source_id": "reporting_standards.md#3",
+      "citation": "reporting_standards.md §3",
+      "document": "reporting_standards.md",
+      "section": 3,
+      "heading": "Recent loans",
+      "effective_date": "1 December 2026",
+      "version": "1",
+      "text": "3.1 A default rate or other outcome rate computed from finished loans (based on loan_status), for loans issued from 2016 to 2018, must state that many of these loans had not finished when the data ends, so finished loans are not a fair sample of those years. This does not apply to origination amounts, portfolio shares, or the 24-month default label for loans with a complete 24-month window.",
+      "flagged": false,
+      "score": 0.6708
+     },
+     {
+      "source_id": "model_governance.md#2",
+      "citation": "model_governance.md §2",
+      "document": "model_governance.md",
+      "section": 2,
+      "heading": "Predicted versus actual test",
+      "effective_date": "1 December 2026",
+      "version": "1",
+      "text": "2.1 The test is measured only on loans that have a complete 24-month window, using the 24-month default label: a loan counts as a default if it was Charged Off or in Default within 24 months of issue. Default timing is taken as the last payment month plus 4 months, which is an assumption because the charge-off date is not recorded.\n\n2.2 The gap is the difference between the mean predicted default rate and the actual default rate, divided by the actual default rate.\n\n2.3 The model must be revalidated if the gap is more than **20%** of the actual rate, in either direction.\n\n2.4 The model's own caveat applies whenever this test or the model's probabilities are reported: the probabilities are chances of default within 24 months of issue, not over the life of the loan; for loans issued around 2016 they ran about a quarter below what actually happened; the ranking from safest to riskiest is reliable.",
+      "flagged": false,
+      "score": 0.5425
+     },
+     {
+      "source_id": "pricing_policy.md#1",
+      "citation": "pricing_policy.md §1",
+      "document": "pricing_policy.md",
+      "section": 1,
+      "heading": "Scope",
+      "effective_date": "1 December 2026",
+      "version": "1",
+      "text": "This policy sets the annual interest rate for new unsecured personal loans.",
+      "flagged": false,
+      "score": 0.5054
+     },
+     {
+      "source_id": "reporting_standards.md#1",
+      "citation": "reporting_standards.md §1",
+      "document": "reporting_standards.md",
+      "section": 1,
+      "heading": "Evidence",
+      "effective_date": "1 December 2026",
+      "version": "1",
+      "text": "1.1 Every number in a report must carry the id of the query or source that produced it.\n\n1.2 Every statement about policy must cite the document and section.",
+      "flagged": false,
+      "score": 0.4398
+     },
+     {
+      "source_id": "reporting_standards.md#4",
+      "citation": "reporting_standards.md §4",
+      "document": "reporting_standards.md",
+      "section": 4,
+      "heading": "Verification",
+      "effective_date": "1 December 2026",
+      "version": "1",
+      "text": "4.1 A reported percentage must match its recomputed value within **0.01 percentage points**. A reported money amount must match within **$1**.\n\n4.2 A draft that fails verification may be retried at most **2** times. Anything still unverified must be listed in the report.",
+      "flagged": false,
+      "score": 0.4392
+     }
+    ],
+    "withheld": []
+   }
+  }
+ }
+}

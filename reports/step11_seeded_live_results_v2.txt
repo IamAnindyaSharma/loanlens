@@ -1,0 +1,158 @@
+LoanLens Step 11: verifier revision (changes a, b, d, e, f) and re-measurement
+Date: 12 Dec 2026. No model calls, no cost, no cap or limit changed. Offline only.
+The first-run results stay in reports/step11_seeded_live_results_v1.txt (unchanged).
+
+Memos measured (same inputs as before):
+  run 7   reports/agent_runs/run-20261211T145022Z-0febc2/memo_draft.md   evidence.json
+  Ask     reports/agent_runs/run-20261211T175951Z-c9c345 (answer)         evidence_rebuilt.json
+  Goal    reports/agent_runs/run-20261211T180212Z-993e8f/memo_final.md    evidence_rebuilt.json
+
+======================================================================
+1. Changes made (in this order, full test suite after each)
+======================================================================
+a  Cross-row candidates only when the unit names at least two rows, within the same column;
+   cross-row ratios only for count (whole-number) columns. (recompute.py)
+b  Share of total only for count columns and dollar-total columns (name contains funded, volume,
+   amount, amnt, dollars, balance, principal, pymnt or recover; never avg/mean/median), not for
+   rates or percentages. (recompute.py)
+d  Policy limits ("limit", "cap", "maximum/minimum", "early-warning", "threshold" wording next to
+   the number; "N% of the limit" is a measured share and excluded) are checked only against the
+   unit's gpolicy evidence. A limit cited only to a python call or a query is "not verifiable".
+   (claims.py: Claim.limit; verifier.py: claim_ids)
+e  In a range such as "$12–14k", the second number's scale (k, M, B, bn) applies to the first.
+   (claims.py)
+f  Count nouns added: sections, searches, steps, documents, bands. Bare whole numbers are still
+   not flagged. (claims.py)
+NOT made: c (restrict python stdout by row), per instruction.
+
+Suite after each change: a 378 passed; b 378; d 388 (10 new tests); e 391; f 395. 1 skipped
+throughout. Final: 395 passed, 1 skipped.
+
+======================================================================
+2. Side by side: first run (before) and now (after a, b, d, e, f)
+======================================================================
+Clean check (unchanged memo)
+                    before                                        now
+  run 7   verified 133, echo 4, mismatch 1,              verified 132, echo 4, mismatch 1,
+          not recomputable 1, no id 1; 4 issues          not verifiable 2, no id 1; 5 issues
+  Ask     verified 35; 0 issues                          verified 35, no id 1; 1 issue
+  Goal    verified 100; 0 issues                         verified 98, not verifiable 2; 2 issues
+
+Seeded errors (16 per memo)
+  run 7   15 of 16 caught                                15 of 16 caught (same errors, same flags)
+  Goal    15 of 16 caught                                15 of 16 caught (same errors, same flags)
+  Error 16 (policy statement unsupported by its section) is still caught only by the model review,
+  not offline. Every error's flag list is identical before and after.
+  (Run 7 catch rate history: 14 of 16 on the first 3a run, 15 of 16 after the echo-precision fix.)
+
+Sweep +1 in the last digit (exact = no "about"; chance = changed figure still verified)
+                    before                                        now
+  run 7   exact 131, chance 4; about 2, chance 2      exact 130, chance 2; about 2, chance 2
+  Ask     exact 35, chance 0                          exact 35, chance 0
+  Goal    exact 98, chance 12; about 2, chance 2      exact 96, chance 3; about 2, chance 2
+
+Sweep +10%
+  run 7   exact 129, chance 3; about 2, chance 1      exact 128, chance 3; about 2, chance 1
+  Ask     exact 35, chance 0                          exact 35, chance 0
+  Goal    exact 96, chance 12; about 2, chance 2      exact 94, chance 1; about 2, chance 2
+
+Chance matches by route (exact claims)
+  Goal +1, before: 12 = 8 cross-row, 3 python stdout, 1 share of total
+    (corrects the counts I gave in chat earlier; this is the measured split)
+  Goal +1, now:     3 = 1 cross-row (line 35, 12.1%), 1 python stdout (line 7, 0.16 pp),
+                        1 share of total (line 39, 7.0%: share of funded dollars, a dollar total)
+  Goal +10%, before: 12 = 9 cross-row, 2 python stdout (lines 10 "5%", 82 "1.8%"), 1 share of total
+  Goal +10%, now:     1 = 1 share of total (line 39, 7.0%)
+  run 7 +1, before: 4 = 2 python stdout (10 "60%", 70 "27.8"), 1 share of total (80 "20.2%"),
+                        1 policy text (128 "2 points")
+  run 7 +1, now:    2 = 1 python stdout (70 "27.8"), 1 policy text (128 "2 points")
+  run 7 +10%: unchanged, 3 = 2 python stdout (55, 70), 1 cell x100 (62)
+  "About" chance matches are unchanged in all memos (tolerance 1.5 in the last digit): Goal line 21
+  "$20" and "$12" (cell), run 7 line 7 "$6.40B" (sum) and line 96 "59%" (python stdout).
+
+Which change removed which chance matches
+  a  Goal: all cross-row matches between rows the unit does not name (lines 8, 40, 61, 62, 126, 130,
+     and 39's 55.4%). Line 35's 12.1% survives: it names both rows it compares.
+  b  run 7 line 80 "20.2%" (+1 to 20.3% matched a rate column's share of total).
+  d  run 7 line 10 "60%"; Goal lines 10 "5%" and 82 "1.8%" (no longer verified, so not swept);
+     Goal line 11 "60%" stays verified through policy text, and its +1 "61%" no longer matches the
+     python output because a limit is now checked only against the policy section.
+
+======================================================================
+3. Claims verified before and not verified now
+======================================================================
+Three, all limits cited only to a python call (change d). Each had matched a number printed by
+the python call, not a printed limit:
+  run 7 line 10  "60% cap"                  [gpython-...8125ec]  before: verified (python stdout)
+                 matched a printed statistic (F 60.3 / debt_cons 60.99); no limit is printed.
+  Goal  line 10  "5% limit"                 [gpython-...051a6c]  before: verified (python stdout)
+                 matched printed test statistics (z 5.2 and similar); no limit is printed.
+  Goal  line 82  "1.8% early-warning level" [gpython-...051a6c]  before: verified (python stdout)
+                 matched a printed z statistic (z 1.8); no limit is printed.
+  Now: not verifiable. Reason: the claim states a policy limit and the unit cites no policy section.
+  Fix in the memo: cite the gpolicy id of the section that sets the limit.
+
+Other status changes (not verified -> not verified, or new claims):
+  run 7 line 11  "5% cap"    not recomputable -> not verifiable (same reason as above)
+  Ask   line 26  "15" in "Three searches covering 15 sections"  new claim (change f),
+                 no evidence id. The retrieval calls carry ids, but the sentence cites none.
+  Goal  line 21  "$12" in "$12–14k"  stayed verified, but the route changed: before, a cross-row
+                 difference matched by chance (12 against $12, no k); after a it was briefly not
+                 recomputable; after e it is read as $12k and matches the 36-month average amount
+                 cell (12.77k, "about", tolerance 1.5).
+
+Count of verified -> not verifiable across the three memos: 3 (the stop threshold was about 5).
+
+======================================================================
+4. Tests changed (non-frozen only; copies saved first, cmp-verified)
+======================================================================
+Frozen files not edited: tests/test_seeded_errors_step11.py, tests/test_constants_allowlist_step11.py.
+No frozen expectation changed.
+
+  tests/test_recompute_step11.py (copy test_recompute_step11_v1.py.txt)
+    test_difference_between_rows: "60-month loans charged off 16.6 points more" verified before;
+    now not verified (a). Term rows (first cell 36 / 60) cannot be named, so even "... than
+    36-month loans" gets no cross-row candidates: a known recall loss of change a. Added a
+    two-named-grade case that verifies.
+  tests/test_verifier_gaps_step11.py (copy ..._v1.py.txt)
+    7.77 points: still a mismatch; nearest was 41.9/5.54 (cross-row rate ratio), now grade E's
+    share of loans 34,948/421,095 = 8.30% (a).
+    "5 points" known chance match (F/G count ratio 4.53): now not recomputable, draft fails (a).
+    Test renamed to test_former_chance_match_5_points_is_no_longer_verified.
+  tests/test_evidence_gaps_step11.py (copy ..._v1.py.txt)
+    live-run match: lists the claims changed since the live runs (Goal 21 $12 route a/e; Goal 10
+    and 82 d) and the claim added (Ask 26 "15", f). Goal counts: python stdout 19 -> 17, cell
+    26 -> 27, cross-row 1 -> 0.
+  tests/test_seeded_live_step11.py (copy ..._v1.py.txt)
+    clean: 100 verified -> 98 verified, 2 not verifiable; sweep lists as in section 2. Sweep helper
+    now checks each claim against verifier.claim_ids (as the verifier does).
+  tests/test_seeded_catch_step11.py (copy ..._v1.py.txt)
+    run 7 sweeps as in section 2; helper uses verifier.claim_ids.
+  tests/test_verifier_step11.py (copy ..._v1.py.txt)
+    run 7: 133 verified -> 132; not recomputable 1 -> not verifiable 2 (lines 10, 11).
+  NEW tests/test_verifier_changes_step11.py: 17 tests, direct checks of a, b, d, e, f.
+
+======================================================================
+5. Known limits found while making the changes (not fixed; outside the approved scope)
+======================================================================
+- "bands" in the count nouns has no effect: the existing band-edge mask blanks any number just
+  before "band(s)" (meant for "$40k bands", "700-720 bands"), so "10 bands" is never a claim.
+- Rows whose first cell is a number other than a year (term 36 / 60) cannot be named, so
+  cross-row comparisons between terms are no longer verified (change a).
+- The second number of a range ("14k" in "$12–14k") is still not extracted as its own claim;
+  that was already so before change e.
+- "about" tolerance (1.5 in the last digit) still lets $12 -> $13 and $20 -> $21 pass at k scale.
+
+======================================================================
+6. Files
+======================================================================
+Changed (copy first, cmp-verified):
+  src/agents/recompute.py   copies recompute_step11_v3.py.txt (before a), v4 (before b)
+  src/agents/claims.py      copies claims_step11_v1.py.txt (before d), v2 (before e), v3 (before f)
+  src/agents/verifier.py    copy verifier_step11_v3.py.txt (before d)
+  tests: the six files listed in section 4, each with a _v1.py.txt copy
+New:
+  tests/test_verifier_changes_step11.py
+  reports/step11_seeded_live_results_v2.txt (this file)
+Note carried forward: the stage 3a version of verifier.py has no separate copy
+(verifier_step11_v2.py.txt is the 3b version).

@@ -1,0 +1,15 @@
+# Direct dependencies, pinned to the versions in the project's .venv (Python 3.14)
+anthropic==2.18.0
+langgraph==1.2.25
+duckdb==2.0.1
+pandas==3.1.2
+numpy==2.5.5
+pyarrow==26.0.1
+scikit-learn==1.9.1
+xgboost==3.4.1
+shap==0.54.1
+chromadb==1.5.9
+sentence-transformers==6.3.0
+streamlit==1.68.0
+matplotlib==3.11.2
+pytest==9.2.0

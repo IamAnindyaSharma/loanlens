@@ -1,0 +1,55 @@
+{
+ "written": "2026-12-12T09:20:38+00:00",
+ "model": "risk_model_v2",
+ "best_iteration": 296,
+ "label": "Label: Charged Off or Default within 24 months of issue; timing uses the last payment month plus an ASSUMED 4-month lag (the charge-off date is not in the data).",
+ "maturity_caveat": "Maturity caveat (Step 4b): the data ends in 2018Q4; loan_status rates for 2016 to 2018 come from finished loans only (2016 probably inflated, 2018 likely deflated). The 24-month label used here gives every loan in these splits a complete window.",
+ "v2_caveat": "Model v2 probabilities are chances of default within 24 months of issue, not over the life of the loan; for loans issued around 2016 they ran about a quarter below what actually happened; the ranking from safest to riskiest is reliable.",
+ "splits": {
+  "validate_2016": {
+   "rows": 427166,
+   "issue_years": [
+    2016
+   ],
+   "roc_auc": 0.7049,
+   "pr_auc": 0.245,
+   "brier": 0.1009,
+   "actual_default_rate": 0.1207,
+   "mean_predicted_rate": 0.0896,
+   "gap_points": 3.1,
+   "gap_share_of_actual": 0.2573,
+   "leakage_flag": false
+  },
+  "monitor_2017q1": {
+   "rows": 94446,
+   "issue_years": [
+    2017
+   ],
+   "roc_auc": 0.699,
+   "pr_auc": 0.2144,
+   "brier": 0.0913,
+   "actual_default_rate": 0.1072,
+   "mean_predicted_rate": 0.0875,
+   "gap_points": 1.97,
+   "gap_share_of_actual": 0.1834,
+   "leakage_flag": false
+  }
+ },
+ "check_against_metrics_v2": {
+  "roc_auc": {
+   "stored": 0.7049,
+   "now": 0.7049,
+   "same_to_4_dp": true
+  },
+  "mean_predicted_rate": {
+   "stored": 0.0896,
+   "now": 0.0896,
+   "same_to_4_dp": true
+  },
+  "actual_default_rate": {
+   "stored": 0.1207,
+   "now": 0.1207,
+   "same_to_4_dp": true
+  }
+ }
+}

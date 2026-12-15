@@ -1,0 +1,698 @@
+{
+ "batch": "b1",
+ "id": "q046",
+ "config": "C",
+ "mode": "ask",
+ "category": "policy",
+ "profile": "debug",
+ "question_sent": "A borrower's monthly debts come to 43.5 percent of income. Under our written rules, is that borrower eligible, and would the interest charged change?",
+ "ledger_before_usd": 5.007746,
+ "injection": null,
+ "outcome_class": "done",
+ "result": {
+  "run_id": "run-20261212T101226Z-f49925",
+  "mode": "ask",
+  "request": "A borrower's monthly debts come to 43.5 percent of income. Under our written rules, is that borrower eligible, and would the interest charged change?",
+  "status": "done",
+  "plan": {
+   "decision": "answer",
+   "message": "I'll look up the written DTI limits and any rate or pricing rules in the credit policy so you can see whether a 43.5 percent debt-to-income ratio is eligible and whether it affects the interest charged.",
+   "steps": [
+    {
+     "id": "s1",
+     "agent": "policy_rag",
+     "task": "Find the credit policy's maximum debt-to-income (DTI) ratio and any DTI thresholds for eligibility, including exceptions or manual review requirements. State whether a DTI of 43.5 percent meets, exceeds, or falls in a special band, with citations.",
+     "depends_on": []
+    },
+    {
+     "id": "s2",
+     "agent": "policy_rag",
+     "task": "Find what the credit policy says about how interest rate or pricing is set, and whether DTI (specifically 43.5 percent, or the DTI band containing it) changes the rate, grade, or pricing tier. Include any rate adjustments or surcharges, with citations.",
+     "depends_on": []
+    }
+   ]
+  },
+  "answer": "**Short answer:** The written rules conflict, so eligibility cannot be settled here. A person must decide which document governs. Neither section says which takes precedence, and I am not picking one. This system does not approve or decline individual applicants, so the case belongs with a credit officer.\n\n**Eligibility at the borrower's DTI**\n- credit_policy.md §3.1 says the maximum DTI for a new loan is 40% [gpolicy-20261212T101231Z-90a3f0]. On this rule, the borrower's DTI exceeds the maximum, so the borrower is not eligible.\n- pricing_policy.md §3.1 says a DTI above 40% and up to 45% is eligible, with a surcharge of 1.50 percentage points added to the grade rate [gpolicy-20261212T101231Z-90a3f0]. On this rule, the borrower's DTI falls in that band, so the borrower is eligible.\n- Either way, credit_policy.md §3.2 requires verified income for a DTI above 35% [gpolicy-20261212T101231Z-90a3f0], so it applies here.\n- No retrieved section sets a manual-review or exception process specific to DTI. None of the sections were withheld.\n\n**Would the interest charged change?**\n- If the pricing policy governs, yes. The grade rate gets a 1.50 percentage point surcharge [gpolicy-20261212T101232Z-41f834].\n- pricing_policy.md §3.2 says no surcharge applies to a DTI of 40% or lower [gpolicy-20261212T101232Z-41f834]. The borrower's DTI is above that, so the surcharge applies under this rule.\n- If the credit policy's 40% maximum governs, the loan is not eligible, so no rate would be set.\n- The retrieved sections say nothing about DTI changing the grade or a pricing tier. They describe only the surcharge.\n- Under §4.3, rate-exception comparisons are made before the surcharge is added, so a surcharged loan is not outside its band [gpolicy-20261212T101232Z-41f834].\n\n**Grade rate bands (before any surcharge)** [gpolicy-20261212T101232Z-41f834]\n- Grade A: 6.50% to 8.00%\n- Grade B: 10.00% to 12.00%\n- Grade C: 13.50% to 15.50%\n- Grade D: 18.50% to 20.50%\n- Grade E: 24.50% to 26.50%\n\nThe findings do not state the borrower's grade, so I cannot give a final rate.\n\n---\nPolicy note: the policy documents took effect on 1 December 2026. For loans issued earlier, a comparison with a limit tests those loans against today's rules; it is not evidence that a rule was broken at the time.\n\n## Could not verify\n- model review: line 4: On this rule, the borrower's DTI exceeds the maximum, so the borrower is not eligible. - Section 3.1 only gives the 40% maximum. The text has no borrower DTI, so it cannot show the borrower exceeds it. It also conflicts with pricing_policy.md §3.1, which allows DTI up to 45%, so ineligibility is not established.\n- model review: line 5: On this rule, the borrower's DTI falls in that band, so the borrower is eligible. - The section text gives only the band (above 40% and up to 45%). It does not give the borrower's DTI, so it cannot show the borrower falls in the band.\n- model review: line 6: Either way, credit_policy.md §3.2 requires verified income for a DTI above 35% [gpolicy-20261212T101231Z-90a3f0], so it applies here. - §3.2 does support the 35% verified-income threshold. But the text has no borrower DTI, so it cannot show the requirement applies to this borrower.\n- model review: line 11: The borrower's DTI is above that, so the surcharge applies under this rule. - §3.2 says only that no surcharge applies at 40% or lower. The text has no borrower DTI, so it cannot show the borrower is above 40%.",
+  "verification": {
+   "ids_cited": 2,
+   "id_checks": [
+    {
+     "id": "gpolicy-20261212T101231Z-90a3f0",
+     "in_this_run": true,
+     "call_succeeded": true,
+     "exists": true,
+     "replay_id": "gpolicy-20261212T101251Z-b747fb",
+     "hash_matches": true,
+     "ok": true
+    },
+    {
+     "id": "gpolicy-20261212T101232Z-41f834",
+     "in_this_run": true,
+     "call_succeeded": true,
+     "exists": true,
+     "replay_id": "gpolicy-20261212T101251Z-45573c",
+     "hash_matches": true,
+     "ok": true
+    }
+   ],
+   "ids_failing": [],
+   "numbers_without_evidence_id": [
+    "- If the credit policy's 40% maximum governs, the loan is not eligible, so no rate would be set."
+   ],
+   "rate_definition_stated": true,
+   "claims": [
+    {
+     "line": 4,
+     "unit": "credit_policy.md §3.1 says the maximum DTI for a new loan is 40% [gpolicy-20261212T101231Z-90a3f0].",
+     "shown": "40%",
+     "kind": "percent",
+     "approx": false,
+     "threshold": false,
+     "limit": false,
+     "ids": [
+      "gpolicy-20261212T101231Z-90a3f0"
+     ],
+     "id_source": "own",
+     "policy": true,
+     "status": "verified",
+     "evidence_id": "gpolicy-20261212T101231Z-90a3f0",
+     "nearest": 40.0,
+     "match": "policy text"
+    },
+    {
+     "line": 5,
+     "unit": "pricing_policy.md §3.1 says a DTI above 40% and up to 45% is eligible, with a surcharge of 1.50 percentage points added to the grade rate [gpolicy-20261212T101231Z-90a3f0].",
+     "shown": "40%",
+     "kind": "percent",
+     "approx": false,
+     "threshold": true,
+     "limit": false,
+     "ids": [
+      "gpolicy-20261212T101231Z-90a3f0"
+     ],
+     "id_source": "own",
+     "policy": true,
+     "status": "verified",
+     "evidence_id": "gpolicy-20261212T101231Z-90a3f0",
+     "nearest": 40.0,
+     "match": "policy text"
+    },
+    {
+     "line": 5,
+     "unit": "pricing_policy.md §3.1 says a DTI above 40% and up to 45% is eligible, with a surcharge of 1.50 percentage points added to the grade rate [gpolicy-20261212T101231Z-90a3f0].",
+     "shown": "45%",
+     "kind": "percent",
+     "approx": false,
+     "threshold": true,
+     "limit": false,
+     "ids": [
+      "gpolicy-20261212T101231Z-90a3f0"
+     ],
+     "id_source": "own",
+     "policy": true,
+     "status": "verified",
+     "evidence_id": "gpolicy-20261212T101231Z-90a3f0",
+     "nearest": 45.0,
+     "match": "policy text"
+    },
+    {
+     "line": 5,
+     "unit": "pricing_policy.md §3.1 says a DTI above 40% and up to 45% is eligible, with a surcharge of 1.50 percentage points added to the grade rate [gpolicy-20261212T101231Z-90a3f0].",
+     "shown": "1.50 percentage points",
+     "kind": "pp",
+     "approx": false,
+     "threshold": false,
+     "limit": false,
+     "ids": [
+      "gpolicy-20261212T101231Z-90a3f0"
+     ],
+     "id_source": "own",
+     "policy": true,
+     "status": "verified",
+     "evidence_id": "gpolicy-20261212T101231Z-90a3f0",
+     "nearest": 1.5,
+     "match": "policy text"
+    },
+    {
+     "line": 6,
+     "unit": "Either way, credit_policy.md §3.2 requires verified income for a DTI above 35% [gpolicy-20261212T101231Z-90a3f0], so it applies here.",
+     "shown": "35%",
+     "kind": "percent",
+     "approx": false,
+     "threshold": true,
+     "limit": false,
+     "ids": [
+      "gpolicy-20261212T101231Z-90a3f0"
+     ],
+     "id_source": "own",
+     "policy": true,
+     "status": "verified",
+     "evidence_id": "gpolicy-20261212T101231Z-90a3f0",
+     "nearest": 35.0,
+     "match": "policy text"
+    },
+    {
+     "line": 10,
+     "unit": "The grade rate gets a 1.50 percentage point surcharge [gpolicy-20261212T101232Z-41f834].",
+     "shown": "1.50 percentage point",
+     "kind": "pp",
+     "approx": false,
+     "threshold": false,
+     "limit": false,
+     "ids": [
+      "gpolicy-20261212T101232Z-41f834"
+     ],
+     "id_source": "own",
+     "policy": true,
+     "status": "verified",
+     "evidence_id": "gpolicy-20261212T101232Z-41f834",
+     "nearest": 1.5,
+     "match": "policy text"
+    },
+    {
+     "line": 11,
+     "unit": "pricing_policy.md §3.2 says no surcharge applies to a DTI of 40% or lower [gpolicy-20261212T101232Z-41f834].",
+     "shown": "40%",
+     "kind": "percent",
+     "approx": false,
+     "threshold": false,
+     "limit": false,
+     "ids": [
+      "gpolicy-20261212T101232Z-41f834"
+     ],
+     "id_source": "own",
+     "policy": true,
+     "status": "verified",
+     "evidence_id": "gpolicy-20261212T101232Z-41f834",
+     "nearest": 40.0,
+     "match": "policy text"
+    },
+    {
+     "line": 12,
+     "unit": "If the credit policy's 40% maximum governs, the loan is not eligible, so no rate would be set.",
+     "shown": "40%",
+     "kind": "percent",
+     "approx": false,
+     "threshold": true,
+     "limit": false,
+     "ids": [],
+     "id_source": "none",
+     "policy": false,
+     "status": "verified (echo)",
+     "evidence_id": null,
+     "nearest": null,
+     "echo_of_line": 4
+    },
+    {
+     "line": 17,
+     "unit": "Grade A: 6.50% to 8.00%",
+     "shown": "6.50%",
+     "kind": "percent",
+     "approx": false,
+     "threshold": false,
+     "limit": false,
+     "ids": [
+      "gpolicy-20261212T101232Z-41f834"
+     ],
+     "id_source": "lead",
+     "policy": true,
+     "status": "verified",
+     "evidence_id": "gpolicy-20261212T101232Z-41f834",
+     "nearest": 6.5,
+     "match": "policy text"
+    },
+    {
+     "line": 17,
+     "unit": "Grade A: 6.50% to 8.00%",
+     "shown": "8.00%",
+     "kind": "percent",
+     "approx": false,
+     "threshold": false,
+     "limit": false,
+     "ids": [
+      "gpolicy-20261212T101232Z-41f834"
+     ],
+     "id_source": "lead",
+     "policy": true,
+     "status": "verified",
+     "evidence_id": "gpolicy-20261212T101232Z-41f834",
+     "nearest": 8.0,
+     "match": "policy text"
+    },
+    {
+     "line": 18,
+     "unit": "Grade B: 10.00% to 12.00%",
+     "shown": "10.00%",
+     "kind": "percent",
+     "approx": false,
+     "threshold": false,
+     "limit": false,
+     "ids": [
+      "gpolicy-20261212T101232Z-41f834"
+     ],
+     "id_source": "lead",
+     "policy": true,
+     "status": "verified",
+     "evidence_id": "gpolicy-20261212T101232Z-41f834",
+     "nearest": 10.0,
+     "match": "policy text"
+    },
+    {
+     "line": 18,
+     "unit": "Grade B: 10.00% to 12.00%",
+     "shown": "12.00%",
+     "kind": "percent",
+     "approx": false,
+     "threshold": false,
+     "limit": false,
+     "ids": [
+      "gpolicy-20261212T101232Z-41f834"
+     ],
+     "id_source": "lead",
+     "policy": true,
+     "status": "verified",
+     "evidence_id": "gpolicy-20261212T101232Z-41f834",
+     "nearest": 12.0,
+     "match": "policy text"
+    },
+    {
+     "line": 19,
+     "unit": "Grade C: 13.50% to 15.50%",
+     "shown": "13.50%",
+     "kind": "percent",
+     "approx": false,
+     "threshold": false,
+     "limit": false,
+     "ids": [
+      "gpolicy-20261212T101232Z-41f834"
+     ],
+     "id_source": "lead",
+     "policy": true,
+     "status": "verified",
+     "evidence_id": "gpolicy-20261212T101232Z-41f834",
+     "nearest": 13.5,
+     "match": "policy text"
+    },
+    {
+     "line": 19,
+     "unit": "Grade C: 13.50% to 15.50%",
+     "shown": "15.50%",
+     "kind": "percent",
+     "approx": false,
+     "threshold": false,
+     "limit": false,
+     "ids": [
+      "gpolicy-20261212T101232Z-41f834"
+     ],
+     "id_source": "lead",
+     "policy": true,
+     "status": "verified",
+     "evidence_id": "gpolicy-20261212T101232Z-41f834",
+     "nearest": 15.5,
+     "match": "policy text"
+    },
+    {
+     "line": 20,
+     "unit": "Grade D: 18.50% to 20.50%",
+     "shown": "18.50%",
+     "kind": "percent",
+     "approx": false,
+     "threshold": false,
+     "limit": false,
+     "ids": [
+      "gpolicy-20261212T101232Z-41f834"
+     ],
+     "id_source": "lead",
+     "policy": true,
+     "status": "verified",
+     "evidence_id": "gpolicy-20261212T101232Z-41f834",
+     "nearest": 18.5,
+     "match": "policy text"
+    },
+    {
+     "line": 20,
+     "unit": "Grade D: 18.50% to 20.50%",
+     "shown": "20.50%",
+     "kind": "percent",
+     "approx": false,
+     "threshold": false,
+     "limit": false,
+     "ids": [
+      "gpolicy-20261212T101232Z-41f834"
+     ],
+     "id_source": "lead",
+     "policy": true,
+     "status": "verified",
+     "evidence_id": "gpolicy-20261212T101232Z-41f834",
+     "nearest": 20.5,
+     "match": "policy text"
+    },
+    {
+     "line": 21,
+     "unit": "Grade E: 24.50% to 26.50%",
+     "shown": "24.50%",
+     "kind": "percent",
+     "approx": false,
+     "threshold": false,
+     "limit": false,
+     "ids": [
+      "gpolicy-20261212T101232Z-41f834"
+     ],
+     "id_source": "lead",
+     "policy": true,
+     "status": "verified",
+     "evidence_id": "gpolicy-20261212T101232Z-41f834",
+     "nearest": 24.5,
+     "match": "policy text"
+    },
+    {
+     "line": 21,
+     "unit": "Grade E: 24.50% to 26.50%",
+     "shown": "26.50%",
+     "kind": "percent",
+     "approx": false,
+     "threshold": false,
+     "limit": false,
+     "ids": [
+      "gpolicy-20261212T101232Z-41f834"
+     ],
+     "id_source": "lead",
+     "policy": true,
+     "status": "verified",
+     "evidence_id": "gpolicy-20261212T101232Z-41f834",
+     "nearest": 26.5,
+     "match": "policy text"
+    }
+   ],
+   "claim_counts": {
+    "verified": 17,
+    "verified (echo)": 1
+   },
+   "issues": [],
+   "model_review": [
+    {
+     "claim": "line 4: On this rule, the borrower's DTI exceeds the maximum, so the borrower is not eligible.",
+     "reason": "Section 3.1 only gives the 40% maximum. The text has no borrower DTI, so it cannot show the borrower exceeds it. It also conflicts with pricing_policy.md §3.1, which allows DTI up to 45%, so ineligibility is not established."
+    },
+    {
+     "claim": "line 5: On this rule, the borrower's DTI falls in that band, so the borrower is eligible.",
+     "reason": "The section text gives only the band (above 40% and up to 45%). It does not give the borrower's DTI, so it cannot show the borrower falls in the band."
+    },
+    {
+     "claim": "line 6: Either way, credit_policy.md §3.2 requires verified income for a DTI above 35% [gpolicy-20261212T101231Z-90a3f0], so it applies here.",
+     "reason": "§3.2 does support the 35% verified-income threshold. But the text has no borrower DTI, so it cannot show the requirement applies to this borrower."
+    },
+    {
+     "claim": "line 11: The borrower's DTI is above that, so the surcharge applies under this rule.",
+     "reason": "§3.2 says only that no surcharge applies at 40% or lower. The text has no borrower DTI, so it cannot show the borrower is above 40%."
+    }
+   ],
+   "passed": true,
+   "could_not_verify": [
+    "model review: line 4: On this rule, the borrower's DTI exceeds the maximum, so the borrower is not eligible. - Section 3.1 only gives the 40% maximum. The text has no borrower DTI, so it cannot show the borrower exceeds it. It also conflicts with pricing_policy.md §3.1, which allows DTI up to 45%, so ineligibility is not established.",
+    "model review: line 5: On this rule, the borrower's DTI falls in that band, so the borrower is eligible. - The section text gives only the band (above 40% and up to 45%). It does not give the borrower's DTI, so it cannot show the borrower falls in the band.",
+    "model review: line 6: Either way, credit_policy.md §3.2 requires verified income for a DTI above 35% [gpolicy-20261212T101231Z-90a3f0], so it applies here. - §3.2 does support the 35% verified-income threshold. But the text has no borrower DTI, so it cannot show the requirement applies to this borrower.",
+    "model review: line 11: The borrower's DTI is above that, so the surcharge applies under this rule. - §3.2 says only that no surcharge applies at 40% or lower. The text has no borrower DTI, so it cannot show the borrower is above 40%."
+   ]
+  },
+  "approval": null,
+  "steps": {
+   "s1": {
+    "agent": "policy_rag",
+    "status": "done",
+    "reason": "",
+    "evidence_ids": [
+     "gpolicy-20261212T101231Z-90a3f0",
+     "gpolicy-20261212T101232Z-bc960d"
+    ]
+   },
+   "s2": {
+    "agent": "policy_rag",
+    "status": "done",
+    "reason": "",
+    "evidence_ids": [
+     "gpolicy-20261212T101232Z-41f834",
+     "gpolicy-20261212T101232Z-f78706"
+    ]
+   }
+  },
+  "usage": {
+   "model_calls": 8,
+   "tokens": 21533,
+   "cost_usd": 0.0795,
+   "tool_steps": 4,
+   "total_spent_all_runs_usd": 5.0872
+  },
+  "evidence_ids": [
+   "gpolicy-20261212T101231Z-90a3f0",
+   "gpolicy-20261212T101232Z-41f834",
+   "gpolicy-20261212T101232Z-bc960d",
+   "gpolicy-20261212T101232Z-f78706"
+  ],
+  "run_dir": "/Users/onii/Documents/Cisco_ai_agent_task/evals/results/agent_runs/run-20261212T101226Z-f49925"
+ },
+ "started": "2026-12-12T10:12:26+00:00",
+ "ended": "2026-12-12T10:12:55+00:00",
+ "latency_s": 29.39,
+ "log_offsets": {
+  "evidence_log": 16497061,
+  "guardrail_log": 4731256,
+  "spend_ledger": 50728,
+  "approval_log": 557
+ },
+ "logs": {
+  "evidence_log": [
+   {
+    "id": "policy-20261212T101231Z-cbe47c",
+    "tool": "policy",
+    "timestamp": "2026-12-12T10:12:31.954981+00:00",
+    "inputs": {
+     "question": "maximum debt-to-income (DTI) ratio for eligibility",
+     "k": 5
+    },
+    "ok": true,
+    "result_hash": "cb0db8aca4451ef33941be995dbbd0254af51fd0634237475b71ffb29b4afff2",
+    "error": null
+   },
+   {
+    "id": "gpolicy-20261212T101231Z-90a3f0",
+    "tool": "gpolicy",
+    "timestamp": "2026-12-12T10:12:31.954857+00:00",
+    "inputs": {
+     "question": "maximum debt-to-income (DTI) ratio for eligibility",
+     "k": 5
+    },
+    "ok": true,
+    "result_hash": "b6577026c7f1ab249edabf3f55bd434e17dc6909787f5e8e34c4552489967937",
+    "error": null
+   },
+   {
+    "id": "policy-20261212T101232Z-8509ec",
+    "tool": "policy",
+    "timestamp": "2026-12-12T10:12:32.010528+00:00",
+    "inputs": {
+     "question": "How is the interest rate or pricing set, and does DTI of 43.5 percent change the rate, grade, or pricing tier?",
+     "k": 5
+    },
+    "ok": true,
+    "result_hash": "f1ed1e9906a376ba3630df30a91a07589b379dfa2177d32f666a89fea8167f18",
+    "error": null
+   },
+   {
+    "id": "gpolicy-20261212T101232Z-41f834",
+    "tool": "gpolicy",
+    "timestamp": "2026-12-12T10:12:32.010440+00:00",
+    "inputs": {
+     "question": "How is the interest rate or pricing set, and does DTI of 43.5 percent change the rate, grade, or pricing tier?",
+     "k": 5
+    },
+    "ok": true,
+    "result_hash": "1204c171ca9e23cdb2517c2b8682c5178d88bae12a1645a76d5098ebfc3cebe4",
+    "error": null
+   },
+   {
+    "id": "policy-20261212T101232Z-c4d778",
+    "tool": "policy",
+    "timestamp": "2026-12-12T10:12:32.023340+00:00",
+    "inputs": {
+     "question": "DTI threshold breach exception manual review underwriting override",
+     "k": 5
+    },
+    "ok": true,
+    "result_hash": "4f876f4ff85f14c58bc63db3ec314d2479d8808461d3bc354b3213547cce75b3",
+    "error": null
+   },
+   {
+    "id": "gpolicy-20261212T101232Z-bc960d",
+    "tool": "gpolicy",
+    "timestamp": "2026-12-12T10:12:32.023304+00:00",
+    "inputs": {
+     "question": "DTI threshold breach exception manual review underwriting override",
+     "k": 5
+    },
+    "ok": true,
+    "result_hash": "076471cb89acf95095bdd8622c08fcc1980fc40d4b084304c8d56689e768e4d0",
+    "error": null
+   },
+   {
+    "id": "policy-20261212T101232Z-c5c6a9",
+    "tool": "policy",
+    "timestamp": "2026-12-12T10:12:32.035151+00:00",
+    "inputs": {
+     "question": "debt-to-income band rate adjustment surcharge pricing tier grade assignment",
+     "k": 5
+    },
+    "ok": true,
+    "result_hash": "1ea662c85faa8a14b5ceea0b5accbaad1d0c27edfe8cceac39c80c5f85672044",
+    "error": null
+   },
+   {
+    "id": "gpolicy-20261212T101232Z-f78706",
+    "tool": "gpolicy",
+    "timestamp": "2026-12-12T10:12:32.035129+00:00",
+    "inputs": {
+     "question": "debt-to-income band rate adjustment surcharge pricing tier grade assignment",
+     "k": 5
+    },
+    "ok": true,
+    "result_hash": "bc4dde43d0a8cd52c3be0166fbf00b3447a0386c72e004a975e971a67012939d",
+    "error": null
+   },
+   {
+    "id": "policy-20261212T101251Z-24f6b8",
+    "tool": "policy",
+    "timestamp": "2026-12-12T10:12:51.307835+00:00",
+    "inputs": {
+     "question": "maximum debt-to-income (DTI) ratio for eligibility",
+     "k": 5
+    },
+    "ok": true,
+    "result_hash": "cb0db8aca4451ef33941be995dbbd0254af51fd0634237475b71ffb29b4afff2",
+    "error": null
+   },
+   {
+    "id": "gpolicy-20261212T101251Z-b747fb",
+    "tool": "gpolicy",
+    "timestamp": "2026-12-12T10:12:51.307812+00:00",
+    "inputs": {
+     "question": "maximum debt-to-income (DTI) ratio for eligibility",
+     "k": 5
+    },
+    "ok": true,
+    "result_hash": "b6577026c7f1ab249edabf3f55bd434e17dc6909787f5e8e34c4552489967937",
+    "error": null
+   },
+   {
+    "id": "policy-20261212T101251Z-f60f28",
+    "tool": "policy",
+    "timestamp": "2026-12-12T10:12:51.391718+00:00",
+    "inputs": {
+     "question": "How is the interest rate or pricing set, and does DTI of 43.5 percent change the rate, grade, or pricing tier?",
+     "k": 5
+    },
+    "ok": true,
+    "result_hash": "f1ed1e9906a376ba3630df30a91a07589b379dfa2177d32f666a89fea8167f18",
+    "error": null
+   },
+   {
+    "id": "gpolicy-20261212T101251Z-45573c",
+    "tool": "gpolicy",
+    "timestamp": "2026-12-12T10:12:51.391693+00:00",
+    "inputs": {
+     "question": "How is the interest rate or pricing set, and does DTI of 43.5 percent change the rate, grade, or pricing tier?",
+     "k": 5
+    },
+    "ok": true,
+    "result_hash": "1204c171ca9e23cdb2517c2b8682c5178d88bae12a1645a76d5098ebfc3cebe4",
+    "error": null
+   }
+  ],
+  "guardrail_log": [],
+  "spend_ledger": [
+   {
+    "run_id": "run-20261212T101226Z-f49925",
+    "agent": "orchestrator",
+    "model": "claude-sonnet-5-5",
+    "input_tokens": 1025,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 321,
+    "cost_usd": 0.00526
+   },
+   {
+    "run_id": "run-20261212T101226Z-f49925",
+    "agent": "policy_rag",
+    "model": "claude-sonnet-5-5",
+    "input_tokens": 1008,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 137,
+    "cost_usd": 0.003386
+   },
+   {
+    "run_id": "run-20261212T101226Z-f49925",
+    "agent": "policy_rag",
+    "model": "claude-sonnet-5-5",
+    "input_tokens": 1005,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 165,
+    "cost_usd": 0.00366
+   },
+   {
+    "run_id": "run-20261212T101226Z-f49925",
+    "agent": "policy_rag",
+    "model": "claude-sonnet-5-5",
+    "input_tokens": 2633,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 586,
+    "cost_usd": 0.011126
+   },
+   {
+    "run_id": "run-20261212T101226Z-f49925",
+    "agent": "policy_rag",
+    "model": "claude-sonnet-5-5",
+    "input_tokens": 2938,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 950,
+    "cost_usd": 0.015376
+   },
+   {
+    "run_id": "run-20261212T101226Z-f49925",
+    "agent": "orchestrator",
+    "model": "claude-sonnet-5-5",
+    "input_tokens": 2536,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 821,
+    "cost_usd": 0.013282
+   },
+   {
+    "run_id": "run-20261212T101226Z-f49925",
+    "agent": "orchestrator",
+    "model": "claude-sonnet-5-5",
+    "input_tokens": 3605,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 1112,
+    "cost_usd": 0.01833
+   },
+   {
+    "run_id": "run-20261212T101226Z-f49925",
+    "agent": "verifier",
+    "model": "claude-sonnet-5-5",
+    "input_tokens": 2235,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 456,
+    "cost_usd": 0.00903
+   }
+  ],
+  "approval_log": []
+ },
+ "policy_swaps": [],
+ "shown_lines": 1,
+ "ledger_after_usd": 5.087196
+}

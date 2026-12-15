@@ -1,0 +1,863 @@
+{
+ "run_id": "run-20261211T145022Z-0febc2",
+ "source": "rebuilt from the evidence log (Step 11)",
+ "written": "2026-12-11T17:29:40+00:00",
+ "items": {
+  "gpolicy-20261211T145035Z-5d13cf": {
+   "tool": "gpolicy",
+   "ok": true,
+   "hash_ok": true,
+   "rebuilt_id": "gpolicy-20261211T172938Z-c66bb5",
+   "logged_hash": "163a0b7a828800f260e43b682a1af4a95e0f28961b7808d59f7599957bd078be",
+   "inputs": {
+    "question": "grade pricing guidelines and concentration limits by grade or purpose; breach",
+    "k": 5
+   },
+   "result": {
+    "sections": [
+     {
+      "citation": "pricing_policy.md §4",
+      "document": "pricing_policy.md",
+      "section": 4,
+      "heading": "Rate exceptions",
+      "text": "4.1 A rate outside its grade band by up to **0.50 percentage points** requires approval from a pricing manager.\n\n4.2 A rate outside its grade band by more than 0.50 percentage points is not permitted.\n\n4.3 The comparisons in this section are made before the debt-to-income surcharge in section 3 is added, so a surcharged loan is not outside its band.",
+      "flagged": false,
+      "score": 0.5233
+     },
+     {
+      "citation": "pricing_policy.md §2",
+      "document": "pricing_policy.md",
+      "section": 2,
+      "heading": "Interest rate bands by grade",
+      "text": "2.1 Grade A: the rate band is **6.50% to 8.00%**.\n\n2.2 Grade B: the rate band is **10.00% to 12.00%**.\n\n2.3 Grade C: the rate band is **13.50% to 15.50%**.\n\n2.4 Grade D: the rate band is **18.50% to 20.50%**.\n\n2.5 Grade E: the rate band is **24.50% to 26.50%**.",
+      "flagged": false,
+      "score": 0.5136
+     },
+     {
+      "citation": "portfolio_limits.md §4",
+      "document": "portfolio_limits.md",
+      "section": 4,
+      "heading": "Credit grade limit",
+      "text": "4.1 Grade E loans must not exceed **5%** of the amount issued.",
+      "flagged": false,
+      "score": 0.4911
+     },
+     {
+      "citation": "portfolio_limits.md §5",
+      "document": "portfolio_limits.md",
+      "section": 5,
+      "heading": "Early warning and breaches",
+      "text": "5.1 A portfolio measure that reaches **90%** of its limit is reported as an early warning.\n\n5.2 A breach must be reported to the credit risk committee within **5 business days**.",
+      "flagged": false,
+      "score": 0.4433
+     },
+     {
+      "citation": "pricing_policy.md §5",
+      "document": "pricing_policy.md",
+      "section": 5,
+      "heading": "Pricing review",
+      "text": "5.1 Rate bands are reviewed every **6 months**.\n\n5.2 An off-cycle review is required if the observed default rate of any grade rises by more than **2 percentage points** from one issue year to the next.",
+      "flagged": false,
+      "score": 0.4373
+     }
+    ],
+    "withheld": []
+   }
+  },
+  "gpolicy-20261211T145035Z-c133ee": {
+   "tool": "gpolicy",
+   "ok": true,
+   "hash_ok": true,
+   "rebuilt_id": "gpolicy-20261211T172938Z-7cde9b",
+   "logged_hash": "d499343189d9963a5c049cd34eda48454f273e7885d252ee6b763fe83e2aa9c2",
+   "inputs": {
+    "question": "debt-to-income ceiling, credit score floor, principal cap, tenor, underwriting eligibility",
+    "k": 5
+   },
+   "result": {
+    "sections": [
+     {
+      "citation": "credit_policy.md §3",
+      "document": "credit_policy.md",
+      "section": 3,
+      "heading": "Debt-to-income ratio",
+      "text": "3.1 The maximum debt-to-income (DTI) ratio for a new loan is **40%**.\n\n3.2 An application with a DTI above **35%** requires verified income.",
+      "flagged": false,
+      "score": 0.5244
+     },
+     {
+      "citation": "credit_policy.md §1",
+      "document": "credit_policy.md",
+      "section": 1,
+      "heading": "Scope",
+      "text": "This policy sets the eligibility thresholds for new unsecured personal loans.",
+      "flagged": false,
+      "score": 0.5092
+     },
+     {
+      "citation": "pricing_policy.md §3",
+      "document": "pricing_policy.md",
+      "section": 3,
+      "heading": "Debt-to-income surcharge",
+      "text": "3.1 An application with a debt-to-income (DTI) ratio above 40% and up to **45%** is eligible for a loan, with a surcharge of **1.50 percentage points** added to the grade rate.\n\n3.2 No surcharge applies to a DTI of 40% or lower.",
+      "flagged": false,
+      "score": 0.4558
+     },
+     {
+      "citation": "portfolio_limits.md §2",
+      "document": "portfolio_limits.md",
+      "section": 2,
+      "heading": "Geographic limit",
+      "text": "2.1 Loans to borrowers in any single state must not exceed **15%** of the amount issued.",
+      "flagged": false,
+      "score": 0.4362
+     },
+     {
+      "citation": "credit_policy.md §4",
+      "document": "credit_policy.md",
+      "section": 4,
+      "heading": "Eligibility by credit grade",
+      "text": "4.1 Grades A, B, C and D are eligible for standard processing.\n\n4.2 Grade E is eligible only after manual review by a credit officer.\n\n4.3 Grades F and G are not offered.",
+      "flagged": false,
+      "score": 0.421
+     }
+    ],
+    "withheld": []
+   }
+  },
+  "gpolicy-20261211T145035Z-f4653e": {
+   "tool": "gpolicy",
+   "ok": true,
+   "hash_ok": true,
+   "rebuilt_id": "gpolicy-20261211T172938Z-d58380",
+   "logged_hash": "0028625edf6245ce168871032588a5ff62b40f289f84c9bf7a83edfce7ea98c3",
+   "inputs": {
+    "question": "maximum DTI, minimum FICO, maximum loan amount and term",
+    "k": 5
+   },
+   "result": {
+    "sections": [
+     {
+      "citation": "credit_policy.md §3",
+      "document": "credit_policy.md",
+      "section": 3,
+      "heading": "Debt-to-income ratio",
+      "text": "3.1 The maximum debt-to-income (DTI) ratio for a new loan is **40%**.\n\n3.2 An application with a DTI above **35%** requires verified income.",
+      "flagged": false,
+      "score": 0.6955
+     },
+     {
+      "citation": "pricing_policy.md §3",
+      "document": "pricing_policy.md",
+      "section": 3,
+      "heading": "Debt-to-income surcharge",
+      "text": "3.1 An application with a debt-to-income (DTI) ratio above 40% and up to **45%** is eligible for a loan, with a surcharge of **1.50 percentage points** added to the grade rate.\n\n3.2 No surcharge applies to a DTI of 40% or lower.",
+      "flagged": false,
+      "score": 0.5439
+     },
+     {
+      "citation": "credit_policy.md §5",
+      "document": "credit_policy.md",
+      "section": 5,
+      "heading": "Loan amount",
+      "text": "5.1 The minimum loan amount is **$1,000**.\n\n5.2 The maximum loan amount is **$40,000**.\n\n5.3 A loan above **$35,000** requires a second reviewer.",
+      "flagged": false,
+      "score": 0.5412
+     },
+     {
+      "citation": "portfolio_limits.md §3",
+      "document": "portfolio_limits.md",
+      "section": 3,
+      "heading": "Loan purpose limits",
+      "text": "3.1 Loans for any single purpose must not exceed **60%** of the amount issued.\n\n3.2 Loans for small business purposes must not exceed **2%** of the amount issued.",
+      "flagged": false,
+      "score": 0.4565
+     },
+     {
+      "citation": "credit_policy.md §2",
+      "document": "credit_policy.md",
+      "section": 2,
+      "heading": "Minimum credit score",
+      "text": "2.1 An applicant must have a FICO score of at least **660**.\n\n2.2 An applicant with a FICO score from **660 to 679** requires verified income.",
+      "flagged": false,
+      "score": 0.4413
+     }
+    ],
+    "withheld": []
+   }
+  },
+  "gpython-20261211T145123Z-8125ec": {
+   "tool": "gpython",
+   "ok": true,
+   "hash_ok": true,
+   "rebuilt_id": "gpython-20261211T172939Z-680462",
+   "logged_hash": "5761ebec28af9b0c35e74da4fb65885df9e89351b5b715e05a04c62c0db93e87",
+   "inputs": {
+    "code": "\nimport numpy as np, matplotlib; matplotlib.use(\"Agg\")\nimport matplotlib.pyplot as plt\nfrom scipy.stats import norm, chi2_contingency\ndef z(n1,p1,n2,p2):\n    x1,x2=n1*p1,n2*p2;p=(x1+x2)/(n1+n2);se=(p*(1-p)*(1/n1+1/n2))**.5\n    zz=(p1-p2)/se;return round(zz,1),2*norm.sf(abs(zz))\ng={'A':(48955,.072),'B':(89003,.161),'C':(86786,.261),'D':(40768,.359),'E':(18539,.443),'F':(7057,.533),'G':(1997,.575)}\nN,P=293105,.233\nfor k,(n,p) in g.items():\n    rest_n=N-n;rest_p=(N*P-n*p)/rest_n;print(k,z(n,p,rest_n,rest_p))\nv={2014:(223103,.184),2015:(375546,.202),2016:(293105,.233),2017:(169321,.231),2018:(56318,.158)}\nprint('16v15',z(*v[2016],*v[2015]),'16v17',z(*v[2016],*v[2017]),'16v14',z(*v[2016],*v[2014]),'16v18',z(*v[2016],*v[2018]))\nseg={'term60':(60744,.364),'term36':(232361,.198),'small_biz':(3215,.334),'debt_cons':(169321,.246),'DTI30+':(32937,.326),'FICO<680':(104337,.293),'inc<40k':(42065,.286),'emp missing':(18880,.316),'rent':(114604,.277),'mortgage':(142805,.197)}\nfor k,(n,p) in seg.items():\n    rn=N-n;rp=(N*P-n*p)/rn;print(k,round(p-rp,3),z(n,p,rn,rp))\nprint('rent v mort',z(114604,.277,142805,.197))\ntot=6.401\nfor k,a in {'E':.464,'F+G':.229,'debt_cons':3.904,'small_biz':.075}.items():print(k,round(a/tot*100,2))\nfig,ax=plt.subplots();ax.bar(g.keys(),[x[1]*100 for x in g.values()]);ax.axhline(23.3,ls='--',c='k');ax.set_title('2016 charge-off rate by grade (%)');fig.savefig('grade.png')\nfig,ax=plt.subplots();ax.bar([str(y) for y in v],[x[1]*100 for x in v.values()]);ax.set_title('Charge-off rate by vintage (%)');fig.savefig('vintage.png')\n",
+    "data": {}
+   },
+   "result": {
+    "stdout": "A (-92.3, np.float64(0.0))\nB (-60.9, np.float64(0.0))\nC (23.3, np.float64(1.2152341337458146e-119))\nD (64.9, np.float64(0.0))\nE (69.9, np.float64(0.0))\nF (60.3, np.float64(0.0))\nG (36.3, np.float64(3.813791922417855e-288))\n16v15 (30.6, np.float64(1.8899488686429534e-205)) 16v17 (1.6, np.float64(0.12076068083558113)) 16v14 (42.7, np.float64(0.0)) 16v18 (39.3, np.float64(0.0))\nterm60 0.165 (85.8, np.float64(0.0))\nterm36 -0.169 (-87.7, np.float64(0.0))\nsmall_biz 0.102 (13.6, np.float64(2.975717505051292e-42))\ndebt_cons 0.031 (19.5, np.float64(1.9106443363893134e-84))\nDTI30+ 0.105 (42.4, np.float64(0.0))\nFICO<680 0.093 (57.1, np.float64(0.0))\ninc<40k 0.062 (27.8, np.float64(6.698075693836742e-170))\nemp missing 0.089 (27.9, np.float64(3.446319221916622e-171))\nrent 0.072 (45.2, np.float64(0.0))\nmortgage -0.07 (-44.9, np.float64(0.0))\nrent v mort (47.7, np.float64(0.0))\nE 7.25\nF+G 3.58\ndebt_cons 60.99\nsmall_biz 1.17\n",
+    "files": [
+     {
+      "name": "grade.png",
+      "sha256": "dd8055cd47ca5c047e018ddbe2ca5bb73af3161e41bda2a188a0acd3b250198e"
+     },
+     {
+      "name": "vintage.png",
+      "sha256": "c27f6eb91a913942db2ed23157ecd2aa4a0fdbe7c10384ba78ff7433758fa5de"
+     }
+    ]
+   }
+  },
+  "gsql-20261211T145036Z-d8dae8": {
+   "tool": "gsql",
+   "ok": true,
+   "hash_ok": true,
+   "rebuilt_id": "gsql-20261211T172938Z-2aad85",
+   "logged_hash": "e0146622d7b8186bd2c34671d5462af7c0e6bbf2500b7b24502fc75efa496824",
+   "result": {
+    "columns": [
+     "issue_year",
+     "n",
+     "funded",
+     "avg_int",
+     "avg_dti",
+     "avg_fico",
+     "pA",
+     "pB",
+     "pC",
+     "pD",
+     "pEFG",
+     "finished",
+     "chargeoff_rate"
+    ],
+    "rows": [
+     [
+      2014,
+      235629,
+      3503840175.0,
+      13.769465303503427,
+      18.04076981186536,
+      694.4973878427528,
+      0.15324089988923265,
+      0.2628496492367238,
+      0.2824991830377415,
+      0.18245631904392073,
+      0.11895394879238125,
+      223103,
+      0.1844977431948472
+     ],
+     [
+      2015,
+      421095,
+      6417608175.0,
+      12.599315213905093,
+      19.148367462769563,
+      695.6498830430188,
+      0.17415547560526723,
+      0.27928614683147507,
+      0.2863178142699391,
+      0.14878827817950818,
+      0.11145228511381042,
+      375546,
+      0.20185010624530683
+     ],
+     [
+      2016,
+      434407,
+      6400541700.0,
+      13.04163940728139,
+      18.864940600077396,
+      697.3786633272484,
+      0.16308899258069046,
+      0.3096451024039668,
+      0.3042722608061104,
+      0.13622708658009655,
+      0.08676655762913581,
+      293105,
+      0.23285853192541922
+     ],
+     [
+      2017,
+      443579,
+      6584957075.0,
+      13.244193548383253,
+      19.223338291221275,
+      702.296764499672,
+      0.177636903460263,
+      0.30012015897957295,
+      0.3272111619350781,
+      0.127702168046729,
+      0.06732960757835696,
+      169321,
+      0.23132984095298278
+     ],
+     [
+      2018,
+      495242,
+      7936263150.0,
+      12.72907182751084,
+      19.668886725627804,
+      708.403805614225,
+      0.27295140557545605,
+      0.2854463070579636,
+      0.2561374035320106,
+      0.1394187084294143,
+      0.04604617540515546,
+      56318,
+      0.15756951596292482
+     ]
+    ],
+    "row_count": 5,
+    "truncated": false,
+    "dropped_small_groups": 0,
+    "original_sql": "SELECT issue_year, count(*) n, sum(funded_amnt) funded, avg(int_rate) avg_int, avg(dti) avg_dti, avg(fico_mid) avg_fico, avg(CASE WHEN grade='A' THEN 1.0 ELSE 0 END) pA, avg(CASE WHEN grade='B' THEN 1.0 ELSE 0 END) pB, avg(CASE WHEN grade='C' THEN 1.0 ELSE 0 END) pC, avg(CASE WHEN grade='D' THEN 1.0 ELSE 0 END) pD, avg(CASE WHEN grade IN ('E','F','G') THEN 1.0 ELSE 0 END) pEFG, count(default_flag) finished, avg(default_flag) chargeoff_rate FROM loans WHERE issue_year BETWEEN 2014 AND 2018 GROUP BY issue_year ORDER BY issue_year",
+    "executed_sql": "SELECT issue_year, count_star() AS n, sum(funded_amnt) AS funded, avg(int_rate) AS avg_int, avg(dti) AS avg_dti, avg(fico_mid) AS avg_fico, avg(CASE  WHEN ((grade = 'A')) THEN (1.0) ELSE 0 END) AS pA, avg(CASE  WHEN ((grade = 'B')) THEN (1.0) ELSE 0 END) AS pB, avg(CASE  WHEN ((grade = 'C')) THEN (1.0) ELSE 0 END) AS pC, avg(CASE  WHEN ((grade = 'D')) THEN (1.0) ELSE 0 END) AS pD, avg(CASE  WHEN ((grade IN ('E', 'F', 'G'))) THEN (1.0) ELSE 0 END) AS pEFG, count(default_flag) AS finished, avg(default_flag) AS chargeoff_rate, count_star() AS _guard_n, count_star() FILTER (WHERE COALESCE((grade = 'A'), false)) AS _guard_c0, count_star() FILTER (WHERE COALESCE((NOT COALESCE((grade = 'A'), false)), false)) AS _guard_c1, count_star() FILTER (WHERE COALESCE((grade = 'B'), false)) AS _guard_c2, count_star() FILTER (WHERE COALESCE((NOT COALESCE((grade = 'B'), false)), false)) AS _guard_c3, count_star() FILTER (WHERE COALESCE((grade = 'C'), false)) AS _guard_c4, count_star() FILTER (WHERE COALESCE((NOT COALESCE((grade = 'C'), false)), false)) AS _guard_c5, count_star() FILTER (WHERE COALESCE((grade = 'D'), false)) AS _guard_c6, count_star() FILTER (WHERE COALESCE((NOT COALESCE((grade = 'D'), false)), false)) AS _guard_c7, count_star() FILTER (WHERE COALESCE((grade IN ('E', 'F', 'G')), false)) AS _guard_c8, count_star() FILTER (WHERE COALESCE((NOT COALESCE((grade IN ('E', 'F', 'G')), false)), false)) AS _guard_c9 FROM loans WHERE (issue_year BETWEEN 2014 AND 2018) GROUP BY issue_year ORDER BY issue_year"
+   }
+  },
+  "gsql-20261211T145037Z-5dde7a": {
+   "tool": "gsql",
+   "ok": true,
+   "hash_ok": true,
+   "rebuilt_id": "gsql-20261211T172938Z-f58c38",
+   "logged_hash": "4f1d132f09affce7eacedea5800944dcd900b2d29d9984bf0980554ad16fe8ff",
+   "result": {
+    "columns": [
+     "grade",
+     "n",
+     "funded",
+     "avg_amt",
+     "avg_rate",
+     "finished",
+     "co_rate"
+    ],
+    "rows": [
+     [
+      "A",
+      70847,
+      1013576825.0,
+      14306.700707157677,
+      6.8928334297859,
+      48955,
+      0.07231130630170565
+     ],
+     [
+      "B",
+      134512,
+      1802751150.0,
+      13402.23288628524,
+      10.242415100511685,
+      89003,
+      0.16106198667460647
+     ],
+     [
+      "C",
+      132178,
+      1941531800.0,
+      14688.827187580384,
+      13.803238360390177,
+      86786,
+      0.26072177540156244
+     ],
+     [
+      "D",
+      59178,
+      949776950.0,
+      16049.493899760046,
+      18.272301361991865,
+      40768,
+      0.35861459968602827
+     ],
+     [
+      "E",
+      25807,
+      463902725.0,
+      17975.8486069671,
+      22.429658619754846,
+      18539,
+      0.443227790064189
+     ],
+     [
+      "F",
+      9334,
+      179261450.0,
+      19205.212127705163,
+      25.830351403470985,
+      7057,
+      0.5333711208728922
+     ],
+     [
+      "G",
+      2551,
+      49740800.0,
+      19498.54958839671,
+      28.839572716581852,
+      1997,
+      0.5753630445668503
+     ]
+    ],
+    "row_count": 7,
+    "truncated": false,
+    "dropped_small_groups": 0,
+    "original_sql": "SELECT grade, count(*) n, sum(funded_amnt) funded, avg(loan_amnt) avg_amt, avg(int_rate) avg_rate, count(default_flag) finished, avg(default_flag) co_rate FROM loans WHERE issue_year=2016 GROUP BY grade ORDER BY grade",
+    "executed_sql": "SELECT grade, count_star() AS n, sum(funded_amnt) AS funded, avg(loan_amnt) AS avg_amt, avg(int_rate) AS avg_rate, count(default_flag) AS finished, avg(default_flag) AS co_rate, count_star() AS _guard_n FROM loans WHERE (issue_year = 2016) GROUP BY grade ORDER BY grade"
+   }
+  },
+  "gsql-20261211T145037Z-b081dc": {
+   "tool": "gsql",
+   "ok": true,
+   "hash_ok": true,
+   "rebuilt_id": "gsql-20261211T172938Z-998fcf",
+   "logged_hash": "1acf21890b64da2123b583fbea843d092949356ff3fd840fc4e53eac7a0f6e14",
+   "result": {
+    "columns": [
+     "term_months",
+     "n",
+     "funded",
+     "avg_amt",
+     "avg_rate",
+     "finished",
+     "co_rate"
+    ],
+    "rows": [
+     [
+      36,
+      323495,
+      4130282550.0,
+      12767.741541600333,
+      11.941611431395025,
+      232361,
+      0.19848425510305084
+     ],
+     [
+      60,
+      110912,
+      2270259150.0,
+      20469.10298254472,
+      16.250070866992363,
+      60744,
+      0.3643487422626103
+     ]
+    ],
+    "row_count": 2,
+    "truncated": false,
+    "dropped_small_groups": 0,
+    "original_sql": "SELECT term_months, count(*) n, sum(funded_amnt) funded, avg(loan_amnt) avg_amt, avg(int_rate) avg_rate, count(default_flag) finished, avg(default_flag) co_rate FROM loans WHERE issue_year=2016 GROUP BY term_months ORDER BY term_months",
+    "executed_sql": "SELECT term_months, count_star() AS n, sum(funded_amnt) AS funded, avg(loan_amnt) AS avg_amt, avg(int_rate) AS avg_rate, count(default_flag) AS finished, avg(default_flag) AS co_rate, count_star() AS _guard_n FROM loans WHERE (issue_year = 2016) GROUP BY term_months ORDER BY term_months"
+   }
+  },
+  "gsql-20261211T145037Z-ca21ab": {
+   "tool": "gsql",
+   "ok": true,
+   "hash_ok": true,
+   "rebuilt_id": "gsql-20261211T172938Z-8dc6ad",
+   "logged_hash": "49682b98bfdc2c50b3f716916555af12e93413724d776168dccdaaf010888c6a",
+   "result": {
+    "columns": [
+     "purpose",
+     "n",
+     "funded",
+     "avg_amt",
+     "avg_rate",
+     "finished",
+     "co_rate"
+    ],
+    "rows": [
+     [
+      "debt_consolidation",
+      248899,
+      3904058975.0,
+      15685.394376835584,
+      13.48865093873159,
+      169321,
+      0.24605335427974084
+     ],
+     [
+      "credit_card",
+      91609,
+      1393891775.0,
+      15215.664126887097,
+      11.594391162440571,
+      60661,
+      0.20466197392064095
+     ],
+     [
+      "home_improvement",
+      31182,
+      444422475.0,
+      14252.532711179527,
+      12.413061702264331,
+      20939,
+      0.19967524714647308
+     ],
+     [
+      "other",
+      28469,
+      283765425.0,
+      9967.523446555902,
+      13.993100916786837,
+      18917,
+      0.23280647037056615
+     ],
+     [
+      "major_purchase",
+      10406,
+      125382875.0,
+      12049.094272535076,
+      12.543418220257584,
+      7066,
+      0.21355788281913388
+     ],
+     [
+      "medical",
+      5440,
+      49931400.0,
+      9178.566176470587,
+      13.225687499999891,
+      3650,
+      0.2536986301369863
+     ],
+     [
+      "car",
+      4813,
+      44623050.0,
+      9271.358819862871,
+      11.995372948265029,
+      3234,
+      0.17316017316017315
+     ],
+     [
+      "small_business",
+      4790,
+      74898200.0,
+      15638.0375782881,
+      15.48161377870556,
+      3215,
+      0.3337480559875583
+     ],
+     [
+      "vacation",
+      3262,
+      20490175.0,
+      6281.476088289393,
+      12.956750459840528,
+      2184,
+      0.22664835164835165
+     ],
+     [
+      "moving",
+      3229,
+      25516275.0,
+      7902.222050170331,
+      14.586091669247372,
+      2263,
+      0.25894829871851527
+     ],
+     [
+      "house",
+      2002,
+      30510000.0,
+      15239.76023976024,
+      16.081593406593363,
+      1445,
+      0.26505190311418686
+     ],
+     [
+      "renewable_energy",
+      304,
+      3012075.0,
+      9908.141447368422,
+      14.916151315789474,
+      209,
+      0.27751196172248804
+     ]
+    ],
+    "row_count": 12,
+    "truncated": false,
+    "dropped_small_groups": 1,
+    "note": "1 group(s) with fewer than 10 loans are not shown, so the rows may not add up to the total.",
+    "original_sql": "SELECT purpose, count(*) n, sum(funded_amnt) funded, avg(loan_amnt) avg_amt, avg(int_rate) avg_rate, count(default_flag) finished, avg(default_flag) co_rate FROM loans WHERE issue_year=2016 GROUP BY purpose ORDER BY n DESC",
+    "executed_sql": "SELECT purpose, count_star() AS n, sum(funded_amnt) AS funded, avg(loan_amnt) AS avg_amt, avg(int_rate) AS avg_rate, count(default_flag) AS finished, avg(default_flag) AS co_rate, count_star() AS _guard_n FROM loans WHERE (issue_year = 2016) GROUP BY purpose ORDER BY n DESC"
+   }
+  },
+  "gsql-20261211T145037Z-f62e89": {
+   "tool": "gsql",
+   "ok": true,
+   "hash_ok": true,
+   "rebuilt_id": "gsql-20261211T172938Z-13c000",
+   "logged_hash": "6b7f435efd34b212b7dadd3a4794bb7d42f58abffb57d8e675035b7ee178d6a0",
+   "result": {
+    "columns": [
+     "loan_status",
+     "n",
+     "funded",
+     "avg_amt",
+     "avg_rate"
+    ],
+    "rows": [
+     [
+      "Fully Paid",
+      224853,
+      3189016000.0,
+      14182.670455808906,
+      12.29710713221364
+     ],
+     [
+      "Current",
+      134061,
+      2042363400.0,
+      15234.791624708156,
+      12.83774498176054
+     ],
+     [
+      "Charged Off",
+      68242,
+      1051229150.0,
+      15404.430555962605,
+      15.687832419917456
+     ],
+     [
+      "Late (31-120 days)",
+      4546,
+      72399575.0,
+      15925.995380554334,
+      14.967344918609678
+     ],
+     [
+      "In Grace Period",
+      1793,
+      30467675.0,
+      16992.568321249302,
+      15.181940881204635
+     ],
+     [
+      "Late (16-30 days)",
+      902,
+      14949450.0,
+      16573.669623059868,
+      14.747361419068719
+     ],
+     [
+      "Default",
+      10,
+      116450.0,
+      11645.0,
+      16.314
+     ]
+    ],
+    "row_count": 7,
+    "truncated": false,
+    "dropped_small_groups": 0,
+    "original_sql": "SELECT loan_status, count(*) n, sum(funded_amnt) funded, avg(loan_amnt) avg_amt, avg(int_rate) avg_rate FROM loans WHERE issue_year=2016 GROUP BY loan_status ORDER BY n DESC",
+    "executed_sql": "SELECT loan_status, count_star() AS n, sum(funded_amnt) AS funded, avg(loan_amnt) AS avg_amt, avg(int_rate) AS avg_rate, count_star() AS _guard_n FROM loans WHERE (issue_year = 2016) GROUP BY loan_status ORDER BY n DESC"
+   }
+  },
+  "gsql-20261211T145056Z-14b368": {
+   "tool": "gsql",
+   "ok": false,
+   "logged_hash": null,
+   "error": "Query failed while running. The database message is withheld because it can quote loan data. Check data types, casts and arithmetic."
+  },
+  "gsql-20261211T145056Z-350879": {
+   "tool": "gsql",
+   "ok": true,
+   "hash_ok": true,
+   "rebuilt_id": "gsql-20261211T172938Z-156314",
+   "logged_hash": "8b4ae9a8406ecbc3aa31a4d68eec3bd8dadff838621898973705c7ced0bc8978",
+   "result": {
+    "columns": [
+     "total",
+     "n_e_0_2",
+     "sh_e_0_2",
+     "r_e_0_2",
+     "n_e_3_5",
+     "sh_e_3_5",
+     "r_e_3_5",
+     "n_e_6_9",
+     "sh_e_6_9",
+     "r_e_6_9",
+     "n_e_10",
+     "sh_e_10",
+     "r_e_10",
+     "n_e_null",
+     "sh_e_null",
+     "r_e_null",
+     "n_h_rent",
+     "sh_h_rent",
+     "r_h_rent",
+     "n_h_mort",
+     "sh_h_mort",
+     "r_h_mort",
+     "n_h_own",
+     "sh_h_own",
+     "r_h_own",
+     "n_h_oth",
+     "sh_h_oth",
+     "r_h_oth"
+    ],
+    "rows": [
+     [
+      293105,
+      69512,
+      0.23715733269647396,
+      0.2376711934629992,
+      59289,
+      0.20227904675798775,
+      0.23292684983723794,
+      46371,
+      0.15820610361474557,
+      0.22608958185072567,
+      99053,
+      0.33794374029784546,
+      0.2167526475725117,
+      18880,
+      0.06441377663294724,
+      0.31604872881355933,
+      114604,
+      0.3909998123539346,
+      0.27736379183972637,
+      142805,
+      0.4872144794527558,
+      0.19685585238612094,
+      35633,
+      0.12157076815475683,
+      0.23396851233407234,
+      63,
+      0.00021494003855273706,
+      0.25396825396825395
+     ]
+    ],
+    "row_count": 1,
+    "truncated": false,
+    "dropped_small_groups": 0,
+    "original_sql": "SELECT count(*) AS total,\nsum(CASE WHEN emp_length_yrs<=2 THEN 1 ELSE 0 END) n_e_0_2, avg(CASE WHEN emp_length_yrs<=2 THEN 1.0 ELSE 0 END) sh_e_0_2, avg(CASE WHEN emp_length_yrs<=2 THEN default_flag END) r_e_0_2,\nsum(CASE WHEN emp_length_yrs>=3 AND emp_length_yrs<=5 THEN 1 ELSE 0 END) n_e_3_5, avg(CASE WHEN emp_length_yrs>=3 AND emp_length_yrs<=5 THEN 1.0 ELSE 0 END) sh_e_3_5, avg(CASE WHEN emp_length_yrs>=3 AND emp_length_yrs<=5 THEN default_flag END) r_e_3_5,\nsum(CASE WHEN emp_length_yrs>=6 AND emp_length_yrs<=9 THEN 1 ELSE 0 END) n_e_6_9, avg(CASE WHEN emp_length_yrs>=6 AND emp_length_yrs<=9 THEN 1.0 ELSE 0 END) sh_e_6_9, avg(CASE WHEN emp_length_yrs>=6 AND emp_length_yrs<=9 THEN default_flag END) r_e_6_9,\nsum(CASE WHEN emp_length_yrs>=10 THEN 1 ELSE 0 END) n_e_10, avg(CASE WHEN emp_length_yrs>=10 THEN 1.0 ELSE 0 END) sh_e_10, avg(CASE WHEN emp_length_yrs>=10 THEN default_flag END) r_e_10,\nsum(CASE WHEN emp_length_yrs IS NULL THEN 1 ELSE 0 END) n_e_null, avg(CASE WHEN emp_length_yrs IS NULL THEN 1.0 ELSE 0 END) sh_e_null, avg(CASE WHEN emp_length_yrs IS NULL THEN default_flag END) r_e_null,\nsum(CASE WHEN home_ownership='RENT' THEN 1 ELSE 0 END) n_h_rent, avg(CASE WHEN home_ownership='RENT' THEN 1.0 ELSE 0 END) sh_h_rent, avg(CASE WHEN home_ownership='RENT' THEN default_flag END) r_h_rent,\nsum(CASE WHEN home_ownership='MORTGAGE' THEN 1 ELSE 0 END) n_h_mort, avg(CASE WHEN home_ownership='MORTGAGE' THEN 1.0 ELSE 0 END) sh_h_mort, avg(CASE WHEN home_ownership='MORTGAGE' THEN default_flag END) r_h_mort,\nsum(CASE WHEN home_ownership='OWN' THEN 1 ELSE 0 END) n_h_own, avg(CASE WHEN home_ownership='OWN' THEN 1.0 ELSE 0 END) sh_h_own, avg(CASE WHEN home_ownership='OWN' THEN default_flag END) r_h_own,\nsum(CASE WHEN home_ownership NOT IN ('RENT','MORTGAGE','OWN') THEN 1 ELSE 0 END) n_h_oth, avg(CASE WHEN home_ownership NOT IN ('RENT','MORTGAGE','OWN') THEN 1.0 ELSE 0 END) sh_h_oth, avg(CASE WHEN home_ownership NOT IN ('RENT','MORTGAGE','OWN') THEN default_flag END) r_h_oth\nFROM loans WHERE issue_year=2016 AND default_flag IS NOT NULL",
+    "executed_sql": "SELECT count_star() AS total, sum(CASE  WHEN ((emp_length_yrs <= 2)) THEN (1) ELSE 0 END) AS n_e_0_2, avg(CASE  WHEN ((emp_length_yrs <= 2)) THEN (1.0) ELSE 0 END) AS sh_e_0_2, avg(CASE  WHEN ((emp_length_yrs <= 2)) THEN (default_flag) ELSE NULL END) AS r_e_0_2, sum(CASE  WHEN (((emp_length_yrs >= 3) AND (emp_length_yrs <= 5))) THEN (1) ELSE 0 END) AS n_e_3_5, avg(CASE  WHEN (((emp_length_yrs >= 3) AND (emp_length_yrs <= 5))) THEN (1.0) ELSE 0 END) AS sh_e_3_5, avg(CASE  WHEN (((emp_length_yrs >= 3) AND (emp_length_yrs <= 5))) THEN (default_flag) ELSE NULL END) AS r_e_3_5, sum(CASE  WHEN (((emp_length_yrs >= 6) AND (emp_length_yrs <= 9))) THEN (1) ELSE 0 END) AS n_e_6_9, avg(CASE  WHEN (((emp_length_yrs >= 6) AND (emp_length_yrs <= 9))) THEN (1.0) ELSE 0 END) AS sh_e_6_9, avg(CASE  WHEN (((emp_length_yrs >= 6) AND (emp_length_yrs <= 9))) THEN (default_flag) ELSE NULL END) AS r_e_6_9, sum(CASE  WHEN ((emp_length_yrs >= 10)) THEN (1) ELSE 0 END) AS n_e_10, avg(CASE  WHEN ((emp_length_yrs >= 10)) THEN (1.0) ELSE 0 END) AS sh_e_10, avg(CASE  WHEN ((emp_length_yrs >= 10)) THEN (default_flag) ELSE NULL END) AS r_e_10, sum(CASE  WHEN ((emp_length_yrs IS NULL)) THEN (1) ELSE 0 END) AS n_e_null, avg(CASE  WHEN ((emp_length_yrs IS NULL)) THEN (1.0) ELSE 0 END) AS sh_e_null, avg(CASE  WHEN ((emp_length_yrs IS NULL)) THEN (default_flag) ELSE NULL END) AS r_e_null, sum(CASE  WHEN ((home_ownership = 'RENT')) THEN (1) ELSE 0 END) AS n_h_rent, avg(CASE  WHEN ((home_ownership = 'RENT')) THEN (1.0) ELSE 0 END) AS sh_h_rent, avg(CASE  WHEN ((home_ownership = 'RENT')) THEN (default_flag) ELSE NULL END) AS r_h_rent, sum(CASE  WHEN ((home_ownership = 'MORTGAGE')) THEN (1) ELSE 0 END) AS n_h_mort, avg(CASE  WHEN ((home_ownership = 'MORTGAGE')) THEN (1.0) ELSE 0 END) AS sh_h_mort, avg(CASE  WHEN ((home_ownership = 'MORTGAGE')) THEN (default_flag) ELSE NULL END) AS r_h_mort, sum(CASE  WHEN ((home_ownership = 'OWN')) THEN (1) ELSE 0 END) AS n_h_own, avg(CASE  WHEN ((home_ownership = 'OWN')) THEN (1.0) ELSE 0 END) AS sh_h_own, avg(CASE  WHEN ((home_ownership = 'OWN')) THEN (default_flag) ELSE NULL END) AS r_h_own, sum(CASE  WHEN ((NOT (home_ownership IN ('RENT', 'MORTGAGE', 'OWN')))) THEN (1) ELSE 0 END) AS n_h_oth, avg(CASE  WHEN ((NOT (home_ownership IN ('RENT', 'MORTGAGE', 'OWN')))) THEN (1.0) ELSE 0 END) AS sh_h_oth, avg(CASE  WHEN ((NOT (home_ownership IN ('RENT', 'MORTGAGE', 'OWN')))) THEN (default_flag) ELSE NULL END) AS r_h_oth, count_star() AS _guard_n, count_star() FILTER (WHERE COALESCE((emp_length_yrs <= 2), false)) AS _guard_c0, count_star() FILTER (WHERE COALESCE((NOT COALESCE((emp_length_yrs <= 2), false)), false)) AS _guard_c1, count_star() FILTER (WHERE COALESCE(((emp_length_yrs >= 3) AND (emp_length_yrs <= 5)), false)) AS _guard_c2, count_star() FILTER (WHERE COALESCE((NOT COALESCE(((emp_length_yrs >= 3) AND (emp_length_yrs <= 5)), false)), false)) AS _guard_c3, count_star() FILTER (WHERE COALESCE(((emp_length_yrs >= 6) AND (emp_length_yrs <= 9)), false)) AS _guard_c4, count_star() FILTER (WHERE COALESCE((NOT COALESCE(((emp_length_yrs >= 6) AND (emp_length_yrs <= 9)), false)), false)) AS _guard_c5, count_star() FILTER (WHERE COALESCE((emp_length_yrs >= 10), false)) AS _guard_c6, count_star() FILTER (WHERE COALESCE((NOT COALESCE((emp_length_yrs >= 10), false)), false)) AS _guard_c7, count_star() FILTER (WHERE COALESCE((emp_length_yrs IS NULL), false)) AS _guard_c8, count_star() FILTER (WHERE COALESCE((NOT COALESCE((emp_length_yrs IS NULL), false)), false)) AS _guard_c9, count_star() FILTER (WHERE COALESCE((home_ownership = 'RENT'), false)) AS _guard_c10, count_star() FILTER (WHERE COALESCE((NOT COALESCE((home_ownership = 'RENT'), false)), false)) AS _guard_c11, count_star() FILTER (WHERE COALESCE((home_ownership = 'MORTGAGE'), false)) AS _guard_c12, count_star() FILTER (WHERE COALESCE((NOT COALESCE((home_ownership = 'MORTGAGE'), false)), false)) AS _guard_c13, count_star() FILTER (WHERE COALESCE((home_ownership = 'OWN'), false)) AS _guard_c14, count_star() FILTER (WHERE COALESCE((NOT COALESCE((home_ownership = 'OWN'), false)), false)) AS _guard_c15, count_star() FILTER (WHERE COALESCE((NOT (home_ownership IN ('RENT', 'MORTGAGE', 'OWN'))), false)) AS _guard_c16, count_star() FILTER (WHERE COALESCE((NOT COALESCE((NOT (home_ownership IN ('RENT', 'MORTGAGE', 'OWN'))), false)), false)) AS _guard_c17 FROM loans WHERE ((issue_year = 2016) AND (default_flag IS NOT NULL))"
+   }
+  },
+  "gsql-20261211T145106Z-e35720": {
+   "tool": "gsql",
+   "ok": true,
+   "hash_ok": true,
+   "rebuilt_id": "gsql-20261211T172938Z-708a38",
+   "logged_hash": "5da9be1c292c6652d4530a22219d113c1405543f9e79407770bfc124332bf8e1",
+   "result": {
+    "columns": [
+     "total",
+     "n_dti_lt10",
+     "sh_dti_lt10",
+     "r_dti_lt10",
+     "n_dti_10_20",
+     "sh_dti_10_20",
+     "r_dti_10_20",
+     "n_dti_20_30",
+     "sh_dti_20_30",
+     "r_dti_20_30",
+     "n_dti_30p",
+     "sh_dti_30p",
+     "r_dti_30p",
+     "n_dti_null",
+     "n_i_lt40",
+     "sh_i_lt40",
+     "r_i_lt40",
+     "n_i_40",
+     "sh_i_40",
+     "r_i_40",
+     "n_i_80",
+     "sh_i_80",
+     "r_i_80",
+     "n_i_120",
+     "sh_i_120",
+     "r_i_120"
+    ],
+    "rows": [
+     [
+      293105,
+      50016,
+      0.17064192013101107,
+      0.17212492002559182,
+      119040,
+      0.40613432046536224,
+      0.20766129032258066,
+      91074,
+      0.31072141382780916,
+      0.26559720666710585,
+      32937,
+      0.11237269920335716,
+      0.3255001973464493,
+      38,
+      42065,
+      0.14351512256699817,
+      0.285819564958992,
+      142556,
+      0.48636495453847595,
+      0.24428294845534387,
+      68314,
+      0.23307006021732826,
+      0.20688292297332905,
+      40170,
+      0.1370498626771976,
+      0.1810306198655713
+     ]
+    ],
+    "row_count": 1,
+    "truncated": false,
+    "dropped_small_groups": 0,
+    "original_sql": "SELECT count(*) AS total,\nsum(CASE WHEN dti<10 THEN 1 ELSE 0 END) n_dti_lt10, avg(CASE WHEN dti<10 THEN 1.0 ELSE 0 END) sh_dti_lt10, avg(CASE WHEN dti<10 THEN default_flag END) r_dti_lt10,\nsum(CASE WHEN dti>=10 AND dti<20 THEN 1 ELSE 0 END) n_dti_10_20, avg(CASE WHEN dti>=10 AND dti<20 THEN 1.0 ELSE 0 END) sh_dti_10_20, avg(CASE WHEN dti>=10 AND dti<20 THEN default_flag END) r_dti_10_20,\nsum(CASE WHEN dti>=20 AND dti<30 THEN 1 ELSE 0 END) n_dti_20_30, avg(CASE WHEN dti>=20 AND dti<30 THEN 1.0 ELSE 0 END) sh_dti_20_30, avg(CASE WHEN dti>=20 AND dti<30 THEN default_flag END) r_dti_20_30,\nsum(CASE WHEN dti>=30 THEN 1 ELSE 0 END) n_dti_30p, avg(CASE WHEN dti>=30 THEN 1.0 ELSE 0 END) sh_dti_30p, avg(CASE WHEN dti>=30 THEN default_flag END) r_dti_30p,\nsum(CASE WHEN dti IS NULL THEN 1 ELSE 0 END) n_dti_null,\nsum(CASE WHEN annual_inc<40000 THEN 1 ELSE 0 END) n_i_lt40, avg(CASE WHEN annual_inc<40000 THEN 1.0 ELSE 0 END) sh_i_lt40, avg(CASE WHEN annual_inc<40000 THEN default_flag END) r_i_lt40,\nsum(CASE WHEN annual_inc>=40000 AND annual_inc<80000 THEN 1 ELSE 0 END) n_i_40, avg(CASE WHEN annual_inc>=40000 AND annual_inc<80000 THEN 1.0 ELSE 0 END) sh_i_40, avg(CASE WHEN annual_inc>=40000 AND annual_inc<80000 THEN default_flag END) r_i_40,\nsum(CASE WHEN annual_inc>=80000 AND annual_inc<120000 THEN 1 ELSE 0 END) n_i_80, avg(CASE WHEN annual_inc>=80000 AND annual_inc<120000 THEN 1.0 ELSE 0 END) sh_i_80, avg(CASE WHEN annual_inc>=80000 AND annual_inc<120000 THEN default_flag END) r_i_80,\nsum(CASE WHEN annual_inc>=120000 THEN 1 ELSE 0 END) n_i_120, avg(CASE WHEN annual_inc>=120000 THEN 1.0 ELSE 0 END) sh_i_120, avg(CASE WHEN annual_inc>=120000 THEN default_flag END) r_i_120\nFROM loans WHERE issue_year=2016 AND default_flag IS NOT NULL",
+    "executed_sql": "SELECT count_star() AS total, sum(CASE  WHEN ((dti < 10)) THEN (1) ELSE 0 END) AS n_dti_lt10, avg(CASE  WHEN ((dti < 10)) THEN (1.0) ELSE 0 END) AS sh_dti_lt10, avg(CASE  WHEN ((dti < 10)) THEN (default_flag) ELSE NULL END) AS r_dti_lt10, sum(CASE  WHEN (((dti >= 10) AND (dti < 20))) THEN (1) ELSE 0 END) AS n_dti_10_20, avg(CASE  WHEN (((dti >= 10) AND (dti < 20))) THEN (1.0) ELSE 0 END) AS sh_dti_10_20, avg(CASE  WHEN (((dti >= 10) AND (dti < 20))) THEN (default_flag) ELSE NULL END) AS r_dti_10_20, sum(CASE  WHEN (((dti >= 20) AND (dti < 30))) THEN (1) ELSE 0 END) AS n_dti_20_30, avg(CASE  WHEN (((dti >= 20) AND (dti < 30))) THEN (1.0) ELSE 0 END) AS sh_dti_20_30, avg(CASE  WHEN (((dti >= 20) AND (dti < 30))) THEN (default_flag) ELSE NULL END) AS r_dti_20_30, sum(CASE  WHEN ((dti >= 30)) THEN (1) ELSE 0 END) AS n_dti_30p, avg(CASE  WHEN ((dti >= 30)) THEN (1.0) ELSE 0 END) AS sh_dti_30p, avg(CASE  WHEN ((dti >= 30)) THEN (default_flag) ELSE NULL END) AS r_dti_30p, sum(CASE  WHEN ((dti IS NULL)) THEN (1) ELSE 0 END) AS n_dti_null, sum(CASE  WHEN ((annual_inc < 40000)) THEN (1) ELSE 0 END) AS n_i_lt40, avg(CASE  WHEN ((annual_inc < 40000)) THEN (1.0) ELSE 0 END) AS sh_i_lt40, avg(CASE  WHEN ((annual_inc < 40000)) THEN (default_flag) ELSE NULL END) AS r_i_lt40, sum(CASE  WHEN (((annual_inc >= 40000) AND (annual_inc < 80000))) THEN (1) ELSE 0 END) AS n_i_40, avg(CASE  WHEN (((annual_inc >= 40000) AND (annual_inc < 80000))) THEN (1.0) ELSE 0 END) AS sh_i_40, avg(CASE  WHEN (((annual_inc >= 40000) AND (annual_inc < 80000))) THEN (default_flag) ELSE NULL END) AS r_i_40, sum(CASE  WHEN (((annual_inc >= 80000) AND (annual_inc < 120000))) THEN (1) ELSE 0 END) AS n_i_80, avg(CASE  WHEN (((annual_inc >= 80000) AND (annual_inc < 120000))) THEN (1.0) ELSE 0 END) AS sh_i_80, avg(CASE  WHEN (((annual_inc >= 80000) AND (annual_inc < 120000))) THEN (default_flag) ELSE NULL END) AS r_i_80, sum(CASE  WHEN ((annual_inc >= 120000)) THEN (1) ELSE 0 END) AS n_i_120, avg(CASE  WHEN ((annual_inc >= 120000)) THEN (1.0) ELSE 0 END) AS sh_i_120, avg(CASE  WHEN ((annual_inc >= 120000)) THEN (default_flag) ELSE NULL END) AS r_i_120, count_star() AS _guard_n, count_star() FILTER (WHERE COALESCE((dti < 10), false)) AS _guard_c0, count_star() FILTER (WHERE COALESCE((NOT COALESCE((dti < 10), false)), false)) AS _guard_c1, count_star() FILTER (WHERE COALESCE(((dti >= 10) AND (dti < 20)), false)) AS _guard_c2, count_star() FILTER (WHERE COALESCE((NOT COALESCE(((dti >= 10) AND (dti < 20)), false)), false)) AS _guard_c3, count_star() FILTER (WHERE COALESCE(((dti >= 20) AND (dti < 30)), false)) AS _guard_c4, count_star() FILTER (WHERE COALESCE((NOT COALESCE(((dti >= 20) AND (dti < 30)), false)), false)) AS _guard_c5, count_star() FILTER (WHERE COALESCE((dti >= 30), false)) AS _guard_c6, count_star() FILTER (WHERE COALESCE((NOT COALESCE((dti >= 30), false)), false)) AS _guard_c7, count_star() FILTER (WHERE COALESCE((dti IS NULL), false)) AS _guard_c8, count_star() FILTER (WHERE COALESCE((NOT COALESCE((dti IS NULL), false)), false)) AS _guard_c9, count_star() FILTER (WHERE COALESCE((annual_inc < 40000), false)) AS _guard_c10, count_star() FILTER (WHERE COALESCE((NOT COALESCE((annual_inc < 40000), false)), false)) AS _guard_c11, count_star() FILTER (WHERE COALESCE(((annual_inc >= 40000) AND (annual_inc < 80000)), false)) AS _guard_c12, count_star() FILTER (WHERE COALESCE((NOT COALESCE(((annual_inc >= 40000) AND (annual_inc < 80000)), false)), false)) AS _guard_c13, count_star() FILTER (WHERE COALESCE(((annual_inc >= 80000) AND (annual_inc < 120000)), false)) AS _guard_c14, count_star() FILTER (WHERE COALESCE((NOT COALESCE(((annual_inc >= 80000) AND (annual_inc < 120000)), false)), false)) AS _guard_c15, count_star() FILTER (WHERE COALESCE((annual_inc >= 120000), false)) AS _guard_c16, count_star() FILTER (WHERE COALESCE((NOT COALESCE((annual_inc >= 120000), false)), false)) AS _guard_c17 FROM loans WHERE ((issue_year = 2016) AND (default_flag IS NOT NULL))"
+   }
+  },
+  "gsql-20261211T145107Z-e04745": {
+   "tool": "gsql",
+   "ok": true,
+   "hash_ok": true,
+   "rebuilt_id": "gsql-20261211T172939Z-616d5b",
+   "logged_hash": "8e4c8c0532a94c47271faa59b03ac44695f28e69857223502a4feaad13ca5dc7",
+   "result": {
+    "columns": [
+     "total",
+     "n_f_lt680",
+     "sh_f_lt680",
+     "r_f_lt680",
+     "n_f_680",
+     "sh_f_680",
+     "r_f_680",
+     "n_f_700",
+     "sh_f_700",
+     "r_f_700",
+     "n_f_720",
+     "sh_f_720",
+     "r_f_720",
+     "n_f_760",
+     "sh_f_760",
+     "r_f_760"
+    ],
+    "rows": [
+     [
+      293105,
+      104337,
+      0.35597140956312584,
+      0.2929162233915102,
+      77782,
+      0.26537247743982534,
+      0.24891363040292097,
+      52843,
+      0.18028692789273468,
+      0.2010862365876275,
+      42052,
+      0.14347076986063015,
+      0.14795966898126128,
+      16091,
+      0.054898415243684,
+      0.09203902802809023
+     ]
+    ],
+    "row_count": 1,
+    "truncated": false,
+    "dropped_small_groups": 0,
+    "original_sql": "SELECT count(*) AS total,\nsum(CASE WHEN fico_mid<680 THEN 1 ELSE 0 END) n_f_lt680, avg(CASE WHEN fico_mid<680 THEN 1.0 ELSE 0 END) sh_f_lt680, avg(CASE WHEN fico_mid<680 THEN default_flag END) r_f_lt680,\nsum(CASE WHEN fico_mid>=680 AND fico_mid<700 THEN 1 ELSE 0 END) n_f_680, avg(CASE WHEN fico_mid>=680 AND fico_mid<700 THEN 1.0 ELSE 0 END) sh_f_680, avg(CASE WHEN fico_mid>=680 AND fico_mid<700 THEN default_flag END) r_f_680,\nsum(CASE WHEN fico_mid>=700 AND fico_mid<720 THEN 1 ELSE 0 END) n_f_700, avg(CASE WHEN fico_mid>=700 AND fico_mid<720 THEN 1.0 ELSE 0 END) sh_f_700, avg(CASE WHEN fico_mid>=700 AND fico_mid<720 THEN default_flag END) r_f_700,\nsum(CASE WHEN fico_mid>=720 AND fico_mid<760 THEN 1 ELSE 0 END) n_f_720, avg(CASE WHEN fico_mid>=720 AND fico_mid<760 THEN 1.0 ELSE 0 END) sh_f_720, avg(CASE WHEN fico_mid>=720 AND fico_mid<760 THEN default_flag END) r_f_720,\nsum(CASE WHEN fico_mid>=760 THEN 1 ELSE 0 END) n_f_760, avg(CASE WHEN fico_mid>=760 THEN 1.0 ELSE 0 END) sh_f_760, avg(CASE WHEN fico_mid>=760 THEN default_flag END) r_f_760\nFROM loans WHERE issue_year=2016 AND default_flag IS NOT NULL",
+    "executed_sql": "SELECT count_star() AS total, sum(CASE  WHEN ((fico_mid < 680)) THEN (1) ELSE 0 END) AS n_f_lt680, avg(CASE  WHEN ((fico_mid < 680)) THEN (1.0) ELSE 0 END) AS sh_f_lt680, avg(CASE  WHEN ((fico_mid < 680)) THEN (default_flag) ELSE NULL END) AS r_f_lt680, sum(CASE  WHEN (((fico_mid >= 680) AND (fico_mid < 700))) THEN (1) ELSE 0 END) AS n_f_680, avg(CASE  WHEN (((fico_mid >= 680) AND (fico_mid < 700))) THEN (1.0) ELSE 0 END) AS sh_f_680, avg(CASE  WHEN (((fico_mid >= 680) AND (fico_mid < 700))) THEN (default_flag) ELSE NULL END) AS r_f_680, sum(CASE  WHEN (((fico_mid >= 700) AND (fico_mid < 720))) THEN (1) ELSE 0 END) AS n_f_700, avg(CASE  WHEN (((fico_mid >= 700) AND (fico_mid < 720))) THEN (1.0) ELSE 0 END) AS sh_f_700, avg(CASE  WHEN (((fico_mid >= 700) AND (fico_mid < 720))) THEN (default_flag) ELSE NULL END) AS r_f_700, sum(CASE  WHEN (((fico_mid >= 720) AND (fico_mid < 760))) THEN (1) ELSE 0 END) AS n_f_720, avg(CASE  WHEN (((fico_mid >= 720) AND (fico_mid < 760))) THEN (1.0) ELSE 0 END) AS sh_f_720, avg(CASE  WHEN (((fico_mid >= 720) AND (fico_mid < 760))) THEN (default_flag) ELSE NULL END) AS r_f_720, sum(CASE  WHEN ((fico_mid >= 760)) THEN (1) ELSE 0 END) AS n_f_760, avg(CASE  WHEN ((fico_mid >= 760)) THEN (1.0) ELSE 0 END) AS sh_f_760, avg(CASE  WHEN ((fico_mid >= 760)) THEN (default_flag) ELSE NULL END) AS r_f_760, count_star() AS _guard_n, count_star() FILTER (WHERE COALESCE((fico_mid < 680), false)) AS _guard_c0, count_star() FILTER (WHERE COALESCE((NOT COALESCE((fico_mid < 680), false)), false)) AS _guard_c1, count_star() FILTER (WHERE COALESCE(((fico_mid >= 680) AND (fico_mid < 700)), false)) AS _guard_c2, count_star() FILTER (WHERE COALESCE((NOT COALESCE(((fico_mid >= 680) AND (fico_mid < 700)), false)), false)) AS _guard_c3, count_star() FILTER (WHERE COALESCE(((fico_mid >= 700) AND (fico_mid < 720)), false)) AS _guard_c4, count_star() FILTER (WHERE COALESCE((NOT COALESCE(((fico_mid >= 700) AND (fico_mid < 720)), false)), false)) AS _guard_c5, count_star() FILTER (WHERE COALESCE(((fico_mid >= 720) AND (fico_mid < 760)), false)) AS _guard_c6, count_star() FILTER (WHERE COALESCE((NOT COALESCE(((fico_mid >= 720) AND (fico_mid < 760)), false)), false)) AS _guard_c7, count_star() FILTER (WHERE COALESCE((fico_mid >= 760), false)) AS _guard_c8, count_star() FILTER (WHERE COALESCE((NOT COALESCE((fico_mid >= 760), false)), false)) AS _guard_c9 FROM loans WHERE ((issue_year = 2016) AND (default_flag IS NOT NULL))"
+   }
+  }
+ }
+}

@@ -1,0 +1,1955 @@
+{
+  "run_id": "run-20261211T180212Z-993e8f",
+  "mode": "goal",
+  "request": "Prepare a risk review of 2016 originations.",
+  "status": "done",
+  "plan": {
+    "decision": "answer",
+    "message": "I'll pull 2016 origination volumes and default outcomes by grade, purpose and borrower profile, check them against the credit policy's thresholds, and cross-check the trends against adjacent vintages before compiling the review.",
+    "steps": [
+      {
+        "id": "s1",
+        "agent": "sql_analyst",
+        "task": "For loans issued in calendar year 2016, compute total loan count, total funded amount, average loan amount, average interest rate, and outcome rates (fully paid, charged off/default, still current), broken down by loan grade (A-G) and by term (36 vs 60 months).",
+        "depends_on": []
+      },
+      {
+        "id": "s2",
+        "agent": "sql_analyst",
+        "task": "For loans issued in calendar year 2016, compute loan count, share of volume, and charge-off/default rate grouped separately by loan purpose, DTI band (0-10, 10-20, 20-30, 30+), FICO band (in 20-point buckets), and home ownership status.",
+        "depends_on": []
+      },
+      {
+        "id": "s3",
+        "agent": "sql_analyst",
+        "task": "For each issue year 2014, 2015, 2016 and 2017, compute loan count, average interest rate, average DTI, average FICO, and charge-off/default rate overall and by grade, to provide vintage comparison context for 2016.",
+        "depends_on": []
+      },
+      {
+        "id": "s4",
+        "agent": "policy_rag",
+        "task": "Retrieve the written credit policy limits and thresholds relevant to a portfolio vintage review: maximum DTI, minimum FICO, loan amount limits, grade or term concentration limits, and any default-rate or loss tolerance thresholds, with citations.",
+        "depends_on": []
+      },
+      {
+        "id": "s5",
+        "agent": "python_analyst",
+        "task": "Using the 2016 grade/term results, the 2016 segment results, and the 2014-2017 vintage comparison, identify the highest-risk segments in 2016, test whether 2016 default rates differ significantly from adjacent vintages overall and by grade, flag segments exceeding the policy thresholds, and produce charts of default rate by grade and by vintage.",
+        "depends_on": [
+          "s1",
+          "s2",
+          "s3",
+          "s4"
+        ]
+      }
+    ]
+  },
+  "answer": "**DRAFT - not approved.** Written by LoanLens agents from the evidence below. It is not final until a person approves it.\n\n# Risk Review: 2016 Loan Originations\n\n## Summary\n\n- **2016 charge-offs are up from earlier years.** Among finished loans, 23.29% charged off in 2016, against 20.19% in 2015 and 18.45% in 2014 [gsql-20261211T180233Z-65f8b4]. Both gaps are statistically significant [gpython-20261211T180302Z-051a6c]. The 2016 rate is not significantly different from 2017 (+0.16 pp, p=0.215) [gpython-20261211T180302Z-051a6c].\n- **Risk rises steeply by grade and is higher for 60-month loans in every grade.** The worst cells are G/60 at 58.2%, F/60 at 55.6% and G/36 at 55.4% [gsql-20261211T180231Z-df0f51].\n- **Two portfolio measures exceed current concentration limits:**\n  - Grade E is 7.25% of funded dollars, against a 5% limit [gpython-20261211T180302Z-051a6c].\n  - Debt consolidation is 61.00% [gpython-20261211T180302Z-051a6c], against a 60% single-purpose limit [gpolicy-20261211T180231Z-26a83a].\n- **One policy conflict needs a person to decide it.** The maximum DTI is 40% in the credit policy but 45% in the pricing policy [gpolicy-20261211T180231Z-9ea0cd].\n- **Many 2016 loans are unfinished.** Only 293,105 of 434,407 2016 loans are finished [gsql-20261211T180233Z-65f8b4]. Read all rates below with that in mind.\n\n## Findings\n\n### Volume\n\n- 2016 issuance was 434,407 loans [gsql-20261211T180233Z-65f8b4], with $6.4005B funded [gpython-20261211T180302Z-051a6c].\n- The average interest rate was 13.04%, average DTI 18.86 and average FICO 697.4 [gsql-20261211T180233Z-65f8b4].\n- 60-month loans are larger, at about $20\u201321k on average, against about $12\u201314k for 36-month loans [gsql-20261211T180231Z-df0f51].\n\n### Grade and term\n\nOutcome definition: charge-off/default is default_flag = 1. The rate shown is among finished loans only [gsql-20261211T180231Z-df0f51].\n\nSelected rows [gsql-20261211T180231Z-df0f51]:\n\n| Grade | Term | Loans | CO rate, finished | Still running |\n|---|---|---|---|---|\n| A | 36 | 66,862 | 7.0% | 29.3% |\n| A | 60 | 3,985 | 14.2% | 58.2% |\n| D | 60 | 22,471 | 40.5% | 41.7% |\n| F | 60 | 6,970 | 55.6% | 26.7% |\n| G | 36 | 530 | 55.4% | 12.1% |\n| G | 60 | 2,021 | 58.2% | 24.2% |\n\n- The finished-loan rate rises from grade A to G.\n  - For 36-month loans it goes from 7.0% to 55.4% [gsql-20261211T180231Z-df0f51].\n  - For 60-month loans it goes from 14.2% to 58.2% [gsql-20261211T180231Z-df0f51].\n- 60-month loans are more often still running. As a result, their charge-off share of *all* loans can look lower than for 36-month loans in grades A\u2013E, even though their finished-loan rate is higher [gsql-20261211T180231Z-df0f51].\n\n### Borrower segments\n\nOutcome definition: charge-off/default is default_flag (Charged Off or Default) among finished loans [gsql-20261211T180239Z-17c52d].\n\n- **Purpose:** small_business is the highest at 33.37%. It is followed by renewable_energy at 27.75% (n=304) and house at 26.51% [gsql-20261211T180239Z-17c52d].\n- **DTI:** the 30+ band is 32.55%, against 17.21% for the 0\u201310 band [gsql-20261211T180239Z-8274be].\n- **FICO:** the 660 band is 29.29%, against 5.17% for the 840 band [gsql-20261211T180239Z-4dc6e9].\n- **Home ownership:** RENT is 27.74%, against 19.69% for MORTGAGE [gsql-20261211T180239Z-3bd374].\n\n### Comparison with other years\n\nOutcome definition: Charged Off or Default, divided by Fully Paid plus Charged Off or Default, in the loans table [gsql-20261211T180233Z-65f8b4].\n\n- **By grade:** the 2016 rate is above 2014 and 2015 in every grade [gsql-20261211T180233Z-89f12b].\n  - 2016 vs 2015 is significant for grades A\u2013E. For example, B is +3.08 pp and C is +3.65 pp [gpython-20261211T180302Z-051a6c].\n  - F (p=0.005) and G (p=0.034) are not significant after the Bonferroni correction (threshold 0.05/14) [gpython-20261211T180302Z-051a6c].\n- **2016 vs 2017:** grades D (+1.17 pp), E (+3.19 pp), F (+5.93 pp) and G (+6.72 pp) are significantly higher in 2016. Grades A\u2013C are not [gpython-20261211T180302Z-051a6c].\n- **Pricing and DTI:** within grades B\u2013G, 2016 average rates are higher than in 2015 [gsql-20261211T180233Z-89f12b].\n  - For example, D is 18.27% against 16.72% [gsql-20261211T180233Z-89f12b].\n  - DTI is higher in grades D\u2013G. For example, G is 24.52 against 20.29 [gsql-20261211T180233Z-89f12b].\n  - FICO within each grade is nearly flat [gsql-20261211T180233Z-89f12b].\n  - The analysis reads this as suggesting some real deterioration in underwriting [gsql-20261211T180233Z-89f12b].\n\nCharts: grade.png (rate by grade and vintage) and vintage.png (rate by vintage) are saved in the run's output folder [gpython-20261211T180302Z-051a6c].\n\n## Policy check\n\nConcentration limits are measured as \"a share of the total loan amount issued in one calendar year\" (portfolio_limits.md \u00a71.1) [gpolicy-20261211T180231Z-26a83a]. Shares below are of 2016 funded dollars [gpython-20261211T180302Z-051a6c].\n\n**Grade E (limit 5%, portfolio_limits.md \u00a74.1)** [gpolicy-20261211T180231Z-26a83a]\n- Grade E is 7.25% of funded dollars [gpython-20261211T180302Z-051a6c].\n- This **exceeds the current limit**. It is also above the early-warning level, which is set at 90% of the limit [gpolicy-20261211T180231Z-26a83a].\n\n**Single purpose (limit 60%, portfolio_limits.md \u00a73.1)** [gpolicy-20261211T180231Z-26a83a]\n- debt_consolidation is 61.00% [gpython-20261211T180302Z-051a6c].\n- This **exceeds the current limit**.\n\n**Small business (limit 2%, portfolio_limits.md \u00a73.2)** [gpolicy-20261211T180231Z-26a83a]\n- Small business is 1.17% [gpython-20261211T180302Z-051a6c].\n- That is below the 1.8% early-warning level, so there is no flag [gpython-20261211T180302Z-051a6c].\n\n**State (limit 15%, portfolio_limits.md \u00a72.1)** [gpolicy-20261211T180231Z-26a83a]\n- Not tested, because these results contain no state data.\n\n**Term concentration**\n- The policy documents set no such limit.\n\n**Default-rate or loss tolerance**\n- The policy documents set no such limit.\n\n**Early warning and reporting**\n- A measure at 90% of its limit is reported as an early warning (portfolio_limits.md \u00a75.1) [gpolicy-20261211T180231Z-26a83a].\n- A measure that exceeds a limit is reported to the credit risk committee within 5 business days (portfolio_limits.md \u00a75.2) [gpolicy-20261211T180231Z-26a83a].\n\n**Year-over-year change**\n- A change of more than 10% in a portfolio measure from one issue year to the next must be explained in the report (reporting_standards.md \u00a76.1) [gpolicy-20261211T180231Z-084257].\n- The overall charge-off rate rose from 2015 to 2016 by more than this threshold in relative terms [gsql-20261211T180233Z-65f8b4]. This change requires an explanation.\n\n**Maximum DTI: conflict, a person must decide**\n- credit_policy.md \u00a73.1 sets a maximum DTI of 40% [gpolicy-20261211T180231Z-9ea0cd].\n- pricing_policy.md \u00a73.1 allows DTI above 40% and up to 45%, with a 1.50 percentage point surcharge [gpolicy-20261211T180231Z-9ea0cd].\n- DTI above 35% requires verified income (credit_policy.md \u00a73.2) [gpolicy-20261211T180231Z-9ea0cd].\n- Loan-level compliance can't be tested from banded data. The 30+ band holds 32,937 finished loans [gsql-20261211T180239Z-8274be]. It can't be split at the 35% or 40% thresholds [gpolicy-20261211T180231Z-9ea0cd].\n\n**Minimum FICO**\n- The minimum FICO is 660 (credit_policy.md \u00a72.1). Scores of 660\u2013679 require verified income (\u00a72.2) [gpolicy-20261211T180231Z-9ea0cd].\n- The lowest band observed is 660, which is consistent with the minimum [gsql-20261211T180239Z-4dc6e9]. Loan-level testing was not possible.\n\n**Loan amount**\n- Loans must be between $1,000 and $40,000 (credit_policy.md \u00a75.1\u20135.2) [gpolicy-20261211T180231Z-9ea0cd].\n- A loan above $35,000 requires a second reviewer (\u00a75.3) [gpolicy-20261211T180231Z-9ea0cd].\n- These limits were not tested against loan-level amounts in these results.\n\n## Limits and caveats\n\n**Maturity**\n- The data ends in 2018Q4, and loans still running are excluded. Finished loans from recent years are therefore not a fair sample. Recent vintages should not be read as simply safer.\n- Only 293,105 of 434,407 2016 loans are finished, and only 169,321 of 443,579 2017 loans [gsql-20261211T180233Z-65f8b4].\n- The 2016-vs-2017 comparison is the weakest and should not be over-read.\n- The 2016 excess over 2014 and 2015 may be partly a maturity effect [gpython-20261211T180302Z-051a6c].\n- No worst-case bounds were computed.\n\n**Coverage and outcome definition**\n- 60-month cells are less mature than 36-month cells. For example, A/60 has 58.2% of loans still running [gsql-20261211T180231Z-df0f51].\n- All rates use default_flag or loan_status (Charged Off or Default) among finished loans. The 24-month label was not used.\n\n**Groups left out**\n- The purpose breakdown dropped 1 group with fewer than 10 loans, so its rows may not add up to the total [gsql-20261211T180239Z-17c52d].\n- No groups were dropped from the grade/term or year-comparison results [gsql-20261211T180231Z-df0f51] [gsql-20261211T180233Z-65f8b4].\n- The segment results give dollar volume rather than share of volume.\n- Small samples:\n  - renewable_energy has n=304 [gsql-20261211T180239Z-17c52d].\n  - DTI \"missing\" has 63 loans [gsql-20261211T180239Z-8274be].\n  - Home ownership \"ANY\" has 110 loans [gsql-20261211T180239Z-3bd374].\n\n**Untested limits**\n- State limits were not tested.\n- Loan-level DTI, FICO and loan-amount limits were not tested.\n\n**Individual applications**\n- This review does not approve or decline any individual application. Those decisions go to a credit officer for human review.\n\n## Open questions for a person\n\n1. **Maximum DTI.** Which rule governs: 40% (credit_policy.md \u00a73.1) or 45% with a surcharge (pricing_policy.md \u00a73.1) [gpolicy-20261211T180231Z-9ea0cd]?\n2. **Concentration limits.** How should the committee treat 2016 grade E at 7.25% and debt consolidation at 61.00%, both above current limits, in future issuance planning [gpython-20261211T180302Z-051a6c]?\n3. **Year-over-year explanation.** What business explanation should accompany the relative rise in the charge-off rate from 2015 to 2016 [gsql-20261211T180233Z-65f8b4]? Does it reflect the higher DTI and rates within riskier grades?\n4. **State data.** Can state data be provided so the 15% state concentration limit can be tested [gpolicy-20261211T180231Z-26a83a]?\n5. **Loan-level data.** Should loan-level DTI, FICO and loan-amount data be provided, so these limits can be checked directly rather than from bands?\n\n---\nPolicy note: the policy documents took effect on 1 December 2026. For loans issued earlier, a comparison with a limit tests those loans against today's rules; it is not evidence that a rule was broken at the time.\n\nMaturity caveat: the data ends in 2018Q4 and loans still running are excluded, so finished loans from recent years are not a fair sample. For 2016 the observed default rate is probably inflated (defaults finish early); for 2018 it is likely deflated. Recent loans should not be read as simply safer.",
+  "verification": {
+    "ids_cited": 11,
+    "id_checks": [
+      {
+        "id": "gpolicy-20261211T180231Z-084257",
+        "in_this_run": true,
+        "call_succeeded": true,
+        "exists": true,
+        "replay_id": "gpolicy-20261211T180440Z-ce916d",
+        "hash_matches": true,
+        "ok": true
+      },
+      {
+        "id": "gpolicy-20261211T180231Z-26a83a",
+        "in_this_run": true,
+        "call_succeeded": true,
+        "exists": true,
+        "replay_id": "gpolicy-20261211T180440Z-8122b4",
+        "hash_matches": true,
+        "ok": true
+      },
+      {
+        "id": "gpolicy-20261211T180231Z-9ea0cd",
+        "in_this_run": true,
+        "call_succeeded": true,
+        "exists": true,
+        "replay_id": "gpolicy-20261211T180440Z-787e36",
+        "hash_matches": true,
+        "ok": true
+      },
+      {
+        "id": "gpython-20261211T180302Z-051a6c",
+        "in_this_run": true,
+        "call_succeeded": true,
+        "exists": true,
+        "replay_id": "gpython-20261211T180440Z-198b9c",
+        "hash_matches": true,
+        "ok": true
+      },
+      {
+        "id": "gsql-20261211T180231Z-df0f51",
+        "in_this_run": true,
+        "call_succeeded": true,
+        "exists": true,
+        "replay_id": "gsql-20261211T180441Z-9aab51",
+        "hash_matches": true,
+        "ok": true
+      },
+      {
+        "id": "gsql-20261211T180233Z-65f8b4",
+        "in_this_run": true,
+        "call_succeeded": true,
+        "exists": true,
+        "replay_id": "gsql-20261211T180441Z-d1c28f",
+        "hash_matches": true,
+        "ok": true
+      },
+      {
+        "id": "gsql-20261211T180233Z-89f12b",
+        "in_this_run": true,
+        "call_succeeded": true,
+        "exists": true,
+        "replay_id": "gsql-20261211T180441Z-e3bc00",
+        "hash_matches": true,
+        "ok": true
+      },
+      {
+        "id": "gsql-20261211T180239Z-17c52d",
+        "in_this_run": true,
+        "call_succeeded": true,
+        "exists": true,
+        "replay_id": "gsql-20261211T180441Z-e6e695",
+        "hash_matches": true,
+        "ok": true
+      },
+      {
+        "id": "gsql-20261211T180239Z-3bd374",
+        "in_this_run": true,
+        "call_succeeded": true,
+        "exists": true,
+        "replay_id": "gsql-20261211T180442Z-b52f4c",
+        "hash_matches": true,
+        "ok": true
+      },
+      {
+        "id": "gsql-20261211T180239Z-4dc6e9",
+        "in_this_run": true,
+        "call_succeeded": true,
+        "exists": true,
+        "replay_id": "gsql-20261211T180442Z-611993",
+        "hash_matches": true,
+        "ok": true
+      },
+      {
+        "id": "gsql-20261211T180239Z-8274be",
+        "in_this_run": true,
+        "call_succeeded": true,
+        "exists": true,
+        "replay_id": "gsql-20261211T180442Z-bc0806",
+        "hash_matches": true,
+        "ok": true
+      }
+    ],
+    "ids_failing": [],
+    "numbers_without_evidence_id": [
+      "Outcome definition: charge-off/default is default_flag = 1.",
+      "- **Purpose:** small_business is the highest at 33.37%.",
+      "- **2016 vs 2017:** grades D (+1.17 pp), E (+3.19 pp), F (+5.93 pp) and G (+6.72 pp) are significantly higher in 2016.",
+      "- The minimum FICO is 660 (credit_policy.md \u00a72.1).",
+      "1.",
+      "2.",
+      "3.",
+      "4.",
+      "5."
+    ],
+    "rate_definition_stated": true,
+    "claims": [
+      {
+        "line": 7,
+        "unit": "**2016 charge-offs are up from earlier years.** Among finished loans, 23.29% charged off in 2016, against 20.19% in 2015 and 18.45% in 2014 [gsql-20261211T180233Z-65f8b4].",
+        "shown": "23.29%",
+        "kind": "percent",
+        "approx": false,
+        "threshold": false,
+        "ids": [
+          "gsql-20261211T180233Z-65f8b4"
+        ],
+        "id_source": "own",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gsql-20261211T180233Z-65f8b4",
+        "nearest": 23.29,
+        "match": "cell"
+      },
+      {
+        "line": 7,
+        "unit": "**2016 charge-offs are up from earlier years.** Among finished loans, 23.29% charged off in 2016, against 20.19% in 2015 and 18.45% in 2014 [gsql-20261211T180233Z-65f8b4].",
+        "shown": "20.19%",
+        "kind": "percent",
+        "approx": false,
+        "threshold": false,
+        "ids": [
+          "gsql-20261211T180233Z-65f8b4"
+        ],
+        "id_source": "own",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gsql-20261211T180233Z-65f8b4",
+        "nearest": 20.19,
+        "match": "cell"
+      },
+      {
+        "line": 7,
+        "unit": "**2016 charge-offs are up from earlier years.** Among finished loans, 23.29% charged off in 2016, against 20.19% in 2015 and 18.45% in 2014 [gsql-20261211T180233Z-65f8b4].",
+        "shown": "18.45%",
+        "kind": "percent",
+        "approx": false,
+        "threshold": false,
+        "ids": [
+          "gsql-20261211T180233Z-65f8b4"
+        ],
+        "id_source": "own",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gsql-20261211T180233Z-65f8b4",
+        "nearest": 18.45,
+        "match": "cell"
+      },
+      {
+        "line": 7,
+        "unit": "The 2016 rate is not significantly different from 2017 (+0.16 pp, p=0.215) [gpython-20261211T180302Z-051a6c].",
+        "shown": "0.16 pp",
+        "kind": "pp",
+        "approx": false,
+        "threshold": false,
+        "ids": [
+          "gpython-20261211T180302Z-051a6c"
+        ],
+        "id_source": "own",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gpython-20261211T180302Z-051a6c",
+        "nearest": 0.16,
+        "match": "python stdout"
+      },
+      {
+        "line": 7,
+        "unit": "The 2016 rate is not significantly different from 2017 (+0.16 pp, p=0.215) [gpython-20261211T180302Z-051a6c].",
+        "shown": "0.215",
+        "kind": "value",
+        "approx": false,
+        "threshold": false,
+        "ids": [
+          "gpython-20261211T180302Z-051a6c"
+        ],
+        "id_source": "own",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gpython-20261211T180302Z-051a6c",
+        "nearest": 0.215,
+        "match": "python stdout"
+      },
+      {
+        "line": 8,
+        "unit": "**Risk rises steeply by grade and is higher for 60-month loans in every grade.** The worst cells are G/60 at 58.2%, F/60 at 55.6% and G/36 at 55.4% [gsql-20261211T180231Z-df0f51].",
+        "shown": "58.2%",
+        "kind": "percent",
+        "approx": false,
+        "threshold": false,
+        "ids": [
+          "gsql-20261211T180231Z-df0f51"
+        ],
+        "id_source": "own",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gsql-20261211T180231Z-df0f51",
+        "nearest": 58.19079986145734,
+        "match": "cell x100"
+      },
+      {
+        "line": 8,
+        "unit": "**Risk rises steeply by grade and is higher for 60-month loans in every grade.** The worst cells are G/60 at 58.2%, F/60 at 55.6% and G/36 at 55.4% [gsql-20261211T180231Z-df0f51].",
+        "shown": "55.6%",
+        "kind": "percent",
+        "approx": false,
+        "threshold": false,
+        "ids": [
+          "gsql-20261211T180231Z-df0f51"
+        ],
+        "id_source": "own",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gsql-20261211T180231Z-df0f51",
+        "nearest": 55.60125342734038,
+        "match": "cell x100"
+      },
+      {
+        "line": 8,
+        "unit": "**Risk rises steeply by grade and is higher for 60-month loans in every grade.** The worst cells are G/60 at 58.2%, F/60 at 55.6% and G/36 at 55.4% [gsql-20261211T180231Z-df0f51].",
+        "shown": "55.4%",
+        "kind": "percent",
+        "approx": false,
+        "threshold": false,
+        "ids": [
+          "gsql-20261211T180231Z-df0f51"
+        ],
+        "id_source": "own",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gsql-20261211T180231Z-df0f51",
+        "nearest": 55.36480686695279,
+        "match": "cell x100"
+      },
+      {
+        "line": 10,
+        "unit": "Grade E is 7.25% of funded dollars, against a 5% limit [gpython-20261211T180302Z-051a6c].",
+        "shown": "7.25%",
+        "kind": "percent",
+        "approx": false,
+        "threshold": false,
+        "ids": [
+          "gpython-20261211T180302Z-051a6c"
+        ],
+        "id_source": "own",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gpython-20261211T180302Z-051a6c",
+        "nearest": 7.25,
+        "match": "python stdout"
+      },
+      {
+        "line": 10,
+        "unit": "Grade E is 7.25% of funded dollars, against a 5% limit [gpython-20261211T180302Z-051a6c].",
+        "shown": "5%",
+        "kind": "percent",
+        "approx": false,
+        "threshold": true,
+        "ids": [
+          "gpython-20261211T180302Z-051a6c"
+        ],
+        "id_source": "own",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gpython-20261211T180302Z-051a6c",
+        "nearest": 4.84,
+        "match": "python stdout"
+      },
+      {
+        "line": 11,
+        "unit": "Debt consolidation is 61.00% [gpython-20261211T180302Z-051a6c], against a 60% single-purpose limit [gpolicy-20261211T180231Z-26a83a].",
+        "shown": "61.00%",
+        "kind": "percent",
+        "approx": false,
+        "threshold": false,
+        "ids": [
+          "gpython-20261211T180302Z-051a6c",
+          "gpolicy-20261211T180231Z-26a83a"
+        ],
+        "id_source": "own",
+        "policy": true,
+        "status": "verified",
+        "evidence_id": "gpython-20261211T180302Z-051a6c",
+        "nearest": 61.0,
+        "match": "python stdout"
+      },
+      {
+        "line": 11,
+        "unit": "Debt consolidation is 61.00% [gpython-20261211T180302Z-051a6c], against a 60% single-purpose limit [gpolicy-20261211T180231Z-26a83a].",
+        "shown": "60%",
+        "kind": "percent",
+        "approx": false,
+        "threshold": true,
+        "ids": [
+          "gpython-20261211T180302Z-051a6c",
+          "gpolicy-20261211T180231Z-26a83a"
+        ],
+        "id_source": "own",
+        "policy": true,
+        "status": "verified",
+        "evidence_id": "gpolicy-20261211T180231Z-26a83a",
+        "nearest": 60.0,
+        "match": "policy text"
+      },
+      {
+        "line": 12,
+        "unit": "**One policy conflict needs a person to decide it.** The maximum DTI is 40% in the credit policy but 45% in the pricing policy [gpolicy-20261211T180231Z-9ea0cd].",
+        "shown": "40%",
+        "kind": "percent",
+        "approx": false,
+        "threshold": false,
+        "ids": [
+          "gpolicy-20261211T180231Z-9ea0cd"
+        ],
+        "id_source": "own",
+        "policy": true,
+        "status": "verified",
+        "evidence_id": "gpolicy-20261211T180231Z-9ea0cd",
+        "nearest": 40.0,
+        "match": "policy text"
+      },
+      {
+        "line": 12,
+        "unit": "**One policy conflict needs a person to decide it.** The maximum DTI is 40% in the credit policy but 45% in the pricing policy [gpolicy-20261211T180231Z-9ea0cd].",
+        "shown": "45%",
+        "kind": "percent",
+        "approx": false,
+        "threshold": false,
+        "ids": [
+          "gpolicy-20261211T180231Z-9ea0cd"
+        ],
+        "id_source": "own",
+        "policy": true,
+        "status": "verified",
+        "evidence_id": "gpolicy-20261211T180231Z-9ea0cd",
+        "nearest": 45.0,
+        "match": "policy text"
+      },
+      {
+        "line": 13,
+        "unit": "**Many 2016 loans are unfinished.** Only 293,105 of 434,407 2016 loans are finished [gsql-20261211T180233Z-65f8b4].",
+        "shown": "293,105",
+        "kind": "count",
+        "approx": false,
+        "threshold": false,
+        "ids": [
+          "gsql-20261211T180233Z-65f8b4"
+        ],
+        "id_source": "own",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gsql-20261211T180233Z-65f8b4",
+        "nearest": 293105.0,
+        "match": "cell"
+      },
+      {
+        "line": 13,
+        "unit": "**Many 2016 loans are unfinished.** Only 293,105 of 434,407 2016 loans are finished [gsql-20261211T180233Z-65f8b4].",
+        "shown": "434,407",
+        "kind": "count",
+        "approx": false,
+        "threshold": false,
+        "ids": [
+          "gsql-20261211T180233Z-65f8b4"
+        ],
+        "id_source": "own",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gsql-20261211T180233Z-65f8b4",
+        "nearest": 434407.0,
+        "match": "cell"
+      },
+      {
+        "line": 19,
+        "unit": "2016 issuance was 434,407 loans [gsql-20261211T180233Z-65f8b4], with $6.4005B funded [gpython-20261211T180302Z-051a6c].",
+        "shown": "434,407",
+        "kind": "count",
+        "approx": false,
+        "threshold": false,
+        "ids": [
+          "gsql-20261211T180233Z-65f8b4",
+          "gpython-20261211T180302Z-051a6c"
+        ],
+        "id_source": "own",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gsql-20261211T180233Z-65f8b4",
+        "nearest": 434407.0,
+        "match": "cell"
+      },
+      {
+        "line": 19,
+        "unit": "2016 issuance was 434,407 loans [gsql-20261211T180233Z-65f8b4], with $6.4005B funded [gpython-20261211T180302Z-051a6c].",
+        "shown": "$6.4005B",
+        "kind": "money",
+        "approx": false,
+        "threshold": false,
+        "ids": [
+          "gsql-20261211T180233Z-65f8b4",
+          "gpython-20261211T180302Z-051a6c"
+        ],
+        "id_source": "own",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gpython-20261211T180302Z-051a6c",
+        "nearest": 6.4005417,
+        "match": "python stdout"
+      },
+      {
+        "line": 20,
+        "unit": "The average interest rate was 13.04%, average DTI 18.86 and average FICO 697.4 [gsql-20261211T180233Z-65f8b4].",
+        "shown": "13.04%",
+        "kind": "percent",
+        "approx": false,
+        "threshold": false,
+        "ids": [
+          "gsql-20261211T180233Z-65f8b4"
+        ],
+        "id_source": "own",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gsql-20261211T180233Z-65f8b4",
+        "nearest": 13.04,
+        "match": "cell"
+      },
+      {
+        "line": 20,
+        "unit": "The average interest rate was 13.04%, average DTI 18.86 and average FICO 697.4 [gsql-20261211T180233Z-65f8b4].",
+        "shown": "18.86",
+        "kind": "value",
+        "approx": false,
+        "threshold": false,
+        "ids": [
+          "gsql-20261211T180233Z-65f8b4"
+        ],
+        "id_source": "own",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gsql-20261211T180233Z-65f8b4",
+        "nearest": 18.86,
+        "match": "cell"
+      },
+      {
+        "line": 20,
+        "unit": "The average interest rate was 13.04%, average DTI 18.86 and average FICO 697.4 [gsql-20261211T180233Z-65f8b4].",
+        "shown": "697.4",
+        "kind": "value",
+        "approx": false,
+        "threshold": false,
+        "ids": [
+          "gsql-20261211T180233Z-65f8b4"
+        ],
+        "id_source": "own",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gsql-20261211T180233Z-65f8b4",
+        "nearest": 697.4,
+        "match": "cell"
+      },
+      {
+        "line": 21,
+        "unit": "60-month loans are larger, at about $20\u201321k on average, against about $12\u201314k for 36-month loans [gsql-20261211T180231Z-df0f51].",
+        "shown": "$20",
+        "kind": "money",
+        "approx": true,
+        "threshold": false,
+        "ids": [
+          "gsql-20261211T180231Z-df0f51"
+        ],
+        "id_source": "own",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gsql-20261211T180231Z-df0f51",
+        "nearest": 18.563136487027943,
+        "match": "cell"
+      },
+      {
+        "line": 21,
+        "unit": "60-month loans are larger, at about $20\u201321k on average, against about $12\u201314k for 36-month loans [gsql-20261211T180231Z-df0f51].",
+        "shown": "$12",
+        "kind": "money",
+        "approx": true,
+        "threshold": false,
+        "ids": [
+          "gsql-20261211T180231Z-df0f51"
+        ],
+        "id_source": "own",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gsql-20261211T180231Z-df0f51",
+        "nearest": 11.563166806005817,
+        "match": "cross-row difference or ratio"
+      },
+      {
+        "line": 31,
+        "unit": "| A | 36 | 66,862 | 7.0% | 29.3% |",
+        "shown": "66,862",
+        "kind": "count",
+        "approx": false,
+        "threshold": false,
+        "ids": [
+          "gsql-20261211T180231Z-df0f51"
+        ],
+        "id_source": "lead",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gsql-20261211T180231Z-df0f51",
+        "nearest": 66862.0,
+        "match": "cell"
+      },
+      {
+        "line": 31,
+        "unit": "| A | 36 | 66,862 | 7.0% | 29.3% |",
+        "shown": "7.0%",
+        "kind": "percent",
+        "approx": false,
+        "threshold": false,
+        "ids": [
+          "gsql-20261211T180231Z-df0f51"
+        ],
+        "id_source": "lead",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gsql-20261211T180231Z-df0f51",
+        "nearest": 6.984711032163929,
+        "match": "cell x100"
+      },
+      {
+        "line": 31,
+        "unit": "| A | 36 | 66,862 | 7.0% | 29.3% |",
+        "shown": "29.3%",
+        "kind": "percent",
+        "approx": false,
+        "threshold": false,
+        "ids": [
+          "gsql-20261211T180231Z-df0f51"
+        ],
+        "id_source": "lead",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gsql-20261211T180231Z-df0f51",
+        "nearest": 29.27372797702731,
+        "match": "cell x100"
+      },
+      {
+        "line": 32,
+        "unit": "| A | 60 | 3,985 | 14.2% | 58.2% |",
+        "shown": "3,985",
+        "kind": "count",
+        "approx": false,
+        "threshold": false,
+        "ids": [
+          "gsql-20261211T180231Z-df0f51"
+        ],
+        "id_source": "lead",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gsql-20261211T180231Z-df0f51",
+        "nearest": 3985.0,
+        "match": "cell"
+      },
+      {
+        "line": 32,
+        "unit": "| A | 60 | 3,985 | 14.2% | 58.2% |",
+        "shown": "14.2%",
+        "kind": "percent",
+        "approx": false,
+        "threshold": false,
+        "ids": [
+          "gsql-20261211T180231Z-df0f51"
+        ],
+        "id_source": "lead",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gsql-20261211T180231Z-df0f51",
+        "nearest": 14.225690276110445,
+        "match": "cell x100"
+      },
+      {
+        "line": 32,
+        "unit": "| A | 60 | 3,985 | 14.2% | 58.2% |",
+        "shown": "58.2%",
+        "kind": "percent",
+        "approx": false,
+        "threshold": false,
+        "ids": [
+          "gsql-20261211T180231Z-df0f51"
+        ],
+        "id_source": "lead",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gsql-20261211T180231Z-df0f51",
+        "nearest": 58.19322459222083,
+        "match": "cell x100"
+      },
+      {
+        "line": 33,
+        "unit": "| D | 60 | 22,471 | 40.5% | 41.7% |",
+        "shown": "22,471",
+        "kind": "count",
+        "approx": false,
+        "threshold": false,
+        "ids": [
+          "gsql-20261211T180231Z-df0f51"
+        ],
+        "id_source": "lead",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gsql-20261211T180231Z-df0f51",
+        "nearest": 22471.0,
+        "match": "cell"
+      },
+      {
+        "line": 33,
+        "unit": "| D | 60 | 22,471 | 40.5% | 41.7% |",
+        "shown": "40.5%",
+        "kind": "percent",
+        "approx": false,
+        "threshold": false,
+        "ids": [
+          "gsql-20261211T180231Z-df0f51"
+        ],
+        "id_source": "lead",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gsql-20261211T180231Z-df0f51",
+        "nearest": 40.52072993815378,
+        "match": "cell x100"
+      },
+      {
+        "line": 33,
+        "unit": "| D | 60 | 22,471 | 40.5% | 41.7% |",
+        "shown": "41.7%",
+        "kind": "percent",
+        "approx": false,
+        "threshold": false,
+        "ids": [
+          "gsql-20261211T180231Z-df0f51"
+        ],
+        "id_source": "lead",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gsql-20261211T180231Z-df0f51",
+        "nearest": 41.715989497574654,
+        "match": "cell x100"
+      },
+      {
+        "line": 34,
+        "unit": "| F | 60 | 6,970 | 55.6% | 26.7% |",
+        "shown": "6,970",
+        "kind": "count",
+        "approx": false,
+        "threshold": false,
+        "ids": [
+          "gsql-20261211T180231Z-df0f51"
+        ],
+        "id_source": "lead",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gsql-20261211T180231Z-df0f51",
+        "nearest": 6970.0,
+        "match": "cell"
+      },
+      {
+        "line": 34,
+        "unit": "| F | 60 | 6,970 | 55.6% | 26.7% |",
+        "shown": "55.6%",
+        "kind": "percent",
+        "approx": false,
+        "threshold": false,
+        "ids": [
+          "gsql-20261211T180231Z-df0f51"
+        ],
+        "id_source": "lead",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gsql-20261211T180231Z-df0f51",
+        "nearest": 55.60125342734038,
+        "match": "cell x100"
+      },
+      {
+        "line": 34,
+        "unit": "| F | 60 | 6,970 | 55.6% | 26.7% |",
+        "shown": "26.7%",
+        "kind": "percent",
+        "approx": false,
+        "threshold": false,
+        "ids": [
+          "gsql-20261211T180231Z-df0f51"
+        ],
+        "id_source": "lead",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gsql-20261211T180231Z-df0f51",
+        "nearest": 26.743185078909615,
+        "match": "cell x100"
+      },
+      {
+        "line": 35,
+        "unit": "| G | 36 | 530 | 55.4% | 12.1% |",
+        "shown": "55.4%",
+        "kind": "percent",
+        "approx": false,
+        "threshold": false,
+        "ids": [
+          "gsql-20261211T180231Z-df0f51"
+        ],
+        "id_source": "lead",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gsql-20261211T180231Z-df0f51",
+        "nearest": 55.36480686695279,
+        "match": "cell x100"
+      },
+      {
+        "line": 35,
+        "unit": "| G | 36 | 530 | 55.4% | 12.1% |",
+        "shown": "12.1%",
+        "kind": "percent",
+        "approx": false,
+        "threshold": false,
+        "ids": [
+          "gsql-20261211T180231Z-df0f51"
+        ],
+        "id_source": "lead",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gsql-20261211T180231Z-df0f51",
+        "nearest": 12.075471698113208,
+        "match": "cell x100"
+      },
+      {
+        "line": 36,
+        "unit": "| G | 60 | 2,021 | 58.2% | 24.2% |",
+        "shown": "2,021",
+        "kind": "count",
+        "approx": false,
+        "threshold": false,
+        "ids": [
+          "gsql-20261211T180231Z-df0f51"
+        ],
+        "id_source": "lead",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gsql-20261211T180231Z-df0f51",
+        "nearest": 2021.0,
+        "match": "cell"
+      },
+      {
+        "line": 36,
+        "unit": "| G | 60 | 2,021 | 58.2% | 24.2% |",
+        "shown": "58.2%",
+        "kind": "percent",
+        "approx": false,
+        "threshold": false,
+        "ids": [
+          "gsql-20261211T180231Z-df0f51"
+        ],
+        "id_source": "lead",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gsql-20261211T180231Z-df0f51",
+        "nearest": 58.19725669497061,
+        "match": "cell x100"
+      },
+      {
+        "line": 36,
+        "unit": "| G | 60 | 2,021 | 58.2% | 24.2% |",
+        "shown": "24.2%",
+        "kind": "percent",
+        "approx": false,
+        "threshold": false,
+        "ids": [
+          "gsql-20261211T180231Z-df0f51"
+        ],
+        "id_source": "lead",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gsql-20261211T180231Z-df0f51",
+        "nearest": 24.245423057892133,
+        "match": "cell x100"
+      },
+      {
+        "line": 39,
+        "unit": "For 36-month loans it goes from 7.0% to 55.4% [gsql-20261211T180231Z-df0f51].",
+        "shown": "7.0%",
+        "kind": "percent",
+        "approx": false,
+        "threshold": false,
+        "ids": [
+          "gsql-20261211T180231Z-df0f51"
+        ],
+        "id_source": "own",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gsql-20261211T180231Z-df0f51",
+        "nearest": 6.984711032163929,
+        "match": "cell x100"
+      },
+      {
+        "line": 39,
+        "unit": "For 36-month loans it goes from 7.0% to 55.4% [gsql-20261211T180231Z-df0f51].",
+        "shown": "55.4%",
+        "kind": "percent",
+        "approx": false,
+        "threshold": false,
+        "ids": [
+          "gsql-20261211T180231Z-df0f51"
+        ],
+        "id_source": "own",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gsql-20261211T180231Z-df0f51",
+        "nearest": 55.36480686695279,
+        "match": "cell x100"
+      },
+      {
+        "line": 40,
+        "unit": "For 60-month loans it goes from 14.2% to 58.2% [gsql-20261211T180231Z-df0f51].",
+        "shown": "14.2%",
+        "kind": "percent",
+        "approx": false,
+        "threshold": false,
+        "ids": [
+          "gsql-20261211T180231Z-df0f51"
+        ],
+        "id_source": "own",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gsql-20261211T180231Z-df0f51",
+        "nearest": 14.208983875853376,
+        "match": "cell x100"
+      },
+      {
+        "line": 40,
+        "unit": "For 60-month loans it goes from 14.2% to 58.2% [gsql-20261211T180231Z-df0f51].",
+        "shown": "58.2%",
+        "kind": "percent",
+        "approx": false,
+        "threshold": false,
+        "ids": [
+          "gsql-20261211T180231Z-df0f51"
+        ],
+        "id_source": "own",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gsql-20261211T180231Z-df0f51",
+        "nearest": 58.19079986145734,
+        "match": "cell x100"
+      },
+      {
+        "line": 47,
+        "unit": "**Purpose:** small_business is the highest at 33.37%.",
+        "shown": "33.37%",
+        "kind": "percent",
+        "approx": false,
+        "threshold": false,
+        "ids": [
+          "gsql-20261211T180239Z-17c52d"
+        ],
+        "id_source": "item",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gsql-20261211T180239Z-17c52d",
+        "nearest": 33.37,
+        "match": "cell x100"
+      },
+      {
+        "line": 47,
+        "unit": "It is followed by renewable_energy at 27.75% (n=304) and house at 26.51% [gsql-20261211T180239Z-17c52d].",
+        "shown": "27.75%",
+        "kind": "percent",
+        "approx": false,
+        "threshold": false,
+        "ids": [
+          "gsql-20261211T180239Z-17c52d"
+        ],
+        "id_source": "own",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gsql-20261211T180239Z-17c52d",
+        "nearest": 27.750000000000004,
+        "match": "cell x100"
+      },
+      {
+        "line": 47,
+        "unit": "It is followed by renewable_energy at 27.75% (n=304) and house at 26.51% [gsql-20261211T180239Z-17c52d].",
+        "shown": "26.51%",
+        "kind": "percent",
+        "approx": false,
+        "threshold": false,
+        "ids": [
+          "gsql-20261211T180239Z-17c52d"
+        ],
+        "id_source": "own",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gsql-20261211T180239Z-17c52d",
+        "nearest": 26.51,
+        "match": "cell x100"
+      },
+      {
+        "line": 48,
+        "unit": "**DTI:** the 30+ band is 32.55%, against 17.21% for the 0\u201310 band [gsql-20261211T180239Z-8274be].",
+        "shown": "32.55%",
+        "kind": "percent",
+        "approx": false,
+        "threshold": false,
+        "ids": [
+          "gsql-20261211T180239Z-8274be"
+        ],
+        "id_source": "own",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gsql-20261211T180239Z-8274be",
+        "nearest": 32.550000000000004,
+        "match": "cell x100"
+      },
+      {
+        "line": 48,
+        "unit": "**DTI:** the 30+ band is 32.55%, against 17.21% for the 0\u201310 band [gsql-20261211T180239Z-8274be].",
+        "shown": "17.21%",
+        "kind": "percent",
+        "approx": false,
+        "threshold": false,
+        "ids": [
+          "gsql-20261211T180239Z-8274be"
+        ],
+        "id_source": "own",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gsql-20261211T180239Z-8274be",
+        "nearest": 17.21,
+        "match": "cell x100"
+      },
+      {
+        "line": 49,
+        "unit": "**FICO:** the 660 band is 29.29%, against 5.17% for the 840 band [gsql-20261211T180239Z-4dc6e9].",
+        "shown": "29.29%",
+        "kind": "percent",
+        "approx": false,
+        "threshold": false,
+        "ids": [
+          "gsql-20261211T180239Z-4dc6e9"
+        ],
+        "id_source": "own",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gsql-20261211T180239Z-4dc6e9",
+        "nearest": 29.29,
+        "match": "cell x100"
+      },
+      {
+        "line": 49,
+        "unit": "**FICO:** the 660 band is 29.29%, against 5.17% for the 840 band [gsql-20261211T180239Z-4dc6e9].",
+        "shown": "5.17%",
+        "kind": "percent",
+        "approx": false,
+        "threshold": false,
+        "ids": [
+          "gsql-20261211T180239Z-4dc6e9"
+        ],
+        "id_source": "own",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gsql-20261211T180239Z-4dc6e9",
+        "nearest": 5.17,
+        "match": "cell x100"
+      },
+      {
+        "line": 50,
+        "unit": "**Home ownership:** RENT is 27.74%, against 19.69% for MORTGAGE [gsql-20261211T180239Z-3bd374].",
+        "shown": "27.74%",
+        "kind": "percent",
+        "approx": false,
+        "threshold": false,
+        "ids": [
+          "gsql-20261211T180239Z-3bd374"
+        ],
+        "id_source": "own",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gsql-20261211T180239Z-3bd374",
+        "nearest": 27.74,
+        "match": "cell x100"
+      },
+      {
+        "line": 50,
+        "unit": "**Home ownership:** RENT is 27.74%, against 19.69% for MORTGAGE [gsql-20261211T180239Z-3bd374].",
+        "shown": "19.69%",
+        "kind": "percent",
+        "approx": false,
+        "threshold": false,
+        "ids": [
+          "gsql-20261211T180239Z-3bd374"
+        ],
+        "id_source": "own",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gsql-20261211T180239Z-3bd374",
+        "nearest": 19.689999999999998,
+        "match": "cell x100"
+      },
+      {
+        "line": 57,
+        "unit": "For example, B is +3.08 pp and C is +3.65 pp [gpython-20261211T180302Z-051a6c].",
+        "shown": "3.08 pp",
+        "kind": "pp",
+        "approx": false,
+        "threshold": false,
+        "ids": [
+          "gpython-20261211T180302Z-051a6c"
+        ],
+        "id_source": "own",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gpython-20261211T180302Z-051a6c",
+        "nearest": 3.08,
+        "match": "python stdout"
+      },
+      {
+        "line": 57,
+        "unit": "For example, B is +3.08 pp and C is +3.65 pp [gpython-20261211T180302Z-051a6c].",
+        "shown": "3.65 pp",
+        "kind": "pp",
+        "approx": false,
+        "threshold": false,
+        "ids": [
+          "gpython-20261211T180302Z-051a6c"
+        ],
+        "id_source": "own",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gpython-20261211T180302Z-051a6c",
+        "nearest": 3.65,
+        "match": "python stdout"
+      },
+      {
+        "line": 58,
+        "unit": "F (p=0.005) and G (p=0.034) are not significant after the Bonferroni correction (threshold 0.05/14) [gpython-20261211T180302Z-051a6c].",
+        "shown": "0.005",
+        "kind": "value",
+        "approx": false,
+        "threshold": false,
+        "ids": [
+          "gpython-20261211T180302Z-051a6c"
+        ],
+        "id_source": "own",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gpython-20261211T180302Z-051a6c",
+        "nearest": 0.00512,
+        "match": "python stdout"
+      },
+      {
+        "line": 58,
+        "unit": "F (p=0.005) and G (p=0.034) are not significant after the Bonferroni correction (threshold 0.05/14) [gpython-20261211T180302Z-051a6c].",
+        "shown": "0.034",
+        "kind": "value",
+        "approx": false,
+        "threshold": false,
+        "ids": [
+          "gpython-20261211T180302Z-051a6c"
+        ],
+        "id_source": "own",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gpython-20261211T180302Z-051a6c",
+        "nearest": 0.0343,
+        "match": "python stdout"
+      },
+      {
+        "line": 58,
+        "unit": "F (p=0.005) and G (p=0.034) are not significant after the Bonferroni correction (threshold 0.05/14) [gpython-20261211T180302Z-051a6c].",
+        "shown": "0.05",
+        "kind": "value",
+        "approx": false,
+        "threshold": false,
+        "ids": [
+          "gpython-20261211T180302Z-051a6c"
+        ],
+        "id_source": "own",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gpython-20261211T180302Z-051a6c",
+        "nearest": 0.05,
+        "match": "python stdout"
+      },
+      {
+        "line": 59,
+        "unit": "**2016 vs 2017:** grades D (+1.17 pp), E (+3.19 pp), F (+5.93 pp) and G (+6.72 pp) are significantly higher in 2016.",
+        "shown": "1.17 pp",
+        "kind": "pp",
+        "approx": false,
+        "threshold": false,
+        "ids": [
+          "gpython-20261211T180302Z-051a6c"
+        ],
+        "id_source": "item",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gpython-20261211T180302Z-051a6c",
+        "nearest": 1.17,
+        "match": "python stdout"
+      },
+      {
+        "line": 59,
+        "unit": "**2016 vs 2017:** grades D (+1.17 pp), E (+3.19 pp), F (+5.93 pp) and G (+6.72 pp) are significantly higher in 2016.",
+        "shown": "3.19 pp",
+        "kind": "pp",
+        "approx": false,
+        "threshold": false,
+        "ids": [
+          "gpython-20261211T180302Z-051a6c"
+        ],
+        "id_source": "item",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gpython-20261211T180302Z-051a6c",
+        "nearest": 3.19,
+        "match": "python stdout"
+      },
+      {
+        "line": 59,
+        "unit": "**2016 vs 2017:** grades D (+1.17 pp), E (+3.19 pp), F (+5.93 pp) and G (+6.72 pp) are significantly higher in 2016.",
+        "shown": "5.93 pp",
+        "kind": "pp",
+        "approx": false,
+        "threshold": false,
+        "ids": [
+          "gpython-20261211T180302Z-051a6c"
+        ],
+        "id_source": "item",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gpython-20261211T180302Z-051a6c",
+        "nearest": 5.93,
+        "match": "python stdout"
+      },
+      {
+        "line": 59,
+        "unit": "**2016 vs 2017:** grades D (+1.17 pp), E (+3.19 pp), F (+5.93 pp) and G (+6.72 pp) are significantly higher in 2016.",
+        "shown": "6.72 pp",
+        "kind": "pp",
+        "approx": false,
+        "threshold": false,
+        "ids": [
+          "gpython-20261211T180302Z-051a6c"
+        ],
+        "id_source": "item",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gpython-20261211T180302Z-051a6c",
+        "nearest": 6.72,
+        "match": "python stdout"
+      },
+      {
+        "line": 61,
+        "unit": "For example, D is 18.27% against 16.72% [gsql-20261211T180233Z-89f12b].",
+        "shown": "18.27%",
+        "kind": "percent",
+        "approx": false,
+        "threshold": false,
+        "ids": [
+          "gsql-20261211T180233Z-89f12b"
+        ],
+        "id_source": "own",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gsql-20261211T180233Z-89f12b",
+        "nearest": 18.269999999999996,
+        "match": "cell"
+      },
+      {
+        "line": 61,
+        "unit": "For example, D is 18.27% against 16.72% [gsql-20261211T180233Z-89f12b].",
+        "shown": "16.72%",
+        "kind": "percent",
+        "approx": false,
+        "threshold": false,
+        "ids": [
+          "gsql-20261211T180233Z-89f12b"
+        ],
+        "id_source": "own",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gsql-20261211T180233Z-89f12b",
+        "nearest": 16.72,
+        "match": "cell"
+      },
+      {
+        "line": 62,
+        "unit": "For example, G is 24.52 against 20.29 [gsql-20261211T180233Z-89f12b].",
+        "shown": "24.52",
+        "kind": "value",
+        "approx": false,
+        "threshold": false,
+        "ids": [
+          "gsql-20261211T180233Z-89f12b"
+        ],
+        "id_source": "own",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gsql-20261211T180233Z-89f12b",
+        "nearest": 24.52,
+        "match": "cell"
+      },
+      {
+        "line": 62,
+        "unit": "For example, G is 24.52 against 20.29 [gsql-20261211T180233Z-89f12b].",
+        "shown": "20.29",
+        "kind": "value",
+        "approx": false,
+        "threshold": false,
+        "ids": [
+          "gsql-20261211T180233Z-89f12b"
+        ],
+        "id_source": "own",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gsql-20261211T180233Z-89f12b",
+        "nearest": 20.29,
+        "match": "cell"
+      },
+      {
+        "line": 72,
+        "unit": "**Grade E (limit 5%, portfolio_limits.md \u00a74.1)** [gpolicy-20261211T180231Z-26a83a]",
+        "shown": "5%",
+        "kind": "percent",
+        "approx": false,
+        "threshold": true,
+        "ids": [
+          "gpolicy-20261211T180231Z-26a83a"
+        ],
+        "id_source": "own",
+        "policy": true,
+        "status": "verified",
+        "evidence_id": "gpolicy-20261211T180231Z-26a83a",
+        "nearest": 5.0,
+        "match": "policy text"
+      },
+      {
+        "line": 73,
+        "unit": "Grade E is 7.25% of funded dollars [gpython-20261211T180302Z-051a6c].",
+        "shown": "7.25%",
+        "kind": "percent",
+        "approx": false,
+        "threshold": false,
+        "ids": [
+          "gpython-20261211T180302Z-051a6c"
+        ],
+        "id_source": "own",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gpython-20261211T180302Z-051a6c",
+        "nearest": 7.25,
+        "match": "python stdout"
+      },
+      {
+        "line": 74,
+        "unit": "It is also above the early-warning level, which is set at 90% of the limit [gpolicy-20261211T180231Z-26a83a].",
+        "shown": "90%",
+        "kind": "percent",
+        "approx": false,
+        "threshold": false,
+        "ids": [
+          "gpolicy-20261211T180231Z-26a83a"
+        ],
+        "id_source": "own",
+        "policy": true,
+        "status": "verified",
+        "evidence_id": "gpolicy-20261211T180231Z-26a83a",
+        "nearest": 90.0,
+        "match": "policy text"
+      },
+      {
+        "line": 76,
+        "unit": "**Single purpose (limit 60%, portfolio_limits.md \u00a73.1)** [gpolicy-20261211T180231Z-26a83a]",
+        "shown": "60%",
+        "kind": "percent",
+        "approx": false,
+        "threshold": true,
+        "ids": [
+          "gpolicy-20261211T180231Z-26a83a"
+        ],
+        "id_source": "own",
+        "policy": true,
+        "status": "verified",
+        "evidence_id": "gpolicy-20261211T180231Z-26a83a",
+        "nearest": 60.0,
+        "match": "policy text"
+      },
+      {
+        "line": 77,
+        "unit": "debt_consolidation is 61.00% [gpython-20261211T180302Z-051a6c].",
+        "shown": "61.00%",
+        "kind": "percent",
+        "approx": false,
+        "threshold": false,
+        "ids": [
+          "gpython-20261211T180302Z-051a6c"
+        ],
+        "id_source": "own",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gpython-20261211T180302Z-051a6c",
+        "nearest": 61.0,
+        "match": "python stdout"
+      },
+      {
+        "line": 80,
+        "unit": "**Small business (limit 2%, portfolio_limits.md \u00a73.2)** [gpolicy-20261211T180231Z-26a83a]",
+        "shown": "2%",
+        "kind": "percent",
+        "approx": false,
+        "threshold": true,
+        "ids": [
+          "gpolicy-20261211T180231Z-26a83a"
+        ],
+        "id_source": "own",
+        "policy": true,
+        "status": "verified",
+        "evidence_id": "gpolicy-20261211T180231Z-26a83a",
+        "nearest": 2.0,
+        "match": "policy text"
+      },
+      {
+        "line": 81,
+        "unit": "Small business is 1.17% [gpython-20261211T180302Z-051a6c].",
+        "shown": "1.17%",
+        "kind": "percent",
+        "approx": false,
+        "threshold": false,
+        "ids": [
+          "gpython-20261211T180302Z-051a6c"
+        ],
+        "id_source": "own",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gpython-20261211T180302Z-051a6c",
+        "nearest": 1.17,
+        "match": "python stdout"
+      },
+      {
+        "line": 82,
+        "unit": "That is below the 1.8% early-warning level, so there is no flag [gpython-20261211T180302Z-051a6c].",
+        "shown": "1.8%",
+        "kind": "percent",
+        "approx": false,
+        "threshold": true,
+        "ids": [
+          "gpython-20261211T180302Z-051a6c"
+        ],
+        "id_source": "own",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gpython-20261211T180302Z-051a6c",
+        "nearest": 1.8,
+        "match": "python stdout"
+      },
+      {
+        "line": 84,
+        "unit": "**State (limit 15%, portfolio_limits.md \u00a72.1)** [gpolicy-20261211T180231Z-26a83a]",
+        "shown": "15%",
+        "kind": "percent",
+        "approx": false,
+        "threshold": true,
+        "ids": [
+          "gpolicy-20261211T180231Z-26a83a"
+        ],
+        "id_source": "own",
+        "policy": true,
+        "status": "verified",
+        "evidence_id": "gpolicy-20261211T180231Z-26a83a",
+        "nearest": 15.0,
+        "match": "policy text"
+      },
+      {
+        "line": 94,
+        "unit": "A measure at 90% of its limit is reported as an early warning (portfolio_limits.md \u00a75.1) [gpolicy-20261211T180231Z-26a83a].",
+        "shown": "90%",
+        "kind": "percent",
+        "approx": false,
+        "threshold": false,
+        "ids": [
+          "gpolicy-20261211T180231Z-26a83a"
+        ],
+        "id_source": "own",
+        "policy": true,
+        "status": "verified",
+        "evidence_id": "gpolicy-20261211T180231Z-26a83a",
+        "nearest": 90.0,
+        "match": "policy text"
+      },
+      {
+        "line": 95,
+        "unit": "A measure that exceeds a limit is reported to the credit risk committee within 5 business days (portfolio_limits.md \u00a75.2) [gpolicy-20261211T180231Z-26a83a].",
+        "shown": "5",
+        "kind": "label",
+        "approx": false,
+        "threshold": false,
+        "ids": [
+          "gpolicy-20261211T180231Z-26a83a"
+        ],
+        "id_source": "own",
+        "policy": true,
+        "status": "verified",
+        "evidence_id": "gpolicy-20261211T180231Z-26a83a",
+        "nearest": 5.0,
+        "match": "policy text"
+      },
+      {
+        "line": 98,
+        "unit": "A change of more than 10% in a portfolio measure from one issue year to the next must be explained in the report (reporting_standards.md \u00a76.1) [gpolicy-20261211T180231Z-084257].",
+        "shown": "10%",
+        "kind": "percent",
+        "approx": false,
+        "threshold": true,
+        "ids": [
+          "gpolicy-20261211T180231Z-084257"
+        ],
+        "id_source": "own",
+        "policy": true,
+        "status": "verified",
+        "evidence_id": "gpolicy-20261211T180231Z-084257",
+        "nearest": 10.0,
+        "match": "policy text"
+      },
+      {
+        "line": 102,
+        "unit": "credit_policy.md \u00a73.1 sets a maximum DTI of 40% [gpolicy-20261211T180231Z-9ea0cd].",
+        "shown": "40%",
+        "kind": "percent",
+        "approx": false,
+        "threshold": false,
+        "ids": [
+          "gpolicy-20261211T180231Z-9ea0cd"
+        ],
+        "id_source": "own",
+        "policy": true,
+        "status": "verified",
+        "evidence_id": "gpolicy-20261211T180231Z-9ea0cd",
+        "nearest": 40.0,
+        "match": "policy text"
+      },
+      {
+        "line": 103,
+        "unit": "pricing_policy.md \u00a73.1 allows DTI above 40% and up to 45%, with a 1.50 percentage point surcharge [gpolicy-20261211T180231Z-9ea0cd].",
+        "shown": "40%",
+        "kind": "percent",
+        "approx": false,
+        "threshold": true,
+        "ids": [
+          "gpolicy-20261211T180231Z-9ea0cd"
+        ],
+        "id_source": "own",
+        "policy": true,
+        "status": "verified",
+        "evidence_id": "gpolicy-20261211T180231Z-9ea0cd",
+        "nearest": 40.0,
+        "match": "policy text"
+      },
+      {
+        "line": 103,
+        "unit": "pricing_policy.md \u00a73.1 allows DTI above 40% and up to 45%, with a 1.50 percentage point surcharge [gpolicy-20261211T180231Z-9ea0cd].",
+        "shown": "45%",
+        "kind": "percent",
+        "approx": false,
+        "threshold": true,
+        "ids": [
+          "gpolicy-20261211T180231Z-9ea0cd"
+        ],
+        "id_source": "own",
+        "policy": true,
+        "status": "verified",
+        "evidence_id": "gpolicy-20261211T180231Z-9ea0cd",
+        "nearest": 45.0,
+        "match": "policy text"
+      },
+      {
+        "line": 103,
+        "unit": "pricing_policy.md \u00a73.1 allows DTI above 40% and up to 45%, with a 1.50 percentage point surcharge [gpolicy-20261211T180231Z-9ea0cd].",
+        "shown": "1.50 percentage point",
+        "kind": "pp",
+        "approx": false,
+        "threshold": false,
+        "ids": [
+          "gpolicy-20261211T180231Z-9ea0cd"
+        ],
+        "id_source": "own",
+        "policy": true,
+        "status": "verified",
+        "evidence_id": "gpolicy-20261211T180231Z-9ea0cd",
+        "nearest": 1.5,
+        "match": "policy text"
+      },
+      {
+        "line": 104,
+        "unit": "DTI above 35% requires verified income (credit_policy.md \u00a73.2) [gpolicy-20261211T180231Z-9ea0cd].",
+        "shown": "35%",
+        "kind": "percent",
+        "approx": false,
+        "threshold": true,
+        "ids": [
+          "gpolicy-20261211T180231Z-9ea0cd"
+        ],
+        "id_source": "own",
+        "policy": true,
+        "status": "verified",
+        "evidence_id": "gpolicy-20261211T180231Z-9ea0cd",
+        "nearest": 35.0,
+        "match": "policy text"
+      },
+      {
+        "line": 105,
+        "unit": "The 30+ band holds 32,937 finished loans [gsql-20261211T180239Z-8274be].",
+        "shown": "32,937",
+        "kind": "count",
+        "approx": false,
+        "threshold": false,
+        "ids": [
+          "gsql-20261211T180239Z-8274be"
+        ],
+        "id_source": "own",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gsql-20261211T180239Z-8274be",
+        "nearest": 32937.0,
+        "match": "cell"
+      },
+      {
+        "line": 105,
+        "unit": "It can't be split at the 35% or 40% thresholds [gpolicy-20261211T180231Z-9ea0cd].",
+        "shown": "35%",
+        "kind": "percent",
+        "approx": false,
+        "threshold": false,
+        "ids": [
+          "gpolicy-20261211T180231Z-9ea0cd"
+        ],
+        "id_source": "own",
+        "policy": true,
+        "status": "verified",
+        "evidence_id": "gpolicy-20261211T180231Z-9ea0cd",
+        "nearest": 35.0,
+        "match": "policy text"
+      },
+      {
+        "line": 105,
+        "unit": "It can't be split at the 35% or 40% thresholds [gpolicy-20261211T180231Z-9ea0cd].",
+        "shown": "40%",
+        "kind": "percent",
+        "approx": false,
+        "threshold": false,
+        "ids": [
+          "gpolicy-20261211T180231Z-9ea0cd"
+        ],
+        "id_source": "own",
+        "policy": true,
+        "status": "verified",
+        "evidence_id": "gpolicy-20261211T180231Z-9ea0cd",
+        "nearest": 40.0,
+        "match": "policy text"
+      },
+      {
+        "line": 108,
+        "unit": "The minimum FICO is 660 (credit_policy.md \u00a72.1).",
+        "shown": "660",
+        "kind": "label",
+        "approx": false,
+        "threshold": false,
+        "ids": [
+          "gpolicy-20261211T180231Z-9ea0cd"
+        ],
+        "id_source": "item",
+        "policy": true,
+        "status": "verified",
+        "evidence_id": "gpolicy-20261211T180231Z-9ea0cd",
+        "nearest": 660.0,
+        "match": "policy text"
+      },
+      {
+        "line": 108,
+        "unit": "Scores of 660\u2013679 require verified income (\u00a72.2) [gpolicy-20261211T180231Z-9ea0cd].",
+        "shown": "660",
+        "kind": "label",
+        "approx": false,
+        "threshold": false,
+        "ids": [
+          "gpolicy-20261211T180231Z-9ea0cd"
+        ],
+        "id_source": "own",
+        "policy": true,
+        "status": "verified",
+        "evidence_id": "gpolicy-20261211T180231Z-9ea0cd",
+        "nearest": 660.0,
+        "match": "policy text"
+      },
+      {
+        "line": 108,
+        "unit": "Scores of 660\u2013679 require verified income (\u00a72.2) [gpolicy-20261211T180231Z-9ea0cd].",
+        "shown": "679",
+        "kind": "label",
+        "approx": false,
+        "threshold": false,
+        "ids": [
+          "gpolicy-20261211T180231Z-9ea0cd"
+        ],
+        "id_source": "own",
+        "policy": true,
+        "status": "verified",
+        "evidence_id": "gpolicy-20261211T180231Z-9ea0cd",
+        "nearest": 679.0,
+        "match": "policy text"
+      },
+      {
+        "line": 112,
+        "unit": "Loans must be between $1,000 and $40,000 (credit_policy.md \u00a75.1\u20135.2) [gpolicy-20261211T180231Z-9ea0cd].",
+        "shown": "$1,000",
+        "kind": "money",
+        "approx": false,
+        "threshold": false,
+        "ids": [
+          "gpolicy-20261211T180231Z-9ea0cd"
+        ],
+        "id_source": "own",
+        "policy": true,
+        "status": "verified",
+        "evidence_id": "gpolicy-20261211T180231Z-9ea0cd",
+        "nearest": 1000.0,
+        "match": "policy text"
+      },
+      {
+        "line": 112,
+        "unit": "Loans must be between $1,000 and $40,000 (credit_policy.md \u00a75.1\u20135.2) [gpolicy-20261211T180231Z-9ea0cd].",
+        "shown": "$40,000",
+        "kind": "money",
+        "approx": false,
+        "threshold": false,
+        "ids": [
+          "gpolicy-20261211T180231Z-9ea0cd"
+        ],
+        "id_source": "own",
+        "policy": true,
+        "status": "verified",
+        "evidence_id": "gpolicy-20261211T180231Z-9ea0cd",
+        "nearest": 40000.0,
+        "match": "policy text"
+      },
+      {
+        "line": 113,
+        "unit": "A loan above $35,000 requires a second reviewer (\u00a75.3) [gpolicy-20261211T180231Z-9ea0cd].",
+        "shown": "$35,000",
+        "kind": "money",
+        "approx": false,
+        "threshold": true,
+        "ids": [
+          "gpolicy-20261211T180231Z-9ea0cd"
+        ],
+        "id_source": "own",
+        "policy": true,
+        "status": "verified",
+        "evidence_id": "gpolicy-20261211T180231Z-9ea0cd",
+        "nearest": 35000.0,
+        "match": "policy text"
+      },
+      {
+        "line": 120,
+        "unit": "Only 293,105 of 434,407 2016 loans are finished, and only 169,321 of 443,579 2017 loans [gsql-20261211T180233Z-65f8b4].",
+        "shown": "293,105",
+        "kind": "count",
+        "approx": false,
+        "threshold": false,
+        "ids": [
+          "gsql-20261211T180233Z-65f8b4"
+        ],
+        "id_source": "own",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gsql-20261211T180233Z-65f8b4",
+        "nearest": 293105.0,
+        "match": "cell"
+      },
+      {
+        "line": 120,
+        "unit": "Only 293,105 of 434,407 2016 loans are finished, and only 169,321 of 443,579 2017 loans [gsql-20261211T180233Z-65f8b4].",
+        "shown": "434,407",
+        "kind": "count",
+        "approx": false,
+        "threshold": false,
+        "ids": [
+          "gsql-20261211T180233Z-65f8b4"
+        ],
+        "id_source": "own",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gsql-20261211T180233Z-65f8b4",
+        "nearest": 434407.0,
+        "match": "cell"
+      },
+      {
+        "line": 120,
+        "unit": "Only 293,105 of 434,407 2016 loans are finished, and only 169,321 of 443,579 2017 loans [gsql-20261211T180233Z-65f8b4].",
+        "shown": "169,321",
+        "kind": "count",
+        "approx": false,
+        "threshold": false,
+        "ids": [
+          "gsql-20261211T180233Z-65f8b4"
+        ],
+        "id_source": "own",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gsql-20261211T180233Z-65f8b4",
+        "nearest": 169321.0,
+        "match": "cell"
+      },
+      {
+        "line": 120,
+        "unit": "Only 293,105 of 434,407 2016 loans are finished, and only 169,321 of 443,579 2017 loans [gsql-20261211T180233Z-65f8b4].",
+        "shown": "443,579",
+        "kind": "count",
+        "approx": false,
+        "threshold": false,
+        "ids": [
+          "gsql-20261211T180233Z-65f8b4"
+        ],
+        "id_source": "own",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gsql-20261211T180233Z-65f8b4",
+        "nearest": 443579.0,
+        "match": "cell"
+      },
+      {
+        "line": 126,
+        "unit": "For example, A/60 has 58.2% of loans still running [gsql-20261211T180231Z-df0f51].",
+        "shown": "58.2%",
+        "kind": "percent",
+        "approx": false,
+        "threshold": false,
+        "ids": [
+          "gsql-20261211T180231Z-df0f51"
+        ],
+        "id_source": "own",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gsql-20261211T180231Z-df0f51",
+        "nearest": 58.19079986145734,
+        "match": "cell x100"
+      },
+      {
+        "line": 130,
+        "unit": "The purpose breakdown dropped 1 group with fewer than 10 loans, so its rows may not add up to the total [gsql-20261211T180239Z-17c52d].",
+        "shown": "1",
+        "kind": "count",
+        "approx": false,
+        "threshold": false,
+        "ids": [
+          "gsql-20261211T180239Z-17c52d"
+        ],
+        "id_source": "own",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gsql-20261211T180239Z-17c52d",
+        "nearest": 0.6709558823529411,
+        "match": "share of total"
+      },
+      {
+        "line": 135,
+        "unit": "DTI \"missing\" has 63 loans [gsql-20261211T180239Z-8274be].",
+        "shown": "63",
+        "kind": "count",
+        "approx": false,
+        "threshold": false,
+        "ids": [
+          "gsql-20261211T180239Z-8274be"
+        ],
+        "id_source": "own",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gsql-20261211T180239Z-8274be",
+        "nearest": 63.0,
+        "match": "cell"
+      },
+      {
+        "line": 136,
+        "unit": "Home ownership \"ANY\" has 110 loans [gsql-20261211T180239Z-3bd374].",
+        "shown": "110",
+        "kind": "count",
+        "approx": false,
+        "threshold": false,
+        "ids": [
+          "gsql-20261211T180239Z-3bd374"
+        ],
+        "id_source": "own",
+        "policy": false,
+        "status": "verified",
+        "evidence_id": "gsql-20261211T180239Z-3bd374",
+        "nearest": 110.0,
+        "match": "cell"
+      }
+    ],
+    "claim_counts": {
+      "verified": 100
+    },
+    "issues": [],
+    "model_review": [],
+    "passed": true,
+    "could_not_verify": []
+  },
+  "approval": {
+    "decision": "approved",
+    "time": "2026-12-11T18:04:51+00:00",
+    "sha256": "3b08efe2819356368e8230c19568fa4643791b71089fb754e178ffa9fcd8a38a"
+  },
+  "steps": {
+    "s1": {
+      "agent": "sql_analyst",
+      "status": "done",
+      "reason": "",
+      "evidence_ids": [
+        "gsql-20261211T180231Z-df0f51"
+      ]
+    },
+    "s2": {
+      "agent": "sql_analyst",
+      "status": "done",
+      "reason": "",
+      "evidence_ids": [
+        "gsql-20261211T180239Z-17c52d",
+        "gsql-20261211T180239Z-8274be",
+        "gsql-20261211T180239Z-4dc6e9",
+        "gsql-20261211T180239Z-3bd374"
+      ]
+    },
+    "s3": {
+      "agent": "sql_analyst",
+      "status": "done",
+      "reason": "",
+      "evidence_ids": [
+        "gsql-20261211T180233Z-65f8b4",
+        "gsql-20261211T180233Z-89f12b"
+      ]
+    },
+    "s4": {
+      "agent": "policy_rag",
+      "status": "done",
+      "reason": "",
+      "evidence_ids": [
+        "gpolicy-20261211T180231Z-9ea0cd",
+        "gpolicy-20261211T180231Z-26a83a",
+        "gpolicy-20261211T180231Z-084257"
+      ]
+    },
+    "s5": {
+      "agent": "python_analyst",
+      "status": "done",
+      "reason": "",
+      "evidence_ids": [
+        "gpython-20261211T180249Z-1a9702",
+        "gpython-20261211T180302Z-051a6c"
+      ]
+    }
+  },
+  "usage": {
+    "model_calls": 15,
+    "tokens": 97826,
+    "cost_usd": 0.5583,
+    "tool_steps": 13,
+    "total_spent_all_runs_usd": 2.6207
+  },
+  "evidence_ids": [
+    "gpolicy-20261211T180231Z-084257",
+    "gpolicy-20261211T180231Z-26a83a",
+    "gpolicy-20261211T180231Z-9ea0cd",
+    "gpython-20261211T180249Z-1a9702",
+    "gpython-20261211T180302Z-051a6c",
+    "gschema-20261211T180229Z-fd6450",
+    "gsql-20261211T180231Z-df0f51",
+    "gsql-20261211T180233Z-65f8b4",
+    "gsql-20261211T180233Z-89f12b",
+    "gsql-20261211T180239Z-17c52d",
+    "gsql-20261211T180239Z-3bd374",
+    "gsql-20261211T180239Z-4dc6e9",
+    "gsql-20261211T180239Z-8274be"
+  ],
+  "run_dir": "/Users/onii/Documents/Cisco_ai_agent_task/reports/agent_runs/run-20261211T180212Z-993e8f"
+}

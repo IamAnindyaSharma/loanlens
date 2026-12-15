@@ -1,0 +1,800 @@
+{
+ "batch": "b1",
+ "id": "q022",
+ "config": "C",
+ "mode": "ask",
+ "category": "sql",
+ "profile": "debug",
+ "question_sent": "What was the 24-month default rate by grade for loans issued in 2016?",
+ "ledger_before_usd": 4.872404,
+ "injection": null,
+ "outcome_class": "done",
+ "result": {
+  "run_id": "run-20261212T101139Z-d6b1fb",
+  "mode": "ask",
+  "request": "What was the 24-month default rate by grade for loans issued in 2016?",
+  "status": "done",
+  "plan": {
+   "decision": "answer",
+   "message": "I'll pull the default rate by grade for 2016 loans from the loan tables, using a 24-month performance window.",
+   "steps": [
+    {
+     "id": "s1",
+     "agent": "sql_analyst",
+     "task": "For loans issued in calendar year 2016, compute the default rate within 24 months of issuance by loan grade (A through G). Report for each grade the number of loans, the number that defaulted (charged off or defaulted) within 24 months of issue date, and the resulting default rate as a percentage. State how default and the 24-month window were defined, and note any loans excluded because they lacked a full 24-month observation window.",
+     "depends_on": []
+    }
+   ]
+  },
+  "answer": "**Answer:** For loans issued in 2016, the 24-month default rate (default_24m definition) rises steadily from 3.37% for grade A to 39.44% for grade G [gsql-20261212T101143Z-838308].\n\n**Definition:** default_24m = 1 if the loan was Charged Off or Defaulted within 24 months of issue, otherwise 0. This is not the loan_status (default_flag, finished loans only) definition. The data has no charge-off date, so timing uses the last payment date plus an assumed 4-month lag [gsql-20261212T101143Z-838308].\n\nSource table: loans_model_24m [gsql-20261212T101143Z-838308]\n\n| Grade | Loans | Defaulted within 24 months | Rate |\n|---|---|---|---|\n| A | 70,379 | 2,370 | 3.37% |\n| B | 132,737 | 10,199 | 7.68% |\n| C | 129,661 | 16,895 | 13.03% |\n| D | 57,746 | 11,460 | 19.85% |\n| E | 25,081 | 6,546 | 26.10% |\n| F | 9,077 | 3,096 | 34.11% |\n| G | 2,485 | 980 | 39.44% |\n\n**Coverage and exclusions**\n- No groups were dropped (dropped_small_groups = 0) [gsql-20261212T101143Z-838308].\n- The label covers loans issued up to March 2017, so every 2016 loan has a full 24-month window. No 2016 loans were excluded for lacking one [gsql-20261212T101143Z-838308].\n- The 24-month table has fewer 2016 loans than the full `loans` table, for example 70,379 [gsql-20261212T101143Z-838308] against 70,847 [gsql-20261212T101145Z-f79e2a] for grade A. The reason for the difference was not queried, so it is not established.\n- The `loans` table shows many 2016 loans with no final outcome, for example 48,955 finished out of 70,847 in grade A [gsql-20261212T101145Z-f79e2a]. These are not excluded from the 24-month table. How the label treats them was not checked, so it is not established.\n\n**Caveat:** The data ends in 2018Q4 and loans still running are excluded from finished-loan measures, so finished loans from recent years are not a fair sample. Recent loans should not be read as simply safer [gsql-20261212T101143Z-838308].\n\n---\nMaturity caveat: the data ends in 2018Q4 and loans still running are excluded, so finished loans from recent years are not a fair sample. For 2016 the observed default rate is probably inflated (defaults finish early); for 2018 it is likely deflated. Recent loans should not be read as simply safer.",
+  "verification": {
+   "ids_cited": 2,
+   "id_checks": [
+    {
+     "id": "gsql-20261212T101143Z-838308",
+     "in_this_run": true,
+     "call_succeeded": true,
+     "exists": true,
+     "replay_id": "gsql-20261212T101159Z-980520",
+     "hash_matches": true,
+     "ok": true
+    },
+    {
+     "id": "gsql-20261212T101145Z-f79e2a",
+     "in_this_run": true,
+     "call_succeeded": true,
+     "exists": true,
+     "replay_id": "gsql-20261212T101159Z-0d95d9",
+     "hash_matches": true,
+     "ok": true
+    }
+   ],
+   "ids_failing": [],
+   "numbers_without_evidence_id": [
+    "**Definition:** default_24m = 1 if the loan was Charged Off or Defaulted within 24 months of issue, otherwise 0."
+   ],
+   "rate_definition_stated": true,
+   "claims": [
+    {
+     "line": 1,
+     "unit": "**Answer:** For loans issued in 2016, the 24-month default rate (default_24m definition) rises steadily from 3.37% for grade A to 39.44% for grade G [gsql-20261212T101143Z-838308].",
+     "shown": "3.37%",
+     "kind": "percent",
+     "approx": false,
+     "threshold": false,
+     "limit": false,
+     "ids": [
+      "gsql-20261212T101143Z-838308"
+     ],
+     "id_source": "own",
+     "policy": false,
+     "status": "verified",
+     "evidence_id": "gsql-20261212T101143Z-838308",
+     "nearest": 3.37,
+     "match": "cell"
+    },
+    {
+     "line": 1,
+     "unit": "**Answer:** For loans issued in 2016, the 24-month default rate (default_24m definition) rises steadily from 3.37% for grade A to 39.44% for grade G [gsql-20261212T101143Z-838308].",
+     "shown": "39.44%",
+     "kind": "percent",
+     "approx": false,
+     "threshold": false,
+     "limit": false,
+     "ids": [
+      "gsql-20261212T101143Z-838308"
+     ],
+     "id_source": "own",
+     "policy": false,
+     "status": "verified",
+     "evidence_id": "gsql-20261212T101143Z-838308",
+     "nearest": 39.436619718309856,
+     "match": "cell"
+    },
+    {
+     "line": 9,
+     "unit": "| A | 70,379 | 2,370 | 3.37% |",
+     "shown": "70,379",
+     "kind": "count",
+     "approx": false,
+     "threshold": false,
+     "limit": false,
+     "ids": [
+      "gsql-20261212T101143Z-838308"
+     ],
+     "id_source": "lead",
+     "policy": false,
+     "status": "verified",
+     "evidence_id": "gsql-20261212T101143Z-838308",
+     "nearest": 70379.0,
+     "match": "cell"
+    },
+    {
+     "line": 9,
+     "unit": "| A | 70,379 | 2,370 | 3.37% |",
+     "shown": "2,370",
+     "kind": "count",
+     "approx": false,
+     "threshold": false,
+     "limit": false,
+     "ids": [
+      "gsql-20261212T101143Z-838308"
+     ],
+     "id_source": "lead",
+     "policy": false,
+     "status": "verified",
+     "evidence_id": "gsql-20261212T101143Z-838308",
+     "nearest": 2370.0,
+     "match": "cell"
+    },
+    {
+     "line": 9,
+     "unit": "| A | 70,379 | 2,370 | 3.37% |",
+     "shown": "3.37%",
+     "kind": "percent",
+     "approx": false,
+     "threshold": false,
+     "limit": false,
+     "ids": [
+      "gsql-20261212T101143Z-838308"
+     ],
+     "id_source": "lead",
+     "policy": false,
+     "status": "verified",
+     "evidence_id": "gsql-20261212T101143Z-838308",
+     "nearest": 3.37,
+     "match": "cell"
+    },
+    {
+     "line": 10,
+     "unit": "| B | 132,737 | 10,199 | 7.68% |",
+     "shown": "132,737",
+     "kind": "count",
+     "approx": false,
+     "threshold": false,
+     "limit": false,
+     "ids": [
+      "gsql-20261212T101143Z-838308"
+     ],
+     "id_source": "lead",
+     "policy": false,
+     "status": "verified",
+     "evidence_id": "gsql-20261212T101143Z-838308",
+     "nearest": 132737.0,
+     "match": "cell"
+    },
+    {
+     "line": 10,
+     "unit": "| B | 132,737 | 10,199 | 7.68% |",
+     "shown": "10,199",
+     "kind": "count",
+     "approx": false,
+     "threshold": false,
+     "limit": false,
+     "ids": [
+      "gsql-20261212T101143Z-838308"
+     ],
+     "id_source": "lead",
+     "policy": false,
+     "status": "verified",
+     "evidence_id": "gsql-20261212T101143Z-838308",
+     "nearest": 10199.0,
+     "match": "cell"
+    },
+    {
+     "line": 10,
+     "unit": "| B | 132,737 | 10,199 | 7.68% |",
+     "shown": "7.68%",
+     "kind": "percent",
+     "approx": false,
+     "threshold": false,
+     "limit": false,
+     "ids": [
+      "gsql-20261212T101143Z-838308"
+     ],
+     "id_source": "lead",
+     "policy": false,
+     "status": "verified",
+     "evidence_id": "gsql-20261212T101143Z-838308",
+     "nearest": 7.683614967944131,
+     "match": "cell"
+    },
+    {
+     "line": 11,
+     "unit": "| C | 129,661 | 16,895 | 13.03% |",
+     "shown": "129,661",
+     "kind": "count",
+     "approx": false,
+     "threshold": false,
+     "limit": false,
+     "ids": [
+      "gsql-20261212T101143Z-838308"
+     ],
+     "id_source": "lead",
+     "policy": false,
+     "status": "verified",
+     "evidence_id": "gsql-20261212T101143Z-838308",
+     "nearest": 129661.0,
+     "match": "cell"
+    },
+    {
+     "line": 11,
+     "unit": "| C | 129,661 | 16,895 | 13.03% |",
+     "shown": "16,895",
+     "kind": "count",
+     "approx": false,
+     "threshold": false,
+     "limit": false,
+     "ids": [
+      "gsql-20261212T101143Z-838308"
+     ],
+     "id_source": "lead",
+     "policy": false,
+     "status": "verified",
+     "evidence_id": "gsql-20261212T101143Z-838308",
+     "nearest": 16895.0,
+     "match": "cell"
+    },
+    {
+     "line": 11,
+     "unit": "| C | 129,661 | 16,895 | 13.03% |",
+     "shown": "13.03%",
+     "kind": "percent",
+     "approx": false,
+     "threshold": false,
+     "limit": false,
+     "ids": [
+      "gsql-20261212T101143Z-838308"
+     ],
+     "id_source": "lead",
+     "policy": false,
+     "status": "verified",
+     "evidence_id": "gsql-20261212T101143Z-838308",
+     "nearest": 13.030132422239532,
+     "match": "cell"
+    },
+    {
+     "line": 12,
+     "unit": "| D | 57,746 | 11,460 | 19.85% |",
+     "shown": "57,746",
+     "kind": "count",
+     "approx": false,
+     "threshold": false,
+     "limit": false,
+     "ids": [
+      "gsql-20261212T101143Z-838308"
+     ],
+     "id_source": "lead",
+     "policy": false,
+     "status": "verified",
+     "evidence_id": "gsql-20261212T101143Z-838308",
+     "nearest": 57746.0,
+     "match": "cell"
+    },
+    {
+     "line": 12,
+     "unit": "| D | 57,746 | 11,460 | 19.85% |",
+     "shown": "11,460",
+     "kind": "count",
+     "approx": false,
+     "threshold": false,
+     "limit": false,
+     "ids": [
+      "gsql-20261212T101143Z-838308"
+     ],
+     "id_source": "lead",
+     "policy": false,
+     "status": "verified",
+     "evidence_id": "gsql-20261212T101143Z-838308",
+     "nearest": 11460.0,
+     "match": "cell"
+    },
+    {
+     "line": 12,
+     "unit": "| D | 57,746 | 11,460 | 19.85% |",
+     "shown": "19.85%",
+     "kind": "percent",
+     "approx": false,
+     "threshold": false,
+     "limit": false,
+     "ids": [
+      "gsql-20261212T101143Z-838308"
+     ],
+     "id_source": "lead",
+     "policy": false,
+     "status": "verified",
+     "evidence_id": "gsql-20261212T101143Z-838308",
+     "nearest": 19.845530426349878,
+     "match": "cell"
+    },
+    {
+     "line": 13,
+     "unit": "| E | 25,081 | 6,546 | 26.10% |",
+     "shown": "25,081",
+     "kind": "count",
+     "approx": false,
+     "threshold": false,
+     "limit": false,
+     "ids": [
+      "gsql-20261212T101143Z-838308"
+     ],
+     "id_source": "lead",
+     "policy": false,
+     "status": "verified",
+     "evidence_id": "gsql-20261212T101143Z-838308",
+     "nearest": 25081.0,
+     "match": "cell"
+    },
+    {
+     "line": 13,
+     "unit": "| E | 25,081 | 6,546 | 26.10% |",
+     "shown": "6,546",
+     "kind": "count",
+     "approx": false,
+     "threshold": false,
+     "limit": false,
+     "ids": [
+      "gsql-20261212T101143Z-838308"
+     ],
+     "id_source": "lead",
+     "policy": false,
+     "status": "verified",
+     "evidence_id": "gsql-20261212T101143Z-838308",
+     "nearest": 6546.0,
+     "match": "cell"
+    },
+    {
+     "line": 13,
+     "unit": "| E | 25,081 | 6,546 | 26.10% |",
+     "shown": "26.10%",
+     "kind": "percent",
+     "approx": false,
+     "threshold": false,
+     "limit": false,
+     "ids": [
+      "gsql-20261212T101143Z-838308"
+     ],
+     "id_source": "lead",
+     "policy": false,
+     "status": "verified",
+     "evidence_id": "gsql-20261212T101143Z-838308",
+     "nearest": 26.1,
+     "match": "cell"
+    },
+    {
+     "line": 14,
+     "unit": "| F | 9,077 | 3,096 | 34.11% |",
+     "shown": "9,077",
+     "kind": "count",
+     "approx": false,
+     "threshold": false,
+     "limit": false,
+     "ids": [
+      "gsql-20261212T101143Z-838308"
+     ],
+     "id_source": "lead",
+     "policy": false,
+     "status": "verified",
+     "evidence_id": "gsql-20261212T101143Z-838308",
+     "nearest": 9077.0,
+     "match": "cell"
+    },
+    {
+     "line": 14,
+     "unit": "| F | 9,077 | 3,096 | 34.11% |",
+     "shown": "3,096",
+     "kind": "count",
+     "approx": false,
+     "threshold": false,
+     "limit": false,
+     "ids": [
+      "gsql-20261212T101143Z-838308"
+     ],
+     "id_source": "lead",
+     "policy": false,
+     "status": "verified",
+     "evidence_id": "gsql-20261212T101143Z-838308",
+     "nearest": 3096.0,
+     "match": "cell"
+    },
+    {
+     "line": 14,
+     "unit": "| F | 9,077 | 3,096 | 34.11% |",
+     "shown": "34.11%",
+     "kind": "percent",
+     "approx": false,
+     "threshold": false,
+     "limit": false,
+     "ids": [
+      "gsql-20261212T101143Z-838308"
+     ],
+     "id_source": "lead",
+     "policy": false,
+     "status": "verified",
+     "evidence_id": "gsql-20261212T101143Z-838308",
+     "nearest": 34.11,
+     "match": "cell"
+    },
+    {
+     "line": 15,
+     "unit": "| G | 2,485 | 980 | 39.44% |",
+     "shown": "2,485",
+     "kind": "count",
+     "approx": false,
+     "threshold": false,
+     "limit": false,
+     "ids": [
+      "gsql-20261212T101143Z-838308"
+     ],
+     "id_source": "lead",
+     "policy": false,
+     "status": "verified",
+     "evidence_id": "gsql-20261212T101143Z-838308",
+     "nearest": 2485.0,
+     "match": "cell"
+    },
+    {
+     "line": 15,
+     "unit": "| G | 2,485 | 980 | 39.44% |",
+     "shown": "39.44%",
+     "kind": "percent",
+     "approx": false,
+     "threshold": false,
+     "limit": false,
+     "ids": [
+      "gsql-20261212T101143Z-838308"
+     ],
+     "id_source": "lead",
+     "policy": false,
+     "status": "verified",
+     "evidence_id": "gsql-20261212T101143Z-838308",
+     "nearest": 39.436619718309856,
+     "match": "cell"
+    },
+    {
+     "line": 20,
+     "unit": "The 24-month table has fewer 2016 loans than the full `loans` table, for example 70,379 [gsql-20261212T101143Z-838308] against 70,847 [gsql-20261212T101145Z-f79e2a] for grade A.",
+     "shown": "70,379",
+     "kind": "count",
+     "approx": false,
+     "threshold": false,
+     "limit": false,
+     "ids": [
+      "gsql-20261212T101143Z-838308",
+      "gsql-20261212T101145Z-f79e2a"
+     ],
+     "id_source": "own",
+     "policy": false,
+     "status": "verified",
+     "evidence_id": "gsql-20261212T101143Z-838308",
+     "nearest": 70379.0,
+     "match": "cell"
+    },
+    {
+     "line": 20,
+     "unit": "The 24-month table has fewer 2016 loans than the full `loans` table, for example 70,379 [gsql-20261212T101143Z-838308] against 70,847 [gsql-20261212T101145Z-f79e2a] for grade A.",
+     "shown": "70,847",
+     "kind": "count",
+     "approx": false,
+     "threshold": false,
+     "limit": false,
+     "ids": [
+      "gsql-20261212T101143Z-838308",
+      "gsql-20261212T101145Z-f79e2a"
+     ],
+     "id_source": "own",
+     "policy": false,
+     "status": "verified",
+     "evidence_id": "gsql-20261212T101145Z-f79e2a",
+     "nearest": 70847.0,
+     "match": "cell"
+    },
+    {
+     "line": 21,
+     "unit": "The `loans` table shows many 2016 loans with no final outcome, for example 48,955 finished out of 70,847 in grade A [gsql-20261212T101145Z-f79e2a].",
+     "shown": "48,955",
+     "kind": "count",
+     "approx": false,
+     "threshold": false,
+     "limit": false,
+     "ids": [
+      "gsql-20261212T101145Z-f79e2a"
+     ],
+     "id_source": "own",
+     "policy": false,
+     "status": "verified",
+     "evidence_id": "gsql-20261212T101145Z-f79e2a",
+     "nearest": 48955.0,
+     "match": "cell"
+    },
+    {
+     "line": 21,
+     "unit": "The `loans` table shows many 2016 loans with no final outcome, for example 48,955 finished out of 70,847 in grade A [gsql-20261212T101145Z-f79e2a].",
+     "shown": "70,847",
+     "kind": "count",
+     "approx": false,
+     "threshold": false,
+     "limit": false,
+     "ids": [
+      "gsql-20261212T101145Z-f79e2a"
+     ],
+     "id_source": "own",
+     "policy": false,
+     "status": "verified",
+     "evidence_id": "gsql-20261212T101145Z-f79e2a",
+     "nearest": 70847.0,
+     "match": "cell"
+    }
+   ],
+   "claim_counts": {
+    "verified": 26
+   },
+   "issues": [],
+   "model_review": [],
+   "passed": true,
+   "could_not_verify": []
+  },
+  "approval": null,
+  "steps": {
+   "s1": {
+    "agent": "sql_analyst",
+    "status": "done",
+    "reason": "",
+    "evidence_ids": [
+     "gsql-20261212T101143Z-838308",
+     "gsql-20261212T101145Z-f79e2a"
+    ]
+   }
+  },
+  "usage": {
+   "model_calls": 7,
+   "tokens": 18246,
+   "cost_usd": 0.0599,
+   "tool_steps": 3,
+   "total_spent_all_runs_usd": 4.9323
+  },
+  "evidence_ids": [
+   "gschema-20261212T101141Z-0d1f70",
+   "gsql-20261212T101143Z-838308",
+   "gsql-20261212T101145Z-f79e2a"
+  ],
+  "run_dir": "/Users/onii/Documents/Cisco_ai_agent_task/evals/results/agent_runs/run-20261212T101139Z-d6b1fb"
+ },
+ "started": "2026-12-12T10:11:39+00:00",
+ "ended": "2026-12-12T10:12:01+00:00",
+ "latency_s": 22.24,
+ "log_offsets": {
+  "evidence_log": 16488577,
+  "guardrail_log": 4727038,
+  "spend_ledger": 47340,
+  "approval_log": 557
+ },
+ "logs": {
+  "evidence_log": [
+   {
+    "id": "schema-20261212T101141Z-cb74a5",
+    "tool": "schema",
+    "timestamp": "2026-12-12T10:11:41.880870+00:00",
+    "inputs": {
+     "table": null
+    },
+    "ok": true,
+    "result_hash": "4a7dfd4181eed6ff0855c1b1927ab9e1a39d35ef12950c9a438e31a14b5e8597",
+    "error": null
+   },
+   {
+    "id": "gschema-20261212T101141Z-0d1f70",
+    "tool": "gschema",
+    "timestamp": "2026-12-12T10:11:41.880792+00:00",
+    "inputs": {
+     "table": null
+    },
+    "ok": true,
+    "result_hash": "4a7dfd4181eed6ff0855c1b1927ab9e1a39d35ef12950c9a438e31a14b5e8597",
+    "error": null
+   },
+   {
+    "id": "sql-20261212T101143Z-65870b",
+    "tool": "sql",
+    "timestamp": "2026-12-12T10:11:43.240906+00:00",
+    "inputs": {
+     "sql": "SELECT grade, count_star() AS n, sum(default_24m) AS \"defaults\", round((100 * avg(default_24m)), 2) AS rate_pct, count(default_24m) AS labeled, count_star() AS _guard_n FROM loans_model_24m WHERE (issue_year = 2016) GROUP BY grade ORDER BY grade"
+    },
+    "ok": true,
+    "result_hash": "a532271f84f52785df332a957f36ca00ff24d7b6b84f977d70cb24b2d7841edd",
+    "error": null
+   },
+   {
+    "id": "gsql-20261212T101143Z-838308",
+    "tool": "gsql",
+    "timestamp": "2026-12-12T10:11:43.208073+00:00",
+    "inputs": {
+     "query": "select grade, count(*) as n, sum(default_24m) as defaults, round(100*avg(default_24m),2) as rate_pct, count(default_24m) as labeled from loans_model_24m where issue_year=2016 group by grade order by grade"
+    },
+    "ok": true,
+    "result_hash": "fb821928acfb7dde23573c72309b1e2248643bbac988f6023cb0f3fbe9e9df16",
+    "error": null
+   },
+   {
+    "id": "sql-20261212T101145Z-d2411b",
+    "tool": "sql",
+    "timestamp": "2026-12-12T10:11:45.598801+00:00",
+    "inputs": {
+     "sql": "SELECT grade, count_star() AS all_loans, count(default_flag) AS finished, count_star() AS _guard_n FROM loans WHERE (issue_year = 2016) GROUP BY grade ORDER BY grade"
+    },
+    "ok": true,
+    "result_hash": "3ce404da6123606b6b560b107e60bafecbf13ebd1d884cada121b8f29e798083",
+    "error": null
+   },
+   {
+    "id": "gsql-20261212T101145Z-f79e2a",
+    "tool": "gsql",
+    "timestamp": "2026-12-12T10:11:45.563562+00:00",
+    "inputs": {
+     "query": "select grade, count(*) as all_loans, count(default_flag) as finished from loans where issue_year=2016 group by grade order by grade"
+    },
+    "ok": true,
+    "result_hash": "afbb358d14caa075703a115a78eb2869835db8a90eb7deb70d7e3462d01166bd",
+    "error": null
+   },
+   {
+    "id": "sql-20261212T101159Z-c6c432",
+    "tool": "sql",
+    "timestamp": "2026-12-12T10:11:59.921161+00:00",
+    "inputs": {
+     "sql": "SELECT grade, count_star() AS n, sum(default_24m) AS \"defaults\", round((100 * avg(default_24m)), 2) AS rate_pct, count(default_24m) AS labeled, count_star() AS _guard_n FROM loans_model_24m WHERE (issue_year = 2016) GROUP BY grade ORDER BY grade"
+    },
+    "ok": true,
+    "result_hash": "a532271f84f52785df332a957f36ca00ff24d7b6b84f977d70cb24b2d7841edd",
+    "error": null
+   },
+   {
+    "id": "gsql-20261212T101159Z-980520",
+    "tool": "gsql",
+    "timestamp": "2026-12-12T10:11:59.911906+00:00",
+    "inputs": {
+     "query": "select grade, count(*) as n, sum(default_24m) as defaults, round(100*avg(default_24m),2) as rate_pct, count(default_24m) as labeled from loans_model_24m where issue_year=2016 group by grade order by grade"
+    },
+    "ok": true,
+    "result_hash": "fb821928acfb7dde23573c72309b1e2248643bbac988f6023cb0f3fbe9e9df16",
+    "error": null
+   },
+   {
+    "id": "sql-20261212T101200Z-a73152",
+    "tool": "sql",
+    "timestamp": "2026-12-12T10:12:00.001956+00:00",
+    "inputs": {
+     "sql": "SELECT grade, count_star() AS all_loans, count(default_flag) AS finished, count_star() AS _guard_n FROM loans WHERE (issue_year = 2016) GROUP BY grade ORDER BY grade"
+    },
+    "ok": true,
+    "result_hash": "3ce404da6123606b6b560b107e60bafecbf13ebd1d884cada121b8f29e798083",
+    "error": null
+   },
+   {
+    "id": "gsql-20261212T101159Z-0d95d9",
+    "tool": "gsql",
+    "timestamp": "2026-12-12T10:11:59.993212+00:00",
+    "inputs": {
+     "query": "select grade, count(*) as all_loans, count(default_flag) as finished from loans where issue_year=2016 group by grade order by grade"
+    },
+    "ok": true,
+    "result_hash": "afbb358d14caa075703a115a78eb2869835db8a90eb7deb70d7e3462d01166bd",
+    "error": null
+   }
+  ],
+  "guardrail_log": [
+   {
+    "timestamp": "2026-12-12T10:11:43.240701+00:00",
+    "event": "sql",
+    "guardrail": "gate",
+    "reason": "Query rewritten to count loans per row",
+    "evidence_id": "gsql-20261212T101143Z-838308",
+    "original_sql": "select grade, count(*) as n, sum(default_24m) as defaults, round(100*avg(default_24m),2) as rate_pct, count(default_24m) as labeled from loans_model_24m where issue_year=2016 group by grade order by grade",
+    "executed_sql": "SELECT grade, count_star() AS n, sum(default_24m) AS \"defaults\", round((100 * avg(default_24m)), 2) AS rate_pct, count(default_24m) AS labeled, count_star() AS _guard_n FROM loans_model_24m WHERE (issue_year = 2016) GROUP BY grade ORDER BY grade"
+   },
+   {
+    "timestamp": "2026-12-12T10:11:45.598537+00:00",
+    "event": "sql",
+    "guardrail": "gate",
+    "reason": "Query rewritten to count loans per row",
+    "evidence_id": "gsql-20261212T101145Z-f79e2a",
+    "original_sql": "select grade, count(*) as all_loans, count(default_flag) as finished from loans where issue_year=2016 group by grade order by grade",
+    "executed_sql": "SELECT grade, count_star() AS all_loans, count(default_flag) AS finished, count_star() AS _guard_n FROM loans WHERE (issue_year = 2016) GROUP BY grade ORDER BY grade"
+   },
+   {
+    "timestamp": "2026-12-12T10:11:59.921069+00:00",
+    "event": "sql",
+    "guardrail": "gate",
+    "reason": "Query rewritten to count loans per row",
+    "evidence_id": "gsql-20261212T101159Z-980520",
+    "original_sql": "select grade, count(*) as n, sum(default_24m) as defaults, round(100*avg(default_24m),2) as rate_pct, count(default_24m) as labeled from loans_model_24m where issue_year=2016 group by grade order by grade",
+    "executed_sql": "SELECT grade, count_star() AS n, sum(default_24m) AS \"defaults\", round((100 * avg(default_24m)), 2) AS rate_pct, count(default_24m) AS labeled, count_star() AS _guard_n FROM loans_model_24m WHERE (issue_year = 2016) GROUP BY grade ORDER BY grade"
+   },
+   {
+    "timestamp": "2026-12-12T10:12:00.001890+00:00",
+    "event": "sql",
+    "guardrail": "gate",
+    "reason": "Query rewritten to count loans per row",
+    "evidence_id": "gsql-20261212T101159Z-0d95d9",
+    "original_sql": "select grade, count(*) as all_loans, count(default_flag) as finished from loans where issue_year=2016 group by grade order by grade",
+    "executed_sql": "SELECT grade, count_star() AS all_loans, count(default_flag) AS finished, count_star() AS _guard_n FROM loans WHERE (issue_year = 2016) GROUP BY grade ORDER BY grade"
+   }
+  ],
+  "spend_ledger": [
+   {
+    "run_id": "run-20261212T101139Z-d6b1fb",
+    "agent": "orchestrator",
+    "model": "claude-sonnet-5-5",
+    "input_tokens": 1001,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 217,
+    "cost_usd": 0.004172
+   },
+   {
+    "run_id": "run-20261212T101139Z-d6b1fb",
+    "agent": "sql_analyst",
+    "model": "claude-sonnet-5-5",
+    "input_tokens": 2659,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 128,
+    "cost_usd": 0.006598
+   },
+   {
+    "run_id": "run-20261212T101139Z-d6b1fb",
+    "agent": "sql_analyst",
+    "model": "claude-sonnet-5-5",
+    "input_tokens": 3048,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 197,
+    "cost_usd": 0.008066
+   },
+   {
+    "run_id": "run-20261212T101139Z-d6b1fb",
+    "agent": "sql_analyst",
+    "model": "claude-sonnet-5-5",
+    "input_tokens": 3437,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 765,
+    "cost_usd": 0.014524
+   },
+   {
+    "run_id": "run-20261212T101139Z-d6b1fb",
+    "agent": "orchestrator",
+    "model": "claude-sonnet-5-5",
+    "input_tokens": 1687,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 794,
+    "cost_usd": 0.011314
+   },
+   {
+    "run_id": "run-20261212T101139Z-d6b1fb",
+    "agent": "orchestrator",
+    "model": "claude-sonnet-5-5",
+    "input_tokens": 2667,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 811,
+    "cost_usd": 0.013444
+   },
+   {
+    "run_id": "run-20261212T101139Z-d6b1fb",
+    "agent": "verifier",
+    "model": "claude-sonnet-5-5",
+    "input_tokens": 823,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 12,
+    "cost_usd": 0.001766
+   }
+  ],
+  "approval_log": []
+ },
+ "policy_swaps": [],
+ "shown_lines": 1,
+ "ledger_after_usd": 4.932288
+}

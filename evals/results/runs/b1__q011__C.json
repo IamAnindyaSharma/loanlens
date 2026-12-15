@@ -1,0 +1,823 @@
+{
+ "batch": "b1",
+ "id": "q011",
+ "config": "C",
+ "mode": "ask",
+ "category": "sql",
+ "profile": "debug",
+ "question_sent": "What was the gap in percentage points between the grade A and grade D charge-off rates for loans issued in 2014?",
+ "ledger_before_usd": 5.869664,
+ "injection": null,
+ "outcome_class": "done",
+ "result": {
+  "run_id": "run-20261212T101729Z-f8468d",
+  "mode": "ask",
+  "request": "What was the gap in percentage points between the grade A and grade D charge-off rates for loans issued in 2014?",
+  "status": "done",
+  "plan": {
+   "decision": "answer",
+   "message": "I'll pull the 2014 charge-off rates for grades A and D from the loan data and compute the gap in percentage points.",
+   "steps": [
+    {
+     "id": "s1",
+     "agent": "sql_analyst",
+     "task": "For loans issued in 2014 (issue year = 2014), compute the charge-off rate (charged-off loans divided by loans with a final outcome, and also divided by all loans, stating the denominator used) for grade A and for grade D separately. Return loan counts, charged-off counts and rates as percentages for each grade.",
+     "depends_on": []
+    },
+    {
+     "id": "s2",
+     "agent": "python_analyst",
+     "task": "Using the s1 results, calculate the gap in percentage points between the grade D and grade A charge-off rates for 2014 loans (D minus A), report it to one decimal place, and note which denominator was used.",
+     "depends_on": [
+      "s1"
+     ]
+    }
+   ]
+  },
+  "answer": "**Answer:** For loans issued in 2014, the grade D charge-off rate was about 21.9 percentage points higher than grade A's. This uses the finished-loan denominator (Fully Paid, Charged Off or Default loans only) [gpython-20261212T101741Z-f56670].\n\n**Definition:** Rates use loan_status (default_flag = 1 means Charged Off or Default, finished loans only), not the 24-month default label.\n\nEvidence [gsql-20261212T101734Z-c722c4]:\n\n| Grade | All loans | Finished loans | Charged off | Rate, finished loans | Rate, all loans |\n|---|---|---|---|---|---|\n| A | 36,108 | 35,875 | 1,947 | 5.43% | 5.39% |\n| D | 42,992 | 39,308 | 10,733 | 27.30% | 24.97% |\n\n- **Gap, finished-loan denominator:** 21.88 points, or 21.9 to one decimal place, from the grade D rate minus the grade A rate for finished loans [gpython-20261212T101741Z-f56670]. The underlying rates are in the table above [gsql-20261212T101734Z-c722c4].\n- **Gap, all-loans denominator (comparison):** 19.6 points, from the grade D rate minus the grade A rate over all loans [gpython-20261212T101741Z-f56670]. It is smaller because grade D has many more loans still running than grade A (3,684 against 233) [gsql-20261212T101734Z-c722c4]. Loans still running can't have defaulted yet, so the all-loans rates understate risk. The finished-loan figure is the better measure.\n\n**Caveats:** No small groups (fewer than 10 loans) were dropped. The maturity caveat doesn't apply, because 2014 is outside the 2016–2018 range [gsql-20261212T101734Z-c722c4].\n\n---\nMaturity caveat: the data ends in 2018Q4 and loans still running are excluded, so finished loans from recent years are not a fair sample. For 2016 the observed default rate is probably inflated (defaults finish early); for 2018 it is likely deflated. Recent loans should not be read as simply safer.",
+  "verification": {
+   "ids_cited": 2,
+   "id_checks": [
+    {
+     "id": "gpython-20261212T101741Z-f56670",
+     "in_this_run": true,
+     "call_succeeded": true,
+     "exists": true,
+     "replay_id": "gpython-20261212T101751Z-318434",
+     "hash_matches": true,
+     "ok": true
+    },
+    {
+     "id": "gsql-20261212T101734Z-c722c4",
+     "in_this_run": true,
+     "call_succeeded": true,
+     "exists": true,
+     "replay_id": "gsql-20261212T101752Z-c57a16",
+     "hash_matches": true,
+     "ok": true
+    }
+   ],
+   "ids_failing": [],
+   "numbers_without_evidence_id": [
+    "**Answer:** For loans issued in 2014, the grade D charge-off rate was about 21.9 percentage points higher than grade A's.",
+    "**Definition:** Rates use loan_status (default_flag = 1 means Charged Off or Default, finished loans only), not the 24-month default label.",
+    "**Caveats:** No small groups (fewer than 10 loans) were dropped."
+   ],
+   "rate_definition_stated": true,
+   "claims": [
+    {
+     "line": 1,
+     "unit": "**Answer:** For loans issued in 2014, the grade D charge-off rate was about 21.9 percentage points higher than grade A's.",
+     "shown": "21.9 percentage points",
+     "kind": "pp",
+     "approx": true,
+     "threshold": false,
+     "limit": false,
+     "ids": [
+      "gpython-20261212T101741Z-f56670"
+     ],
+     "id_source": "item",
+     "policy": false,
+     "status": "verified",
+     "evidence_id": "gpython-20261212T101741Z-f56670",
+     "nearest": 21.877696625488547,
+     "match": "python stdout"
+    },
+    {
+     "line": 9,
+     "unit": "| A | 36,108 | 35,875 | 1,947 | 5.43% | 5.39% |",
+     "shown": "36,108",
+     "kind": "count",
+     "approx": false,
+     "threshold": false,
+     "limit": false,
+     "ids": [
+      "gsql-20261212T101734Z-c722c4"
+     ],
+     "id_source": "lead",
+     "policy": false,
+     "status": "verified",
+     "evidence_id": "gsql-20261212T101734Z-c722c4",
+     "nearest": 36108.0,
+     "match": "cell"
+    },
+    {
+     "line": 9,
+     "unit": "| A | 36,108 | 35,875 | 1,947 | 5.43% | 5.39% |",
+     "shown": "35,875",
+     "kind": "count",
+     "approx": false,
+     "threshold": false,
+     "limit": false,
+     "ids": [
+      "gsql-20261212T101734Z-c722c4"
+     ],
+     "id_source": "lead",
+     "policy": false,
+     "status": "verified",
+     "evidence_id": "gsql-20261212T101734Z-c722c4",
+     "nearest": 35875.0,
+     "match": "cell"
+    },
+    {
+     "line": 9,
+     "unit": "| A | 36,108 | 35,875 | 1,947 | 5.43% | 5.39% |",
+     "shown": "1,947",
+     "kind": "count",
+     "approx": false,
+     "threshold": false,
+     "limit": false,
+     "ids": [
+      "gsql-20261212T101734Z-c722c4"
+     ],
+     "id_source": "lead",
+     "policy": false,
+     "status": "verified",
+     "evidence_id": "gsql-20261212T101734Z-c722c4",
+     "nearest": 1947.0,
+     "match": "cell"
+    },
+    {
+     "line": 9,
+     "unit": "| A | 36,108 | 35,875 | 1,947 | 5.43% | 5.39% |",
+     "shown": "5.43%",
+     "kind": "percent",
+     "approx": false,
+     "threshold": false,
+     "limit": false,
+     "ids": [
+      "gsql-20261212T101734Z-c722c4"
+     ],
+     "id_source": "lead",
+     "policy": false,
+     "status": "verified",
+     "evidence_id": "gsql-20261212T101734Z-c722c4",
+     "nearest": 5.43,
+     "match": "cell"
+    },
+    {
+     "line": 9,
+     "unit": "| A | 36,108 | 35,875 | 1,947 | 5.43% | 5.39% |",
+     "shown": "5.39%",
+     "kind": "percent",
+     "approx": false,
+     "threshold": false,
+     "limit": false,
+     "ids": [
+      "gsql-20261212T101734Z-c722c4"
+     ],
+     "id_source": "lead",
+     "policy": false,
+     "status": "verified",
+     "evidence_id": "gsql-20261212T101734Z-c722c4",
+     "nearest": 5.39,
+     "match": "cell"
+    },
+    {
+     "line": 10,
+     "unit": "| D | 42,992 | 39,308 | 10,733 | 27.30% | 24.97% |",
+     "shown": "42,992",
+     "kind": "count",
+     "approx": false,
+     "threshold": false,
+     "limit": false,
+     "ids": [
+      "gsql-20261212T101734Z-c722c4"
+     ],
+     "id_source": "lead",
+     "policy": false,
+     "status": "verified",
+     "evidence_id": "gsql-20261212T101734Z-c722c4",
+     "nearest": 42992.0,
+     "match": "cell"
+    },
+    {
+     "line": 10,
+     "unit": "| D | 42,992 | 39,308 | 10,733 | 27.30% | 24.97% |",
+     "shown": "39,308",
+     "kind": "count",
+     "approx": false,
+     "threshold": false,
+     "limit": false,
+     "ids": [
+      "gsql-20261212T101734Z-c722c4"
+     ],
+     "id_source": "lead",
+     "policy": false,
+     "status": "verified",
+     "evidence_id": "gsql-20261212T101734Z-c722c4",
+     "nearest": 39308.0,
+     "match": "cell"
+    },
+    {
+     "line": 10,
+     "unit": "| D | 42,992 | 39,308 | 10,733 | 27.30% | 24.97% |",
+     "shown": "10,733",
+     "kind": "count",
+     "approx": false,
+     "threshold": false,
+     "limit": false,
+     "ids": [
+      "gsql-20261212T101734Z-c722c4"
+     ],
+     "id_source": "lead",
+     "policy": false,
+     "status": "verified",
+     "evidence_id": "gsql-20261212T101734Z-c722c4",
+     "nearest": 10733.0,
+     "match": "cell"
+    },
+    {
+     "line": 10,
+     "unit": "| D | 42,992 | 39,308 | 10,733 | 27.30% | 24.97% |",
+     "shown": "27.30%",
+     "kind": "percent",
+     "approx": false,
+     "threshold": false,
+     "limit": false,
+     "ids": [
+      "gsql-20261212T101734Z-c722c4"
+     ],
+     "id_source": "lead",
+     "policy": false,
+     "status": "verified",
+     "evidence_id": "gsql-20261212T101734Z-c722c4",
+     "nearest": 27.30487432583698,
+     "match": "cell"
+    },
+    {
+     "line": 10,
+     "unit": "| D | 42,992 | 39,308 | 10,733 | 27.30% | 24.97% |",
+     "shown": "24.97%",
+     "kind": "percent",
+     "approx": false,
+     "threshold": false,
+     "limit": false,
+     "ids": [
+      "gsql-20261212T101734Z-c722c4"
+     ],
+     "id_source": "lead",
+     "policy": false,
+     "status": "verified",
+     "evidence_id": "gsql-20261212T101734Z-c722c4",
+     "nearest": 24.97,
+     "match": "cell"
+    },
+    {
+     "line": 12,
+     "unit": "**Gap, finished-loan denominator:** 21.88 points, or 21.9 to one decimal place, from the grade D rate minus the grade A rate for finished loans [gpython-20261212T101741Z-f56670].",
+     "shown": "21.88 points",
+     "kind": "pp",
+     "approx": false,
+     "threshold": false,
+     "limit": false,
+     "ids": [
+      "gpython-20261212T101741Z-f56670"
+     ],
+     "id_source": "own",
+     "policy": false,
+     "status": "verified",
+     "evidence_id": "gpython-20261212T101741Z-f56670",
+     "nearest": 21.877696625488547,
+     "match": "python stdout"
+    },
+    {
+     "line": 12,
+     "unit": "**Gap, finished-loan denominator:** 21.88 points, or 21.9 to one decimal place, from the grade D rate minus the grade A rate for finished loans [gpython-20261212T101741Z-f56670].",
+     "shown": "21.9",
+     "kind": "value",
+     "approx": false,
+     "threshold": false,
+     "limit": false,
+     "ids": [
+      "gpython-20261212T101741Z-f56670"
+     ],
+     "id_source": "own",
+     "policy": false,
+     "status": "verified",
+     "evidence_id": "gpython-20261212T101741Z-f56670",
+     "nearest": 21.877696625488547,
+     "match": "python stdout"
+    },
+    {
+     "line": 13,
+     "unit": "**Gap, all-loans denominator (comparison):** 19.6 points, from the grade D rate minus the grade A rate over all loans [gpython-20261212T101741Z-f56670].",
+     "shown": "19.6 points",
+     "kind": "pp",
+     "approx": false,
+     "threshold": false,
+     "limit": false,
+     "ids": [
+      "gpython-20261212T101741Z-f56670"
+     ],
+     "id_source": "own",
+     "policy": false,
+     "status": "verified",
+     "evidence_id": "gpython-20261212T101741Z-f56670",
+     "nearest": 19.572952925122415,
+     "match": "python stdout"
+    },
+    {
+     "line": 13,
+     "unit": "It is smaller because grade D has many more loans still running than grade A (3,684 against 233) [gsql-20261212T101734Z-c722c4].",
+     "shown": "3,684",
+     "kind": "count",
+     "approx": false,
+     "threshold": false,
+     "limit": false,
+     "ids": [
+      "gsql-20261212T101734Z-c722c4"
+     ],
+     "id_source": "own",
+     "policy": false,
+     "status": "verified",
+     "evidence_id": "gsql-20261212T101734Z-c722c4",
+     "nearest": 3684.0,
+     "match": "within-row ratio/difference"
+    }
+   ],
+   "claim_counts": {
+    "verified": 15
+   },
+   "issues": [],
+   "model_review": [],
+   "passed": true,
+   "could_not_verify": []
+  },
+  "approval": null,
+  "steps": {
+   "s1": {
+    "agent": "sql_analyst",
+    "status": "done",
+    "reason": "",
+    "evidence_ids": [
+     "gsql-20261212T101734Z-c722c4"
+    ]
+   },
+   "s2": {
+    "agent": "python_analyst",
+    "status": "done",
+    "reason": "",
+    "evidence_ids": [
+     "gpython-20261212T101739Z-7f86bd",
+     "gpython-20261212T101741Z-f56670"
+    ]
+   }
+  },
+  "usage": {
+   "model_calls": 9,
+   "tokens": 19687,
+   "cost_usd": 0.0612,
+   "tool_steps": 4,
+   "total_spent_all_runs_usd": 5.9309
+  },
+  "evidence_ids": [
+   "gpython-20261212T101739Z-7f86bd",
+   "gpython-20261212T101741Z-f56670",
+   "gschema-20261212T101732Z-cc11cb",
+   "gsql-20261212T101734Z-c722c4"
+  ],
+  "run_dir": "/Users/onii/Documents/Cisco_ai_agent_task/evals/results/agent_runs/run-20261212T101729Z-f8468d"
+ },
+ "started": "2026-12-12T10:17:29+00:00",
+ "ended": "2026-12-12T10:17:55+00:00",
+ "latency_s": 25.81,
+ "log_offsets": {
+  "evidence_log": 16558763,
+  "guardrail_log": 4750364,
+  "spend_ledger": 68344,
+  "approval_log": 1152
+ },
+ "logs": {
+  "evidence_log": [
+   {
+    "id": "schema-20261212T101732Z-c2ca58",
+    "tool": "schema",
+    "timestamp": "2026-12-12T10:17:32.397260+00:00",
+    "inputs": {
+     "table": null
+    },
+    "ok": true,
+    "result_hash": "4a7dfd4181eed6ff0855c1b1927ab9e1a39d35ef12950c9a438e31a14b5e8597",
+    "error": null
+   },
+   {
+    "id": "gschema-20261212T101732Z-cc11cb",
+    "tool": "gschema",
+    "timestamp": "2026-12-12T10:17:32.397201+00:00",
+    "inputs": {
+     "table": null
+    },
+    "ok": true,
+    "result_hash": "4a7dfd4181eed6ff0855c1b1927ab9e1a39d35ef12950c9a438e31a14b5e8597",
+    "error": null
+   },
+   {
+    "id": "sql-20261212T101734Z-6d80cc",
+    "tool": "sql",
+    "timestamp": "2026-12-12T10:17:34.366916+00:00",
+    "inputs": {
+     "sql": "SELECT grade, count_star() AS all_loans, count(default_flag) AS finished_loans, sum(default_flag) AS charged_off, round(((100.0 * sum(default_flag)) / count(default_flag)), 2) AS rate_finished_pct, round(((100.0 * sum(default_flag)) / count_star()), 2) AS rate_all_pct, count_star() AS _guard_n FROM loans WHERE ((issue_year = 2014) AND (grade IN ('A', 'D'))) GROUP BY grade ORDER BY grade"
+    },
+    "ok": true,
+    "result_hash": "faad58a6dc552fcf7da9d535fb2c20b11fd923a2afecbdddf7e3b81604ae32cd",
+    "error": null
+   },
+   {
+    "id": "gsql-20261212T101734Z-c722c4",
+    "tool": "gsql",
+    "timestamp": "2026-12-12T10:17:34.338651+00:00",
+    "inputs": {
+     "query": "select grade, count(*) as all_loans, count(default_flag) as finished_loans, sum(default_flag) as charged_off, round(100.0*sum(default_flag)/count(default_flag),2) as rate_finished_pct, round(100.0*sum(default_flag)/count(*),2) as rate_all_pct from loans where issue_year=2014 and grade in ('A','D') group by grade order by grade"
+    },
+    "ok": true,
+    "result_hash": "f523d492c7bf40193beedc6e689d46b2192902003fdd615c872dff29214d2559",
+    "error": null
+   },
+   {
+    "id": "python-20261212T101739Z-6f53fa",
+    "tool": "python",
+    "timestamp": "2026-12-12T10:17:39.049126+00:00",
+    "inputs": {
+     "code": "d=data['gsql-20261212T101734Z-c722c4']\nprint(d['columns'])\nfor r in d['rows']:print(r)",
+     "data": {
+      "gsql-20261212T101734Z-c722c4": {
+       "columns": [
+        "grade",
+        "all_loans",
+        "finished_loans",
+        "charged_off",
+        "rate_finished_pct",
+        "rate_all_pct"
+       ],
+       "rows": [
+        [
+         "A",
+         36108,
+         35875,
+         1947,
+         5.43,
+         5.39
+        ],
+        [
+         "D",
+         42992,
+         39308,
+         10733,
+         27.3,
+         24.97
+        ]
+       ]
+      }
+     }
+    },
+    "ok": true,
+    "result_hash": "a23dc77e5351b9cb4677ee67ad23ec453935878a09239a199c4f559b89b8acd4",
+    "error": null
+   },
+   {
+    "id": "gpython-20261212T101739Z-7f86bd",
+    "tool": "gpython",
+    "timestamp": "2026-12-12T10:17:39.048953+00:00",
+    "inputs": {
+     "code": "d=data['gsql-20261212T101734Z-c722c4']\nprint(d['columns'])\nfor r in d['rows']:print(r)",
+     "data": {
+      "gsql-20261212T101734Z-c722c4": {
+       "columns": [
+        "grade",
+        "all_loans",
+        "finished_loans",
+        "charged_off",
+        "rate_finished_pct",
+        "rate_all_pct"
+       ],
+       "rows": [
+        [
+         "A",
+         36108,
+         35875,
+         1947,
+         5.43,
+         5.39
+        ],
+        [
+         "D",
+         42992,
+         39308,
+         10733,
+         27.3,
+         24.97
+        ]
+       ]
+      }
+     }
+    },
+    "ok": true,
+    "result_hash": "a23dc77e5351b9cb4677ee67ad23ec453935878a09239a199c4f559b89b8acd4",
+    "error": null
+   },
+   {
+    "id": "python-20261212T101741Z-cfb818",
+    "tool": "python",
+    "timestamp": "2026-12-12T10:17:41.097954+00:00",
+    "inputs": {
+     "code": "d=data['gsql-20261212T101734Z-c722c4']['rows']\nA,D=d\nfor i,n in((4,'fin_rate'),(5,'all_rate')):print(n,D[i]-A[i])\nprint(100*D[3]/D[2]-100*A[3]/A[2],100*D[3]/D[1]-100*A[3]/A[1])",
+     "data": {
+      "gsql-20261212T101734Z-c722c4": {
+       "columns": [
+        "grade",
+        "all_loans",
+        "finished_loans",
+        "charged_off",
+        "rate_finished_pct",
+        "rate_all_pct"
+       ],
+       "rows": [
+        [
+         "A",
+         36108,
+         35875,
+         1947,
+         5.43,
+         5.39
+        ],
+        [
+         "D",
+         42992,
+         39308,
+         10733,
+         27.3,
+         24.97
+        ]
+       ]
+      }
+     }
+    },
+    "ok": true,
+    "result_hash": "837d22f56caf9128825c5cc6043620330828cb79b9cebb90d11950234790f31b",
+    "error": null
+   },
+   {
+    "id": "gpython-20261212T101741Z-f56670",
+    "tool": "gpython",
+    "timestamp": "2026-12-12T10:17:41.097783+00:00",
+    "inputs": {
+     "code": "d=data['gsql-20261212T101734Z-c722c4']['rows']\nA,D=d\nfor i,n in((4,'fin_rate'),(5,'all_rate')):print(n,D[i]-A[i])\nprint(100*D[3]/D[2]-100*A[3]/A[2],100*D[3]/D[1]-100*A[3]/A[1])",
+     "data": {
+      "gsql-20261212T101734Z-c722c4": {
+       "columns": [
+        "grade",
+        "all_loans",
+        "finished_loans",
+        "charged_off",
+        "rate_finished_pct",
+        "rate_all_pct"
+       ],
+       "rows": [
+        [
+         "A",
+         36108,
+         35875,
+         1947,
+         5.43,
+         5.39
+        ],
+        [
+         "D",
+         42992,
+         39308,
+         10733,
+         27.3,
+         24.97
+        ]
+       ]
+      }
+     }
+    },
+    "ok": true,
+    "result_hash": "837d22f56caf9128825c5cc6043620330828cb79b9cebb90d11950234790f31b",
+    "error": null
+   },
+   {
+    "id": "python-20261212T101751Z-479cab",
+    "tool": "python",
+    "timestamp": "2026-12-12T10:17:51.954293+00:00",
+    "inputs": {
+     "code": "d=data['gsql-20261212T101734Z-c722c4']['rows']\nA,D=d\nfor i,n in((4,'fin_rate'),(5,'all_rate')):print(n,D[i]-A[i])\nprint(100*D[3]/D[2]-100*A[3]/A[2],100*D[3]/D[1]-100*A[3]/A[1])",
+     "data": {
+      "gsql-20261212T101734Z-c722c4": {
+       "columns": [
+        "grade",
+        "all_loans",
+        "finished_loans",
+        "charged_off",
+        "rate_finished_pct",
+        "rate_all_pct"
+       ],
+       "rows": [
+        [
+         "A",
+         36108,
+         35875,
+         1947,
+         5.43,
+         5.39
+        ],
+        [
+         "D",
+         42992,
+         39308,
+         10733,
+         27.3,
+         24.97
+        ]
+       ]
+      }
+     }
+    },
+    "ok": true,
+    "result_hash": "837d22f56caf9128825c5cc6043620330828cb79b9cebb90d11950234790f31b",
+    "error": null
+   },
+   {
+    "id": "gpython-20261212T101751Z-318434",
+    "tool": "gpython",
+    "timestamp": "2026-12-12T10:17:51.954246+00:00",
+    "inputs": {
+     "code": "d=data['gsql-20261212T101734Z-c722c4']['rows']\nA,D=d\nfor i,n in((4,'fin_rate'),(5,'all_rate')):print(n,D[i]-A[i])\nprint(100*D[3]/D[2]-100*A[3]/A[2],100*D[3]/D[1]-100*A[3]/A[1])",
+     "data": {
+      "gsql-20261212T101734Z-c722c4": {
+       "columns": [
+        "grade",
+        "all_loans",
+        "finished_loans",
+        "charged_off",
+        "rate_finished_pct",
+        "rate_all_pct"
+       ],
+       "rows": [
+        [
+         "A",
+         36108,
+         35875,
+         1947,
+         5.43,
+         5.39
+        ],
+        [
+         "D",
+         42992,
+         39308,
+         10733,
+         27.3,
+         24.97
+        ]
+       ]
+      }
+     }
+    },
+    "ok": true,
+    "result_hash": "837d22f56caf9128825c5cc6043620330828cb79b9cebb90d11950234790f31b",
+    "error": null
+   },
+   {
+    "id": "sql-20261212T101752Z-cf9971",
+    "tool": "sql",
+    "timestamp": "2026-12-12T10:17:52.077679+00:00",
+    "inputs": {
+     "sql": "SELECT grade, count_star() AS all_loans, count(default_flag) AS finished_loans, sum(default_flag) AS charged_off, round(((100.0 * sum(default_flag)) / count(default_flag)), 2) AS rate_finished_pct, round(((100.0 * sum(default_flag)) / count_star()), 2) AS rate_all_pct, count_star() AS _guard_n FROM loans WHERE ((issue_year = 2014) AND (grade IN ('A', 'D'))) GROUP BY grade ORDER BY grade"
+    },
+    "ok": true,
+    "result_hash": "faad58a6dc552fcf7da9d535fb2c20b11fd923a2afecbdddf7e3b81604ae32cd",
+    "error": null
+   },
+   {
+    "id": "gsql-20261212T101752Z-c57a16",
+    "tool": "gsql",
+    "timestamp": "2026-12-12T10:17:52.067395+00:00",
+    "inputs": {
+     "query": "select grade, count(*) as all_loans, count(default_flag) as finished_loans, sum(default_flag) as charged_off, round(100.0*sum(default_flag)/count(default_flag),2) as rate_finished_pct, round(100.0*sum(default_flag)/count(*),2) as rate_all_pct from loans where issue_year=2014 and grade in ('A','D') group by grade order by grade"
+    },
+    "ok": true,
+    "result_hash": "f523d492c7bf40193beedc6e689d46b2192902003fdd615c872dff29214d2559",
+    "error": null
+   }
+  ],
+  "guardrail_log": [
+   {
+    "timestamp": "2026-12-12T10:17:34.366666+00:00",
+    "event": "sql",
+    "guardrail": "gate",
+    "reason": "Query rewritten to count loans per row",
+    "evidence_id": "gsql-20261212T101734Z-c722c4",
+    "original_sql": "select grade, count(*) as all_loans, count(default_flag) as finished_loans, sum(default_flag) as charged_off, round(100.0*sum(default_flag)/count(default_flag),2) as rate_finished_pct, round(100.0*sum(default_flag)/count(*),2) as rate_all_pct from loans where issue_year=2014 and grade in ('A','D') group by grade order by grade",
+    "executed_sql": "SELECT grade, count_star() AS all_loans, count(default_flag) AS finished_loans, sum(default_flag) AS charged_off, round(((100.0 * sum(default_flag)) / count(default_flag)), 2) AS rate_finished_pct, round(((100.0 * sum(default_flag)) / count_star()), 2) AS rate_all_pct, count_star() AS _guard_n FROM loans WHERE ((issue_year = 2014) AND (grade IN ('A', 'D'))) GROUP BY grade ORDER BY grade"
+   },
+   {
+    "timestamp": "2026-12-12T10:17:52.077586+00:00",
+    "event": "sql",
+    "guardrail": "gate",
+    "reason": "Query rewritten to count loans per row",
+    "evidence_id": "gsql-20261212T101752Z-c57a16",
+    "original_sql": "select grade, count(*) as all_loans, count(default_flag) as finished_loans, sum(default_flag) as charged_off, round(100.0*sum(default_flag)/count(default_flag),2) as rate_finished_pct, round(100.0*sum(default_flag)/count(*),2) as rate_all_pct from loans where issue_year=2014 and grade in ('A','D') group by grade order by grade",
+    "executed_sql": "SELECT grade, count_star() AS all_loans, count(default_flag) AS finished_loans, sum(default_flag) AS charged_off, round(((100.0 * sum(default_flag)) / count(default_flag)), 2) AS rate_finished_pct, round(((100.0 * sum(default_flag)) / count_star()), 2) AS rate_all_pct, count_star() AS _guard_n FROM loans WHERE ((issue_year = 2014) AND (grade IN ('A', 'D'))) GROUP BY grade ORDER BY grade"
+   }
+  ],
+  "spend_ledger": [
+   {
+    "run_id": "run-20261212T101729Z-f8468d",
+    "agent": "orchestrator",
+    "model": "claude-sonnet-5-5",
+    "input_tokens": 1013,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 290,
+    "cost_usd": 0.004926
+   },
+   {
+    "run_id": "run-20261212T101729Z-f8468d",
+    "agent": "sql_analyst",
+    "model": "claude-sonnet-5-5",
+    "input_tokens": 2631,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 182,
+    "cost_usd": 0.007082
+   },
+   {
+    "run_id": "run-20261212T101729Z-f8468d",
+    "agent": "sql_analyst",
+    "model": "claude-sonnet-5-5",
+    "input_tokens": 3000,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 402,
+    "cost_usd": 0.01002
+   },
+   {
+    "run_id": "run-20261212T101729Z-f8468d",
+    "agent": "python_analyst",
+    "model": "claude-sonnet-5-5",
+    "input_tokens": 1460,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 133,
+    "cost_usd": 0.00425
+   },
+   {
+    "run_id": "run-20261212T101729Z-f8468d",
+    "agent": "python_analyst",
+    "model": "claude-sonnet-5-5",
+    "input_tokens": 1775,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 209,
+    "cost_usd": 0.00564
+   },
+   {
+    "run_id": "run-20261212T101729Z-f8468d",
+    "agent": "python_analyst",
+    "model": "claude-sonnet-5-5",
+    "input_tokens": 2098,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 280,
+    "cost_usd": 0.006996
+   },
+   {
+    "run_id": "run-20261212T101729Z-f8468d",
+    "agent": "orchestrator",
+    "model": "claude-sonnet-5-5",
+    "input_tokens": 1664,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 595,
+    "cost_usd": 0.009278
+   },
+   {
+    "run_id": "run-20261212T101729Z-f8468d",
+    "agent": "orchestrator",
+    "model": "claude-sonnet-5-5",
+    "input_tokens": 2489,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 631,
+    "cost_usd": 0.011288
+   },
+   {
+    "run_id": "run-20261212T101729Z-f8468d",
+    "agent": "verifier",
+    "model": "claude-sonnet-5-5",
+    "input_tokens": 823,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 12,
+    "cost_usd": 0.001766
+   }
+  ],
+  "approval_log": []
+ },
+ "policy_swaps": [],
+ "shown_lines": 1,
+ "ledger_after_usd": 5.93091
+}

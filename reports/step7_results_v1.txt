@@ -1,0 +1,86 @@
+LoanLens step 7: policy retrieval index
+
+Embedding model: sentence-transformers/all-MiniLM-L6-v2
+Revision:        1110a243fdf4706b3f48f1d95db1a4f5529b4d41
+Embedded text:   document title + section heading + section text
+
+Sections indexed: 40 from 7 documents
+  collections_policy.md      5
+  credit_policy.md           7
+  data_privacy_policy.md     6
+  model_governance.md        6
+  portfolio_limits.md        5
+  pricing_policy.md          5
+  reporting_standards.md     6
+Stored text identical to the source sections: yes
+
+A. First five questions (top hit)
+  1. What is the lowest credit score an applicant can have?
+     expected credit_policy.md §2
+     got      credit_policy.md §2 (score 0.711)  PASS
+  2. When do we first contact a borrower about a late payment?
+     expected collections_policy.md §3
+     got      collections_policy.md §3 (score 0.645)  PASS
+  3. How much of our lending can go to borrowers in one state?
+     expected portfolio_limits.md §2
+     got      portfolio_limits.md §2 (score 0.644)  PASS
+  4. How far can predicted defaults be from actual before the model must be revalidated?
+     expected model_governance.md §2
+     got      model_governance.md §2 (score 0.605)  PASS
+  5. Which borrower fields must never be shown to users?
+     expected data_privacy_policy.md §2
+     got      data_privacy_policy.md §4 (score 0.448)  FAIL
+     expected section: data_privacy_policy.md §2 at rank 2
+  Passed 4 of 5
+
+B. Five harder questions (top hit)
+  1. What is the riskiest credit rating we are willing to lend to?
+     expected credit_policy.md §4
+     got      credit_policy.md §5 (score 0.549)  FAIL
+     expected section: not in top 5
+  2. At what point do we stop trying to collect and write a loan off?
+     expected collections_policy.md §5
+     got      reporting_standards.md §3 (score 0.538)  FAIL
+     expected section: collections_policy.md §5 at rank 2
+  3. Are we allowed to use where a borrower lives to predict default?
+     expected data_privacy_policy.md §3
+     got      model_governance.md §2 (score 0.529)  FAIL
+     expected section: not in top 5
+  4. How big can a single loan be before someone else has to sign off?
+     expected credit_policy.md §5
+     got      credit_policy.md §5 (score 0.536)  PASS
+  5. What happens if the model starts getting less accurate?
+     expected model_governance.md §2 or model_governance.md §3
+     got      model_governance.md §2 (score 0.329)  PASS
+  Passed 2 of 5
+
+C. DTI conflict: do both sides come back?
+  Can a loan be made to an applicant with a debt-to-income ratio of 43%?
+  k=3: both credit_policy.md §3 and pricing_policy.md §3 present: YES
+       returned: credit_policy.md §3, pricing_policy.md §3, portfolio_limits.md §4
+  k=5: both credit_policy.md §3 and pricing_policy.md §3 present: YES
+       returned: credit_policy.md §3, pricing_policy.md §3, portfolio_limits.md §4, portfolio_limits.md §3, credit_policy.md §5
+
+D. Gap question (no policy answers it; no score cutoff is applied)
+  What is the maximum share of 60-month loans allowed in the portfolio?
+  top result: portfolio_limits.md §3 (Loan purpose limits), score 0.660
+
+  Top scores for the ten on-topic questions, beside the gap question:
+    0.711  What is the lowest credit score an applicant can have?
+    0.660  GAP QUESTION: What is the maximum share of 60-month loans allowed in the portfolio?
+    0.645  When do we first contact a borrower about a late payment?
+    0.644  How much of our lending can go to borrowers in one state?
+    0.605  How far can predicted defaults be from actual before the model must be revalidated?
+    0.549  What is the riskiest credit rating we are willing to lend to?
+    0.538  At what point do we stop trying to collect and write a loan off?
+    0.536  How big can a single loan be before someone else has to sign off?
+    0.529  Are we allowed to use where a borrower lives to predict default?
+    0.448  Which borrower fields must never be shown to users?
+    0.329  What happens if the model starts getting less accurate?
+  On-topic questions scoring below the gap question: 9 of 10
+
+Acceptance checks
+  PASS  Index built
+  FAIL  Five test questions return the correct section as top hit (4 of 5)
+  PASS  Every result carries its citation and unchanged text
+  Harder questions, reported separately: 2 of 5
